@@ -35,8 +35,311 @@
       --title-font: 'Plus Jakarta Sans', sans-serif;
     }
 
+    /* ======================================================== */
+    /* UNIFIED DESIGN SYSTEM: SECTION SPACING & TYPOGRAPHY      */
+    /* ======================================================== */
+    
+    /* 1. Equal Section Vertical Spacing (Unified Rhythm) */
+    #categoryShowcaseSection,
+    #partnersSection,
+    .partners-section,
+    #blogEditorialSection,
+    #testimonialSection,
+    #faqSection {
+      padding: 76px 0 0 0 !important;
+      margin: 0 !important;
+      background-color: var(--bg-cream) !important;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      #categoryShowcaseSection,
+      #partnersSection,
+      .partners-section,
+      #blogEditorialSection {
+        padding: 50px 0 0 0 !important;
+        margin: 0 !important;
+      }
+      #testimonialSection,
+      #faqSection {
+        padding: 50px 20px 0 20px !important;
+        margin: 0 !important;
+      }
+    }
+
+    /* 2. Equal Section Eyebrows / Category Tags */
+    .sp-acc-eyebrow,
+    .radial-tag,
+    .partners-eyebrow,
+    .blog-section-tag,
+    .testi-tag,
+    .faq-eyebrow,
+    .cta-pivora-tag,
+    .about-breadcrumb {
+      font-family: var(--body-font) !important;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.28em !important;
+      text-transform: uppercase !important;
+      color: var(--brand-gold) !important;
+      margin: 0 0 12px 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    /* 3. Equal Section Headings (H2 Titles) */
+    .sp-acc-title,
+    .radial-title,
+    .partners-title,
+    .blog-section-title,
+    .testi-title,
+    .faq-title,
+    .cta-pivora-title,
+    .about-h2 {
+      font-family: var(--head-font) !important;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.015em !important;
+      color: var(--brand-navy-deep) !important;
+      margin: 0 0 14px 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      .sp-acc-title,
+      .radial-title,
+      .partners-title,
+      .blog-section-title,
+      .testi-title,
+      .faq-title,
+      .cta-pivora-title,
+      .about-h2 {
+        font-size: clamp(1.85rem, 5.5vw, 2.3rem) !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+      }
+    }
+
+    /* 4. Equal Section Subtitles / Descriptions */
+    .sp-acc-subtitle,
+    .radial-subtitle,
+    .partners-subtitle,
+    .blog-section-subtitle,
+    .testi-desc,
+    .faq-subtitle,
+    .cta-pivora-desc,
+    .about-p {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.7 !important;
+      color: var(--brand-navy) !important;
+      margin: 0 0 24px 0 !important;
+      text-align: justify !important;
+      text-justify: inter-word !important;
+    }
+
+    /* 5. Unified Card Typography */
+    /* Card Titles */
+    .radial-card-title,
+    .blog-card-heading,
+    .faq-question-text,
+    .testi-author-name {
+      font-family: var(--head-font) !important;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.28 !important;
+      color: var(--brand-navy-deep) !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* Card Subtitles / Descriptions */
+    .radial-card-desc,
+    .blog-card-desc,
+    .faq-answer-content,
+    .testi-quote {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.62 !important;
+      color: var(--brand-navy) !important;
+      text-align: justify !important;
+      text-justify: inter-word !important;
+    }
+
+    /* Card Descriptions on Dark Image Backgrounds (Project Showcase Cards) */
+    .sp-acc-detail {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.92rem, 1.05vw, 1.02rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.65 !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75) !important;
+      text-align: justify !important;
+      text-justify: inter-word !important;
+    }
+
+    /* 6. Unified Button Design System (Universal Pill Shape, Sizing & Typography) */
+    .button-inquiry,
+    .about-story-btn,
+    .sp-acc-viewall-btn,
+    .sp-acc-cta-btn,
+    .cta-pivora-btn {
+      position: relative !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      min-height: 48px !important;
+      padding: 12px 28px !important;
+      border-radius: 999px !important;
+      font-family: var(--body-font) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.8px !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      z-index: 1 !important;
+      cursor: pointer !important;
+      transition: color 0.4s ease, border-color 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+    }
+
+    /* Universal Shutter Sweep Layer (Smooth color change animation) */
+    .button-inquiry::before,
+    .about-story-btn::before,
+    .sp-acc-viewall-btn::before,
+    .sp-acc-cta-btn::before,
+    .cta-pivora-btn::before {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: inherit !important;
+      z-index: 1 !important;
+      transform: scaleX(0) !important;
+      transform-origin: right center !important;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease !important;
+    }
+
+    .button-inquiry:hover::before,
+    .about-story-btn:hover::before,
+    .sp-acc-viewall-btn:hover::before,
+    .sp-acc-cta-btn:hover::before,
+    .cta-pivora-btn:hover::before {
+      transform: scaleX(1) !important;
+      transform-origin: left center !important;
+    }
+
+    /* All text & icons stay crisp on top layer */
+    .button-inquiry > *,
+    .about-story-btn > *,
+    .sp-acc-viewall-btn > *,
+    .sp-acc-cta-btn > *,
+    .cta-pivora-btn > * {
+      position: relative !important;
+      z-index: 2 !important;
+      transition: color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease !important;
+    }
+
+    /* Universal Elevation on Hover */
+    .button-inquiry:hover,
+    .about-story-btn:hover,
+    .sp-acc-viewall-btn:hover,
+    .sp-acc-cta-btn:hover,
+    .cta-pivora-btn:hover {
+      transform: translateY(-3px) !important;
+    }
+
+    /* Universal Arrow Shift Animation */
+    .button-inquiry:hover .cta-btn-arrow,
+    .about-story-btn:hover .cta-btn-arrow,
+    .cta-pivora-btn:hover .cta-btn-arrow {
+      transform: translate(4px, -2px) !important;
+    }
+
+    .sp-acc-viewall-btn:hover .sp-acc-viewall-icon i,
+    .sp-acc-cta-btn:hover .sp-acc-cta-icon i {
+      transform: rotate(45deg) !important;
+    }
+
+    /* ======================================================== */
+    /* UNIFIED BUTTON COLORS (SAME BEFORE HOVER & AFTER HOVER)  */
+    /* ======================================================== */
+    /* Universal BEFORE HOVER State for Content Sections */
+    .about-story-btn,
+    .sp-acc-viewall-btn,
+    .sp-acc-cta-btn,
+    .cta-pivora-btn {
+      background: var(--brand-navy-deep) !important;
+      color: #FAF8EE !important;
+      border: 1.5px solid var(--brand-navy-deep) !important;
+      box-shadow: 0 4px 16px rgba(31, 52, 63, 0.16) !important;
+    }
+
+    /* Universal Shutter Sweep Layer (Brand Gold for Content Sections) */
+    .about-story-btn::before,
+    .sp-acc-viewall-btn::before,
+    .sp-acc-cta-btn::before,
+    .cta-pivora-btn::before {
+      background: #c5a059 !important;
+    }
+
+    /* Universal AFTER HOVER State for Content Sections */
+    .about-story-btn:hover,
+    .sp-acc-viewall-btn:hover,
+    .sp-acc-cta-btn:hover,
+    .cta-pivora-btn:hover {
+      color: #ffffff !important;
+      border-color: #c5a059 !important;
+      box-shadow: 0 10px 28px rgba(197, 160, 89, 0.4) !important;
+    }
+
+    /* Hero "Book A Consultation" Button: Inverted Colors (Gold Before Hover, Deep Navy on Hover) */
+    .button-inquiry {
+      background: #c5a059 !important;
+      color: #ffffff !important;
+      border: 1.5px solid #c5a059 !important;
+      box-shadow: 0 4px 16px rgba(197, 160, 89, 0.35) !important;
+    }
+    .button-inquiry::before {
+      background: var(--brand-navy-deep) !important;
+    }
+    .button-inquiry:hover {
+      color: #ffffff !important;
+      border-color: var(--brand-navy-deep) !important;
+      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.5) !important;
+    }
+
+    /* Universal Icon Badge styling (for buttons with round icon badge) */
+    .sp-acc-viewall-btn,
+    .sp-acc-cta-btn {
+      padding: 6px 8px 6px 22px !important;
+    }
+
+    .sp-acc-viewall-icon,
+    .sp-acc-cta-icon {
+      background: rgba(250, 248, 238, 0.16) !important;
+      color: #FAF8EE !important;
+      transition: background 0.35s ease, color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .sp-acc-viewall-btn:hover .sp-acc-viewall-icon,
+    .sp-acc-cta-btn:hover .sp-acc-cta-icon {
+      background: #ffffff !important;
+      color: #1f343f !important;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: #FAF8EE; color: var(--brand-navy); line-height: 1.6; overflow-x: hidden; font-family: var(--body-font); }
+    body { background-color: #FAF8EE; color: var(--brand-navy); line-height: 1.6; overflow-x: clip; font-family: var(--body-font); }
+    p { text-align: justify; text-justify: inter-word; }
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
     img { max-width: 100%; height: auto; display: block; }
@@ -185,6 +488,12 @@
       letter-spacing: 1.6px;
       white-space: nowrap;
     }
+    .nav-mobile-btn {
+      display: none !important;
+    }
+    .mobile-drawer {
+      display: none !important;
+    }
 
     /* Banner Bottom Main Content (Text arrangement matching reference) */
     .banner-main {
@@ -244,15 +553,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 38px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 12px 28px;
+      min-height: 48px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       color: #ffffff;
       background: transparent;
-      border-radius: 0px;
-      font-family: 'Jost', sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 1.6px;
+      border-radius: 999px;
+      font-family: var(--body-font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
@@ -264,7 +574,9 @@
     .button-inquiry:hover {
       background: #ffffff;
       color: #070e0a;
-      box-shadow: 0 4px 20px rgba(255,255,255,0.25);
+      border-color: #ffffff;
+      box-shadow: 0 6px 22px rgba(255,255,255,0.25);
+      transform: translateY(-2px);
     }
 
     /* Slick Slider Chevrons (< >) at Bottom Center */
@@ -414,7 +726,7 @@
       position: relative;
       height: 230vh;
       background: #FAF8EE;
-      margin: 70px 0 0 0;
+      margin: 0;
       padding: 0;
     }
 
@@ -502,199 +814,417 @@
       object-fit: cover;
       object-position: center center;
     }
+        .about-mobile-tag {
+      display: none !important;
+    }
+
+
 
     /* ======================================================== */
-    /* ARCHITECTURAL ZOOM & DAY-TO-NIGHT COUNTER SHOWCASE       */
+    /* MASTER RESPONSIVE MOBILE NAVIGATION & HOMEPAGE ADAPTATION */
     /* ======================================================== */
-    #counterZoomSection {
-      position: relative;
-      height: 250vh;
-      background: #06090e;
-      margin: 70px 0 0 0;
-      padding: 0;
-    }
-
-    .counter-sticky-wrapper {
-      position: sticky;
-      top: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #06090e;
-    }
-
-    /* Zooming Background Container */
-    .counter-bg-zoom-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-      will-change: transform;
-      z-index: 1;
-    }
-
-    .counter-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
-      will-change: opacity;
-    }
-
-    .counter-bg-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 9, 14, 0.45) 0%, rgba(6, 9, 14, 0.1) 40%, rgba(6, 9, 14, 0.5) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Giant Background Typographic Banner (Authentic Glassy Frosted Aesthetic) */
-    .counter-giant-title {
-      position: absolute;
-      top: max(88px, 11vh);
-      left: 0;
-      width: 100%;
-      white-space: nowrap;
-      font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(4rem, 10vw, 11rem);
-      font-weight: 800;
-      letter-spacing: clamp(6px, 1.2vw, 16px);
-      text-transform: uppercase;
-      
-      /* Pure Glassy Text Effect: Not solid white, but luxurious frosted glass */
-      color: rgba(245, 238, 228, 0.28);
-      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.65);
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.7);
-      
-      pointer-events: none;
-      z-index: 3;
-      user-select: none;
-      will-change: transform, opacity;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(25px);
-    }
-
-    /* Staggered Counter Cards Container */
-    .counter-cards-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: auto;
-    }
-
-    /* Counter Cards: Luxury Parchment Style */
-    .counter-card {
-      position: absolute;
-      background: #F2E6D6;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      padding: clamp(16px, 1.6vw, 24px) clamp(18px, 1.8vw, 28px);
-      border-radius: 4px;
-      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.4);
-      will-change: transform, opacity;
-      transition: box-shadow 0.25s ease;
-      cursor: default;
-      opacity: 0; /* Starts hidden, floats in as the image zooms out */
-      transform: translateY(45px);
-    }
-
-    .counter-card:hover {
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.58);
-    }
-
-    .counter-card-num {
-      font-family: 'Nanum Myeongjo', Georgia, serif;
-      font-size: clamp(1.7rem, 2.1vw, 2.35rem);
-      font-weight: 700;
-      color: #465665;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }
-
-    .counter-card-tag {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #7b8791;
-      margin-bottom: 10px;
-    }
-
-    .counter-card-desc {
-      font-family: 'Jost', sans-serif;
-      font-size: clamp(0.82rem, 0.92vw, 0.92rem);
-      font-weight: 400;
-      line-height: 1.55;
-      color: #7b8791;
-    }
-
-    /* Exact 4-Column Brickwork Placement with Navbar Clearance */
-    /* --cs (set by JS) scales the whole brickwork so every card fits inside the viewport height */
-    .counter-card { transform-origin: top left; width: calc(min(23vw, 320px) / var(--cs, 1)); }
-    .card-pos-1 { left: 2vw;  top: calc(90px + 0px   * var(--cs, 1)); }
-    .card-pos-2 { left: 50vw; top: calc(90px + 0px   * var(--cs, 1)); }
-    .card-pos-3 { left: 26vw; top: calc(90px + 215px * var(--cs, 1)); }
-    .card-pos-4 { left: 74vw; top: calc(90px + 195px * var(--cs, 1)); }
-    .card-pos-5 { left: 50vw; top: calc(90px + 405px * var(--cs, 1)); }
-    .card-pos-6 { left: 26vw; top: calc(90px + 505px * var(--cs, 1)); }
-
-    @media (max-width: 1024px) {
-      .card-pos-1 { left: 2vw;  top: 8vh;  width: 28vw; }
-      .card-pos-2 { left: 50vw; top: 8vh;  width: 28vw; }
-      .card-pos-3 { left: 2vw;  top: 36vh; width: 28vw; }
-      .card-pos-4 { left: 68vw; top: 36vh; width: 28vw; }
-      .card-pos-5 { left: 50vw; top: 62vh; width: 28vw; }
-      .card-pos-6 { left: 2vw;  top: 62vh; width: 28vw; }
-    }
-
     @media (max-width: 900px) {
-      .responsive-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
-      .responsive-grid-3 { grid-template-columns: 1fr !important; }
-      .responsive-grid-2 { grid-template-columns: 1fr !important; }
-      .nav-links-menu { display: none !important; }
-      .nav-mobile-btn { display: block !important; }
-      .hero-search-grid { grid-template-columns: 1fr !important; }
-      .prop-dropdown { position: static !important; width: 100% !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; background: #f8fafc !important; }
-      .hero-bottom-container { padding: 0 24px 36px !important; flex-direction: column !important; align-items: flex-start !important; gap: 24px !important; }
-      .hero-right-col { width: 100% !important; flex-direction: column !important; align-items: flex-start !important; }
-      .hero-brand-center { font-size: 1.3rem !important; }
-      #aboutExpandSection { height: 180vh; margin: 70px 0 0 0; padding: 0; }
-      .about-text-content { width: 90vw !important; max-width: 100% !important; padding: 24px !important; }
-      .about-h2 { font-size: 1.85rem !important; }
-      .about-p { font-size: 0.95rem !important; }
-      .about-image-expand-box { width: 92vw; height: 92vw; transform: translate(0, 40px); }
-
-      #counterZoomSection { height: auto; min-height: 100vh; margin: 70px 0 0 0; padding: 0; }
-      .counter-sticky-wrapper { position: relative; height: auto; min-height: 100vh; padding: 70px 0 0 0; }
-      .counter-cards-container {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
-        padding: 24px;
-        z-index: 10;
+      /* 1. Header & Mobile Navbar: Logo on Left, Hamburger on Right */
+      .header {
+        padding: 14px 0 !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 10001 !important;
+        background: rgba(31, 52, 63, 0.96) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        border-bottom: 1px solid rgba(179, 182, 183, 0.18) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+        transition: background-color 0.3s ease, border-color 0.3s ease !important;
       }
-      .card-pos-1, .card-pos-2, .card-pos-3, .card-pos-4, .card-pos-5, .card-pos-6 {
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
+      .holder {
+        padding: 0 20px !important;
+        max-width: 100% !important;
+      }
+      .header-block {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        min-height: 48px !important;
+        gap: 0 !important;
+        width: 100% !important;
+      }
+      /* Hide desktop nav items on mobile */
+      .header-nav-list,
+      .header-nav-right {
+        display: none !important;
+      }
+      /* Logo pinned to the LEFT */
+      .header-logo {
+        order: 1 !important;
+        margin: 0 !important;
+        text-align: left !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+      }
+      .header-logo a {
+        display: flex !important;
+        align-items: center !important;
+      }
+      .header-logo img {
+        height: 38px !important;
+        max-height: 38px !important;
+        width: auto !important;
+        object-fit: contain !important;
+      }
+      /* Hamburger button pinned to the RIGHT */
+      .nav-mobile-btn,
+      #mobileBtn {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(179, 182, 183, 0.25) !important;
+        color: #ffffff !important;
+        font-size: 1.45rem !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        z-index: 10002 !important;
+        transition: all 0.25s ease !important;
+      }
+      #mobileBtn:hover,
+      #mobileBtn:active {
+        background: rgba(197, 160, 89, 0.2) !important;
+        color: var(--brand-gold) !important;
+        border-color: var(--brand-gold) !important;
+      }
+
+      /* 2. Full-Screen Luxury Mobile Drawer */
+      .mobile-drawer {
+        position: fixed !important;
+        top: 72px !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100vh - 72px) !important;
+        background: rgba(26, 42, 51, 0.98) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        z-index: 10000 !important;
+        display: none;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-bottom: 2px solid var(--brand-gold) !important;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6) !important;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+      .mobile-drawer.is-open {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+      .mobile-drawer-content {
+        padding: 24px 20px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-height: 100%;
+      }
+      .mobile-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        background: transparent;
+        border: none;
+        padding: 12px 14px;
+        border-radius: 10px;
+        color: #FAF8EE;
+        font-family: var(--body-font);
+        font-size: 1.05rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .mobile-nav-link:hover,
+      .mobile-nav-link.active {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--brand-gold);
+      }
+      .mobile-arrow {
+        font-size: 0.75rem;
+        opacity: 0.5;
+        transition: transform 0.2s ease;
+      }
+      .mobile-caret {
+        font-size: 0.85rem;
+        color: var(--brand-gold);
+        transition: transform 0.25s ease;
+      }
+      .mobile-sub-menu {
+        display: none;
+        padding: 10px 14px 14px 18px;
+        margin: 4px 0 8px 8px;
+        border-left: 2px solid rgba(197, 160, 89, 0.5);
+        background: rgba(0, 0, 0, 0.16);
+        border-radius: 0 10px 10px 0;
+      }
+      .mobile-sub-menu.is-visible {
+        display: block !important;
+      }
+      .mobile-sub-section {
+        margin-bottom: 12px;
+      }
+      .mobile-sub-section:last-child {
+        margin-bottom: 0;
+      }
+      .mobile-sub-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #FAF8EE;
+        text-decoration: none;
+        padding: 6px 0;
+      }
+      .mobile-nested-list {
+        list-style: none;
+        padding: 4px 0 0 10px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mobile-nested-list a {
+        font-size: 0.86rem;
+        color: #b3b6b7;
+        text-decoration: none;
+        display: block;
+        padding: 4px 0;
+        transition: color 0.2s ease;
+      }
+      .mobile-nested-list a:hover {
+        color: var(--brand-gold);
+      }
+      .mobile-drawer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 16px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(179, 182, 183, 0.18);
+      }
+      .mobile-drawer-call {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(179, 182, 183, 0.24);
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .mobile-drawer-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 24px;
+        border-radius: 999px;
+        background: var(--brand-gold);
+        border: 1px solid var(--brand-gold);
+        color: #1f343f;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
+
+      /* 3. Hero Banner Mobile View */
+      .banner {
+        min-height: 580px !important;
+        height: 100svh !important;
+      }
+      .banner-main {
+        bottom: 80px !important;
+        padding: 0 !important;
+      }
+      .banner-block {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+        width: 100% !important;
+      }
+      .banner-h1 {
+        display: block !important;
+        font-size: clamp(2.1rem, 7.8vw, 3.2rem) !important;
+        line-height: 1.1 !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      .bh-l1, .bh-l2 {
+        display: block !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+      .subheading {
         width: 100% !important;
         max-width: 100% !important;
+        margin: 0 !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.14em !important;
+        line-height: 1.45 !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+      .button-inquiry {
+        margin: 8px 0 0 0 !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+      .slick-arrow {
+        bottom: 24px !important;
+      }
+
+      /* 4. About Us Section Mobile View (Clean, Premium, High-End Layout) */
+      #aboutExpandSection {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 50px 0 60px 0 !important;
+        background: #FAF8EE !important;
+        margin: 0 !important;
+      }
+      .about-sticky-wrapper {
+        position: relative !important;
+        top: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 0 20px !important;
+        background: transparent !important;
+      }
+      .about-text-content {
+        position: relative !important;
+        z-index: 2 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
         opacity: 1 !important;
         transform: none !important;
       }
-      .counter-giant-title { font-size: 2.8rem; top: 20px; }
+      .about-breadcrumb {
+        font-size: 0.78rem !important;
+        letter-spacing: 0.22em !important;
+        margin-bottom: 14px !important;
+      }
+      .about-h2 {
+        font-size: clamp(1.75rem, 6.4vw, 2.2rem) !important;
+        line-height: 1.22 !important;
+        margin-bottom: 16px !important;
+        letter-spacing: -0.015em !important;
+      }
+      .about-p {
+        font-size: 0.94rem !important;
+        line-height: 1.68 !important;
+        margin-bottom: 24px !important;
+        text-align: left !important;
+        color: #465665 !important;
+      }
+      .about-accent-line {
+        display: none !important;
+      }
+      .about-image-expand-box {
+        position: relative !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: 290px !important;
+        max-height: 320px !important;
+        border-radius: 24px !important;
+        overflow: hidden !important;
+        margin-top: 28px !important;
+        transform: none !important;
+        box-shadow: 0 16px 36px rgba(31, 52, 63, 0.12) !important;
+        border: 1px solid rgba(197, 160, 89, 0.28) !important;
+      }
+      .about-image-expand-box img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 30% !important;
+      }
+      .about-mobile-tag {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        background: rgba(31, 52, 63, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #FAF8EE;
+        font-family: var(--body-font);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        z-index: 2;
+      }
+      .about-mobile-tag i {
+        color: var(--brand-gold);
+        font-size: 0.75rem;
+      }
+
+      /* 5. Mobile Adjustments for Editorial Blog & Radial */
+      .blog-carousel-container {
+        width: 100% !important;
+        padding: 8px 20px 14px !important;
+        gap: 16px !important;
+        scroll-snap-type: x mandatory !important;
+      }
+      .blog-card-item {
+        flex: 0 0 85vw !important;
+        max-width: 360px !important;
+        scroll-snap-align: center !important;
+      }
+      .radial-cards-stage {
+        grid-template-columns: 1fr !important;
+      }
+      .cta-building-3d-wrap {
+        height: 340px !important;
+      }
     }
 
     /* ======================================================== */
@@ -703,8 +1233,8 @@
     #radialServicesSection {
       position: relative;
       height: 260vh;
-      background-color: #F9F7EE;
-      margin: 70px 0 0 0;
+      background-color: #FAF8EE;
+      margin: 0;
       padding: 0;
       overflow: visible;
     }
@@ -980,7 +1510,7 @@
       background-color: #FAF8EE;
       position: relative;
       height: 200vh; /* recalculated by JS */
-      margin: 70px 0 0 0;
+      margin: 0;
       padding: 0;
     }
 
@@ -1312,18 +1842,19 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 15px 32px;
-      border-radius: 10px;
+      padding: 12px 28px;
+      min-height: 48px;
+      border-radius: 999px;
       background: var(--brand-navy-deep);
       color: #ffffff;
       font-family: var(--body-font);
-      font-size: 0.88rem;
-      font-weight: 500;
-      letter-spacing: 1.6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 8px 20px rgba(31, 52, 63, 0.25);
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(31, 52, 63, 0.22);
     }
 
     .cta-pivora-btn:hover {
@@ -1669,18 +2200,25 @@
 
     @media (max-width: 960px) {
       #testimonialSection {
-        padding: 70px 16px 0;
-        margin: 0;
+        padding: 50px 20px 0 20px !important;
+        margin: 0 !important;
       }
       .testi-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        padding: 0 !important;
+      }
+      .testi-left {
+        padding: 0 !important;
+        width: 100% !important;
       }
       .testi-right {
-        padding: 10px 28px 40px 0;
+        padding: 0 0 40px 0 !important;
+        width: 100% !important;
       }
       .testi-card {
-        padding: 28px 26px;
+        padding: 26px 20px !important;
+        width: 100% !important;
       }
     }
 
@@ -1844,12 +2382,13 @@
 
     @media (max-width: 960px) {
       #faqSection {
-        padding: 70px 16px 0;
-        margin: 0;
+        padding: 50px 20px 0 20px !important;
+        margin: 0 !important;
       }
       .faq-container {
-        grid-template-columns: 1fr;
-        gap: 36px;
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        padding: 0 !important;
       }
       .faq-swirl-watermark {
         display: none;
@@ -2183,8 +2722,52 @@
 
     .sp-acc-header-right {
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+      max-width: 560px;
+    }
+
+    .sp-acc-header-right .sp-acc-subtitle {
+        text-align: left !important;
+        font-size: clamp(0.76rem, 2.7vw, 0.88rem) !important;
+        line-height: 1.45 !important;
+        letter-spacing: -0.01em !important;
+        margin: 0 0 16px 0 !important;
+        max-width: 100% !important;
+      }
+      .sp-sub-desktop {
+        display: none !important;
+      }
+      .sp-sub-mobile {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        width: 100% !important;
+        margin: 0 0 16px 0 !important;
+      }
+      .sp-mob-l1,
+      .sp-mob-l2 {
+        display: block !important;
+        white-space: nowrap !important;
+        font-size: clamp(0.68rem, 2.5vw, 0.78rem) !important;
+        line-height: 1.35 !important;
+        letter-spacing: -0.015em !important;
+        color: var(--brand-navy) !important;
+        text-align: left !important;
+      }
+    .sp-sub-mobile {
+      display: none !important;
+    }
+    .sp-sub-desktop {
+      display: inline !important;
+    }
+
+    .sp-acc-controls {
+      display: flex;
       align-items: center;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     /* Tab switcher for Residential vs Plotting */
@@ -2230,12 +2813,13 @@
       gap: 12px;
       background: #FAF8EE;
       color: #1f343f;
-      font-family: 'Jost', sans-serif;
+      font-family: var(--body-font);
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      padding: 8px 10px 8px 24px;
+      padding: 6px 8px 6px 22px;
+      min-height: 48px;
       border-radius: 999px;
       border: 1.5px solid rgba(70, 86, 101, 0.22);
       text-decoration: none;
@@ -2443,14 +3027,14 @@
     }
 
     .sp-acc-detail {
-      font-family: var(--body-font);
-      font-size: clamp(0.9rem, 1.05vw, 1.0rem);
-      font-weight: 400;
-      color: rgba(250, 248, 238, 0.90);
-      line-height: 1.65;
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.92rem, 1.05vw, 1.02rem) !important;
+      font-weight: 400 !important;
+      color: #ffffff !important;
+      line-height: 1.65 !important;
       max-width: 460px;
       margin: 0 0 24px 0;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     /* Explore Project Button on Card */
@@ -2460,12 +3044,13 @@
       gap: 12px;
       background: #FAF8EE;
       color: #1f343f;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.8rem;
+      font-family: var(--body-font);
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      padding: 7px 8px 7px 22px;
+      padding: 6px 8px 6px 22px;
+      min-height: 48px;
       border-radius: 999px;
       text-decoration: none;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -2505,6 +3090,13 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
+      }
+      .sp-acc-header-right {
+        align-items: flex-start;
+        max-width: 100%;
+      }
+      .sp-acc-header-right .sp-acc-subtitle {
+        text-align: left !important;
       }
       .sp-accordion-group {
         flex-direction: column;
@@ -2781,13 +3373,108 @@
           </ul>
         </div>
 
-        <!-- Mobile Toggle Button -->
-        <button id="mobileBtn" class="nav-mobile-btn" aria-label="Toggle navigation" style="display: none; background: transparent; border: none; font-size: 1.5rem; color: #ffffff; cursor: pointer;">
+        <!-- Mobile Toggle Button (Three Lines) -->
+        <button id="mobileBtn" class="nav-mobile-btn" aria-label="Toggle navigation menu" type="button">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- ======================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                -->
+  <!-- ======================================================== -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-content">
+      <nav class="mobile-drawer-nav">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="index.html" class="mobile-nav-link active">
+              <span>Home</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="mobile-nav-link">
+              <span>About Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobilePropToggle">
+              <span>Properties</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobilePropSub">
+              <div class="mobile-sub-section">
+                <a href="properties.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-building-user"></i> Residential Properties (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="residential-1.html">&bull; The Grand Emerald (3-4 BHK)</a></li>
+                  <li><a href="residential-2.html">&bull; Palm Crest Villas (4 BHK)</a></li>
+                  <li><a href="residential-3.html">&bull; Skyline Imperial (5 BHK)</a></li>
+                </ul>
+              </div>
+              <div class="mobile-sub-section">
+                <a href="plotting.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-map-location-dot"></i> Plotting Developments (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="plotting-1.html">&bull; Green Valley Township Plots</a></li>
+                  <li><a href="plotting-2.html">&bull; Royal Meadows Farmhouse Plots</a></li>
+                  <li><a href="plotting-3.html">&bull; Metro Boulevard Commercial Plots</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a href="services.html" class="mobile-nav-link">
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobileNriToggle">
+              <span>NRI Support</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobileNriSub">
+              <ul class="mobile-nested-list">
+                <li><a href="legal-information.html"><i class="fa-solid fa-scale-balanced"></i> Legal Information</a></li>
+                <li><a href="loan-help.html"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Help</a></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="blog.html" class="mobile-nav-link">
+              <span>Editorial &amp; Blogs</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="mobile-nav-link">
+              <span>Contact Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Drawer Footer Actions -->
+      <div class="mobile-drawer-actions">
+        <a href="tel:9494168733" class="mobile-drawer-call">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91 949-416-8733</span>
+        </a>
+        <a href="contact.html" class="mobile-drawer-cta">
+          <span>Book A Consultation</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================== -->
   <!-- HERO BANNER SECTION (MATCHING REFERENCE EXACTLY)         -->
@@ -2801,20 +3488,6 @@
       <div class="banner-slide" style="background-image: url('https://tref.digitaldesignnyc.co/wp-content/uploads/2023/12/slide3-1.jpeg');"></div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobileDrawer" style="display: none; position: fixed; top: 80px; left: 0; width: 100%; background: rgba(31, 52, 63, 0.98); backdrop-filter: blur(14px); padding: 24px; z-index: 9999; border-bottom: 1px solid rgba(179, 182, 183, 0.22);">
-      <ul style="display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0;">
-        <li><a href="index.html" style="color: #b3b6b7; font-weight: 700; font-size: 1.05rem;">Home</a></li>
-        <li><a href="about.html" style="color: #ffffff; font-size: 1rem;">About</a></li>
-        <li><a href="properties.html" style="color: #ffffff; font-size: 1rem;">Residential Properties (3)</a></li>
-        <li><a href="plotting.html" style="color: #ffffff; font-size: 1rem;">Plotting Developments (3)</a></li>
-        <li><a href="services.html" style="color: #ffffff; font-size: 1rem;">Services</a></li>
-        <li><a href="nri-corner.html" style="color: #ffffff; font-size: 1rem;">NRI Corner</a></li>
-        <li><a href="blog.html" style="color: #ffffff; font-size: 1rem;">Blogs</a></li>
-        <li><a href="contact.html" style="color: #ffffff; font-size: 1rem;">Contact</a></li>
-        <li><a href="tel:9494168733" style="color: #b3b6b7; font-size: 1rem; font-weight: 600;">949-416-8733</a></li>
-      </ul>
-    </div>
 
     <!-- Banner Main: Exact Horizontal Text Arrangement Matching Reference -->
     <div class="banner-main">
@@ -2822,7 +3495,7 @@
         <div class="banner-block vis" id="bannerBlock">
           <h1 class="banner-h1"><span class="bh-l1">One Roof Properties</span><span class="bh-l2">Trusted Advisory</span></h1>
           <div class="subheading">Discover Exceptional Property Opportunities &bull; Residential Homes &bull; Plots &bull; Smart Investments</div>
-          <a href="contact.html" class="button-inquiry">Book A Consultation</a>
+          <a href="contact.html" class="button-inquiry"><span>Book A Consultation</span></a>
         </div>
       </div>
     </div>
@@ -2850,97 +3523,28 @@
           But it's not just about the buildings and the skylines, our environments are Designed to connect with who you are, to enhance the everyday, and to create a true sense of belonging.
         </p>
         <div style="display: flex; align-items: center; gap: 24px; margin-top: 24px;">
-          <a href="about.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #465665; text-decoration: none; border-bottom: 1.5px solid rgba(70, 86, 101, 0.45); padding-bottom: 4px; transition: all 0.3s ease;" onmouseover="this.style.color='#1e293b'; this.style.borderColor='#1e293b';" onmouseout="this.style.color='#465665'; this.style.borderColor='rgba(70, 86, 101, 0.45)';">
-            Explore Our Story &rarr;
+          <a href="about.html" class="about-story-btn">
+            <span>Explore Our Story</span>
+            <span class="cta-btn-arrow">&rarr;</span>
           </a>
         </div>
         <!-- Vertical Slate Accent Line -->
-        <div style="width: 1px; height: 90px; background: rgba(70, 86, 101, 0.28); margin-top: 32px;"></div>
+        <div class="about-accent-line" style="width: 1px; height: 90px; background: rgba(70, 86, 101, 0.28); margin-top: 32px;"></div>
       </div>
 
       <!-- Right Expanding Circular Image Container -->
       <div class="about-image-expand-box" id="aboutImageExpandBox">
         <img src="assets/one-roof-office-about.jpg" alt="One Roof Properties Corporate Office" loading="eager" decoding="async">
+        <div class="about-mobile-tag">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Corporate Headquarters &bull; Baner, Pune</span>
+        </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ======================================================== -->
-  <!-- ARCHITECTURAL ZOOM & DAY-TO-NIGHT COUNTER SHOWCASE       -->
-  <!-- ======================================================== -->
-  <section id="counterZoomSection">
-    
-    <!-- Sticky Viewport Wrapper -->
-    <div class="counter-sticky-wrapper" id="counterStickyWrapper">
-      
-      <!-- Zooming Background Container (scales smoothly from 1.35 to 1.0) -->
-      <div class="counter-bg-zoom-container" id="counterBgZoom">
-        
-        <!-- Day View Image (Crossfades from 1 to 0) -->
-        <img src="assets/counter-day.jpg" id="counterDayImg" alt="One Roof Masterplan Architecture Day View" class="counter-bg-img" style="opacity: 1;" onerror="this.onerror=null; this.src='https://static.tildacdn.com/tild6534-6132-4330-a233-656665623565/Khodynka_Field.jpg';">
-        
-        <!-- Night View Image (Crossfades from 0 to 1 with illuminated towers & night skyline) -->
-        <img src="assets/counter-night.jpg" id="counterNightImg" alt="One Roof Masterplan Architecture Night View" class="counter-bg-img" style="opacity: 0;" onerror="this.onerror=null; this.src='https://static.tildacdn.com/tild6234-6239-4338-b864-666632346636/2.jpg';">
 
-        <!-- Cinematic Radial Overlay for Contrast -->
-        <div class="counter-bg-overlay"></div>
-      </div>
-
-      <!-- Giant Architectural Typographic Background (Parallax Shift) -->
-      <div class="counter-giant-title" id="counterGiantTitle">
-        ONE ROOF &bull; ARCHITECTURE &bull; MASTERPLAN
-      </div>
-
-      <!-- Staggered Counter Cards Container (4-Column Brickwork Masonry Layout) -->
-      <div class="counter-cards-container" id="counterCardsContainer">
-        
-        <!-- Card 1: Top-Left (Col 1, Row 1) -->
-        <div class="counter-card card-pos-1">
-          <div class="counter-card-num"><span class="counter-val" data-target="18">18</span> BUILDINGS</div>
-          <div class="counter-card-tag">8 TO 32 STORIES</div>
-          <div class="counter-card-desc">Varying architectural tower heights offering stunning panoramic city & lakefront views.</div>
-        </div>
-
-        <!-- Card 2: Top-Center-Right (Col 3, Row 1) -->
-        <div class="counter-card card-pos-2">
-          <div class="counter-card-num"><span class="counter-val" data-target="150">150</span> ACRES</div>
-          <div class="counter-card-tag">OF TOTAL GROUNDS</div>
-          <div class="counter-card-desc">A private sanctuary for living, leisure, and relaxation, shielded from city bustle.</div>
-        </div>
-
-        <!-- Card 3: Mid-Left (Col 2, Row 2) -->
-        <div class="counter-card card-pos-3">
-          <div class="counter-card-num"><span class="counter-val" data-target="35">35</span> ACRES</div>
-          <div class="counter-card-tag">OF LANDSCAPING</div>
-          <div class="counter-card-desc">Premium outdoor botanical amenities, wellness zones, meditation lawns, and lush parks.</div>
-        </div>
-
-        <!-- Card 4: Far-Right (Col 4, Row 2) -->
-        <div class="counter-card card-pos-4">
-          <div class="counter-card-num"><span class="counter-val" data-target="1280">1,280</span> RESIDENCES</div>
-          <div class="counter-card-tag">AS FEW AS 2 RESIDENCES PER FLOOR</div>
-          <div class="counter-card-desc">Over 80 unique floor plans designed for generous cross-ventilation and personalized living.</div>
-        </div>
-
-        <!-- Card 5: Lower-Center-Right (Col 3, Row 3) -->
-        <div class="counter-card card-pos-5">
-          <div class="counter-card-num"><span class="counter-val" data-target="45000">45,000</span> SQ.FT.</div>
-          <div class="counter-card-tag">OF CLUBHOUSE & RETAIL</div>
-          <div class="counter-card-desc">Exclusive member lounges, commercial suites, sports arenas, and high-street shopping.</div>
-        </div>
-
-        <!-- Card 6: Bottom-Left (Col 2, Row 4) -->
-        <div class="counter-card card-pos-6">
-          <div class="counter-card-num">100% CLEAR</div>
-          <div class="counter-card-tag">RERA REGISTERED TITLES</div>
-          <div class="counter-card-desc">Immediate title registry, legal documentation, and approvals from premier institutional banks.</div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
 
   <!-- ======================================================== -->
   <!-- EXPANDING PROJECT ACCORDION SHOWCASE (SPACIAZ INSPIRED)  -->
@@ -2957,26 +3561,35 @@
             <span>Signature Property Portfolios</span>
           </div>
           <h2 class="sp-acc-title">
-            Discover luxury living at an exceptional value
+            Discover luxury living<br>at an exceptional value
           </h2>
         </div>
 
         <div class="sp-acc-header-right">
-          <!-- Portfolio Filter Switcher -->
-          <div class="sp-acc-tabs" role="tablist" aria-label="Project Portfolios">
-            <button class="sp-acc-tab-btn active" id="spTabRes" role="tab" aria-selected="true" data-target="residential">
-              Residential
-            </button>
-            <button class="sp-acc-tab-btn" id="spTabPlot" role="tab" aria-selected="false" data-target="plotting">
-              Plotting
-            </button>
-          </div>
+          <p class="sp-acc-subtitle">
+            <span class="sp-sub-desktop">Explore our curated residential residences and verified premium<br>plotting developments across prime Pune destinations.</span>
+            <span class="sp-sub-mobile">
+              <span class="sp-mob-l1">Explore our curated residential residences &amp; verified</span>
+              <span class="sp-mob-l2">premium plotting developments across prime Pune destinations.</span>
+            </span>
+          </p>
+          <div class="sp-acc-controls">
+            <!-- Portfolio Filter Switcher -->
+            <div class="sp-acc-tabs" role="tablist" aria-label="Project Portfolios">
+              <button class="sp-acc-tab-btn active" id="spTabRes" role="tab" aria-selected="true" data-target="residential">
+                Residential
+              </button>
+              <button class="sp-acc-tab-btn" id="spTabPlot" role="tab" aria-selected="false" data-target="plotting">
+                Plotting
+              </button>
+            </div>
 
-          <!-- View All Projects Button -->
-          <a href="properties.html" class="sp-acc-viewall-btn" id="spViewAllBtn">
-            <span>View All Projects</span>
-            <span class="sp-acc-viewall-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-          </a>
+            <!-- View All Projects Button -->
+            <a href="properties.html" class="sp-acc-viewall-btn" id="spViewAllBtn">
+              <span>View All Projects</span>
+              <span class="sp-acc-viewall-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -3449,7 +4062,7 @@
             <div>
               <div class="testi-quote-mark">&ldquo;</div>
               <p class="testi-quote">
-                "Working with More Roof Properties has been an exceptional experience. Their support in shortlisting our residential apartment in Pune and assisting our family in ensuring every legal check and registration ran smoothly has been invaluable. We are grateful and highly recommend their team!"
+                "Working with One Roof Properties has been an exceptional experience. Their support in shortlisting our residential apartment in Pune and assisting our family in ensuring every legal check and registration ran smoothly has been invaluable. We are grateful and highly recommend their team!"
               </p>
             </div>
             <div class="testi-author">
@@ -3466,7 +4079,7 @@
             <div>
               <div class="testi-quote-mark">&ldquo;</div>
               <p class="testi-quote">
-                "Finding a clear-title residential plot in a high-growth Pune corridor felt overwhelming until we connected with More Roof Properties. Their transparent consultation, budget alignment, and on-ground verification gave us complete confidence in our investment."
+                "Finding a clear-title residential plot in a high-growth Pune corridor felt overwhelming until we connected with One Roof Properties. Their transparent consultation, budget alignment, and on-ground verification gave us complete confidence in our investment."
               </p>
             </div>
             <div class="testi-author">
@@ -3483,7 +4096,7 @@
             <div>
               <div class="testi-quote-mark">&ldquo;</div>
               <p class="testi-quote">
-                "As an NRI investing in India from abroad, having a trustworthy advisory team on the ground made all the difference. More Roof Properties handled property comparisons, regulatory guidance, and end-to-end documentation with remarkable professionalism."
+                "As an NRI investing in India from abroad, having a trustworthy advisory team on the ground made all the difference. One Roof Properties handled property comparisons, regulatory guidance, and end-to-end documentation with remarkable professionalism."
               </p>
             </div>
             <div class="testi-author">
@@ -3504,7 +4117,8 @@
     <div class="faq-container">
       <!-- Left Column: Title, Subtitle & Watermark Swirl -->
       <div class="faq-left">
-        <h2 class="faq-title">Frequently Asked<br>Questions?</h2>
+        <span class="faq-eyebrow">Frequently Asked Questions</span>
+        <h2 class="faq-title">Frequently Asked Questions</h2>
         <p class="faq-subtitle">
           Discover thoughtful answers designed to bring greater confidence, clarity and ease to your journey with One Roof Properties.
         </p>
@@ -3518,13 +4132,13 @@
         <!-- FAQ 1 (Open by default) -->
         <div class="faq-item active">
           <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)" aria-expanded="true">
-            <span class="faq-question-text">1. What types of properties does More Roof Properties offer?</span>
+            <span class="faq-question-text">1. What types of properties does One Roof Properties offer?</span>
             <span class="faq-icon-circle"><i class="fa-solid fa-chevron-down"></i></span>
           </button>
           <div class="faq-answer-wrap">
             <div class="faq-answer-inner">
               <div class="faq-answer-content">
-                More Roof Properties offers a range of residential properties, including flats, apartments, and independent homes, along with residential plots for customers looking to build their dream homes or invest in real estate.
+                One Roof Properties offers a range of residential properties, including flats, apartments, and independent homes, along with residential plots for customers looking to build their dream homes or invest in real estate.
               </div>
             </div>
           </div>
@@ -3548,7 +4162,7 @@
         <!-- FAQ 3 -->
         <div class="faq-item">
           <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
-            <span class="faq-question-text">3. What real estate services does More Roof Properties provide?</span>
+            <span class="faq-question-text">3. What real estate services does One Roof Properties provide?</span>
             <span class="faq-icon-circle"><i class="fa-solid fa-chevron-down"></i></span>
           </button>
           <div class="faq-answer-wrap">
@@ -3563,7 +4177,7 @@
         <!-- FAQ 4 -->
         <div class="faq-item">
           <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
-            <span class="faq-question-text">4. Can NRIs invest in properties in India through More Roof Properties?</span>
+            <span class="faq-question-text">4. Can NRIs invest in properties in India through One Roof Properties?</span>
             <span class="faq-icon-circle"><i class="fa-solid fa-chevron-down"></i></span>
           </button>
           <div class="faq-answer-wrap">
@@ -3578,7 +4192,7 @@
         <!-- FAQ 5 -->
         <div class="faq-item">
           <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
-            <span class="faq-question-text">5. How can I contact More Roof Properties to enquire about a property?</span>
+            <span class="faq-question-text">5. How can I contact One Roof Properties to enquire about a property?</span>
             <span class="faq-icon-circle"><i class="fa-solid fa-chevron-down"></i></span>
           </button>
           <div class="faq-answer-wrap">
@@ -3848,20 +4462,24 @@
     }
 
     /* ===== GIANT HORIZONTAL SCROLLING "ONE ROOF PROPERTIES" BANNER ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');
+
     .orf-marquee-banner {
       width: 100%;
       overflow: hidden;
       position: relative;
-      padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 3vw, 34px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.22);
+      padding: clamp(40px, 5.5vw, 72px) 0 clamp(36px, 5vw, 64px);
+      border-top: 1px solid rgba(197, 160, 89, 0.28);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+      background: rgba(0, 0, 0, 0.28);
     }
     .orf-marquee-track {
+      position: relative;
+      z-index: 3;
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: orfMarqueeScroll 26s linear infinite;
+      animation: orfMarqueeScroll 28s linear infinite;
     }
     .orf-marquee-track:hover {
       animation-play-state: paused;
@@ -3877,35 +4495,36 @@
       white-space: nowrap;
     }
     .orf-marquee-text {
-      font-family: var(--head-font), 'Cinzel', 'Playfair Display', Georgia, serif;
-      font-size: clamp(3.4rem, 7.8vw, 6.8rem);
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(4.5rem, 11vw, 9.8rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 0.35em;
-      padding: 0 clamp(16px, 2vw, 32px);
-      line-height: 1.1;
+      gap: 0.42em;
+      padding: 0 clamp(24px, 3.5vw, 56px);
+      line-height: 1.05;
       user-select: none;
     }
     .orf-marquee-chunk {
       display: inline-block;
-      background-image: url('assets/about-building.jpg');
+      background-image: url('assets/footer-word-bg.jpg');
       background-size: cover;
-      background-position: center 55%;
+      background-position: center center;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
-      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.7);
-      filter: brightness(1.28) contrast(1.18) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
+      -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.75);
+      filter: brightness(1.25) contrast(1.2) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
     }
     .orf-marquee-bullet {
-      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
       color: #c5a059;
-      opacity: 0.75;
-      padding: 0 clamp(12px, 1.5vw, 24px);
+      opacity: 0.95;
+      text-shadow: 0 0 14px rgba(197, 160, 89, 0.75);
+      padding: 0 clamp(16px, 2.5vw, 36px);
       line-height: 1;
       display: inline-block;
       user-select: none;
@@ -4211,6 +4830,21 @@
       const threshold = aboutSec ? Math.max(80, aboutSec.offsetTop - 90) : (window.innerHeight - 90);
       const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
       const phoneLink = mainHeader.querySelector('.header-phone');
+      const mobileBtnEl = document.getElementById('mobileBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      const isMobile = window.innerWidth <= 900;
+      const isDrawerOpen = drawer && drawer.classList.contains('is-open');
+
+      if (isDrawerOpen) {
+        mainHeader.style.position = 'fixed';
+        mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+        mainHeader.style.borderColor = 'rgba(179, 182, 183, 0.18)';
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
+        return;
+      }
 
       if (window.scrollY >= threshold) {
         mainHeader.style.position = 'fixed';
@@ -4222,16 +4856,24 @@
         mainHeader.style.borderBottom = '1px solid rgba(70, 86, 101, 0.16)';
         navLinks.forEach(a => { a.style.color = '#1f343f'; });
         if (phoneLink) phoneLink.style.color = '#1f343f';
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#1f343f';
+          mobileBtnEl.style.borderColor = 'rgba(70, 86, 101, 0.25)';
+        }
       } else {
-        mainHeader.style.position = 'absolute';
-        mainHeader.style.background = 'transparent';
-        mainHeader.style.backdropFilter = 'none';
-        mainHeader.style.webkitBackdropFilter = 'none';
-        mainHeader.style.padding = '34px 0 0';
-        mainHeader.style.boxShadow = 'none';
-        mainHeader.style.borderBottom = 'none';
+        mainHeader.style.position = isMobile ? 'fixed' : 'absolute';
+        mainHeader.style.background = isMobile ? 'rgba(31, 52, 63, 0.96)' : 'transparent';
+        mainHeader.style.backdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.webkitBackdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.padding = isMobile ? '14px 0' : '34px 0 0';
+        mainHeader.style.boxShadow = isMobile ? '0 4px 20px rgba(0, 0, 0, 0.25)' : 'none';
+        mainHeader.style.borderBottom = isMobile ? '1px solid rgba(179, 182, 183, 0.18)' : 'none';
         navLinks.forEach(a => { a.style.color = '#ffffff'; });
         if (phoneLink) phoneLink.style.color = '#ffffff';
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
       }
     }
     window.addEventListener('scroll', updateNavbarBackground, { passive: true });
@@ -4239,14 +4881,73 @@
     updateNavbarBackground();
 
     // ========================================================
-    // 4. MOBILE DRAWER NAVIGATION
+    // 4. MASTER MOBILE DRAWER & NAVIGATION CONTROLLER
     // ========================================================
     const mobileBtn = document.getElementById('mobileBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobilePropToggle = document.getElementById('mobilePropToggle');
+    const mobilePropSub = document.getElementById('mobilePropSub');
+    const mobileNriToggle = document.getElementById('mobileNriToggle');
+    const mobileNriSub = document.getElementById('mobileNriSub');
+
     if (mobileBtn && mobileDrawer) {
-      mobileBtn.addEventListener('click', () => {
-        mobileDrawer.style.display = (mobileDrawer.style.display === 'block' ? 'none' : 'block');
+      function toggleMobileMenu() {
+        const isOpen = mobileDrawer.classList.contains('is-open');
+        if (isOpen) {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        } else {
+          mobileDrawer.classList.add('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          if (mainHeader) {
+            mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+            mobileBtn.style.color = '#ffffff';
+          }
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
       });
+
+      // Close drawer when any internal navigation link is clicked
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        });
+      });
+
+      // Mobile Nested Dropdown Accordions
+      if (mobilePropToggle && mobilePropSub) {
+        mobilePropToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobilePropSub.classList.toggle('is-visible');
+          const caret = mobilePropToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      if (mobileNriToggle && mobileNriSub) {
+        mobileNriToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobileNriSub.classList.toggle('is-visible');
+          const caret = mobileNriToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
     }
 
     // ========================================================
@@ -4276,18 +4977,13 @@
       const vh = window.innerHeight;
 
       if (isMobile) {
-        const startSize = vw * 0.92;
-        const currentW = startSize + ((vw - startSize) * ease);
-        const currentH = startSize + ((vh - startSize) * ease);
-        const currentRadius = 50 * (1 - ease);
-        const currentY = 40 * (1 - ease);
-
-        aboutImageBox.style.width = `${currentW}px`;
-        aboutImageBox.style.height = `${currentH}px`;
-        aboutImageBox.style.borderRadius = `${currentRadius}%`;
-        aboutImageBox.style.transform = `translate(0, ${currentY}px)`;
-        aboutTextContent.style.opacity = `${Math.max(0, 1 - (ease * 2.2))}`;
-        aboutTextContent.style.transform = `translateY(-${ease * 60}px)`;
+        aboutImageBox.style.width = '';
+        aboutImageBox.style.height = '';
+        aboutImageBox.style.borderRadius = '';
+        aboutImageBox.style.transform = '';
+        aboutTextContent.style.opacity = '';
+        aboutTextContent.style.transform = '';
+        return;
       } else {
         // Desktop: Square box (55vw x 55vw) ensures 100% mathematically true circle at rest
         const startW = vw * 0.55;
@@ -4309,125 +5005,7 @@
       }
     }
 
-    // ========================================================
-    // 6. ARCHITECTURAL ZOOM & DAY-TO-NIGHT COUNTER SHOWCASE
-    // ========================================================
-    const counterSection = document.getElementById('counterZoomSection');
-    const counterBgZoom = document.getElementById('counterBgZoom');
-    const counterDayImg = document.getElementById('counterDayImg');
-    const counterNightImg = document.getElementById('counterNightImg');
-    const counterGiantTitle = document.getElementById('counterGiantTitle');
-    const counterCards = document.querySelectorAll('#counterCardsContainer .counter-card');
-    const counterCardsContainer = document.getElementById('counterCardsContainer');
 
-    let countersAnimated = false;
-
-    function animateCountUpNumbers() {
-      const elements = document.querySelectorAll('.counter-val');
-      elements.forEach(el => {
-        const target = parseInt(el.getAttribute('data-target'), 10);
-        if (!target) return;
-        const duration = 1600;
-        const startTime = performance.now();
-
-        function updateCount(currentTime) {
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(1, elapsed / duration);
-          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-          const currentVal = Math.round(target * easeProgress);
-          el.textContent = currentVal.toLocaleString('en-US');
-          if (progress < 1) {
-            requestAnimationFrame(updateCount);
-          } else {
-            el.textContent = target.toLocaleString('en-US');
-          }
-        }
-        requestAnimationFrame(updateCount);
-      });
-    }
-
-    function updateCounterZoomOnScroll() {
-      if (!counterSection || !counterBgZoom || !counterDayImg || !counterNightImg) return;
-
-      const rect = counterSection.getBoundingClientRect();
-      const scrollDist = counterSection.offsetHeight - window.innerHeight;
-      if (scrollDist <= 0) return;
-
-      // Overall scroll progress (0 to 1)
-      let progress = -rect.top / scrollDist;
-      progress = Math.max(0, Math.min(1, progress));
-
-      // 1. ZOOM OUT EFFECT: Starts zoomed in at scale 1.35, then zooms out as you scroll
-      // Zooms out between progress 0.15 and 0.85
-      const zoomProgress = Math.max(0, Math.min(1, (progress - 0.15) / 0.70));
-      const zoomEase = zoomProgress < 0.5 
-        ? 2 * zoomProgress * zoomProgress 
-        : 1 - Math.pow(-2 * zoomProgress + 2, 2) / 2;
-      const currentScale = 1.35 - (0.35 * zoomEase);
-      counterBgZoom.style.transform = `scale(${currentScale.toFixed(4)})`;
-
-      // 2. DAY-TO-NIGHT CROSSFADE (turns from day to night as image zooms out)
-      const nightProgress = Math.max(0, Math.min(1, (progress - 0.20) / 0.60));
-      const nightEase = nightProgress < 0.5 
-        ? 2 * nightProgress * nightProgress 
-        : 1 - Math.pow(-2 * nightProgress + 2, 2) / 2;
-      counterNightImg.style.opacity = `${nightEase.toFixed(3)}`;
-      counterDayImg.style.opacity = `${(1 - nightEase).toFixed(3)}`;
-
-      // 3. "AND THEN THIS LINE COME" - Glassy Architectural Title enters in Phase 2
-      if (counterGiantTitle) {
-        // Appears smoothly between progress 0.08 and 0.28
-        const titleProgress = Math.max(0, Math.min(1, (progress - 0.08) / 0.20));
-        const titleEase = titleProgress < 0.5
-          ? 2 * titleProgress * titleProgress
-          : 1 - Math.pow(-2 * titleProgress + 2, 2) / 2;
-
-        const shiftX = -progress * 160;
-        const shiftY = (1 - titleEase) * 25;
-        counterGiantTitle.style.opacity = `${titleEase.toFixed(3)}`;
-        counterGiantTitle.style.transform = `translateX(${shiftX.toFixed(1)}px) translateY(${shiftY.toFixed(1)}px)`;
-      }
-
-      // 4. "HOW THE BACKGROUND IMAGE ZOOM OUT THEN THIS COUNTER BOXES WILL COME"
-      // Counter boxes float up and emerge smoothly as the background zooms out (progress 0.26 to 0.78)
-      if (window.innerWidth > 820) {
-        // Fit all cards inside the pinned viewport (lowest card bottom ~ 90 + 660 * scale)
-        const fitScale = window.innerWidth > 1024
-          ? Math.max(0.5, Math.min(1, (window.innerHeight - 102) / 660))
-          : 1;
-        counterCardsContainer.style.setProperty('--cs', fitScale.toFixed(3));
-        const cardStageProgress = Math.max(0, Math.min(1, (progress - 0.25) / 0.48));
-
-        counterCards.forEach((card, idx) => {
-          // Staggered arrival for each card
-          const cardDelay = idx * 0.08;
-          const cardNorm = Math.max(0, Math.min(1, (cardStageProgress - cardDelay) / (1 - cardDelay)));
-          const cardEase = cardNorm < 0.5
-            ? 2 * cardNorm * cardNorm
-            : 1 - Math.pow(-2 * cardNorm + 2, 2) / 2;
-
-          card.style.opacity = `${cardEase.toFixed(3)}`;
-          const yOff = (1 - cardEase) * 45;
-          card.style.transform = `translateY(${yOff.toFixed(1)}px) scale(${fitScale.toFixed(3)})`;
-        });
-
-        // Trigger count-up numbers as boxes arrive
-        if (cardStageProgress > 0.35 && !countersAnimated) {
-          countersAnimated = true;
-          animateCountUpNumbers();
-        }
-      } else {
-        // Mobile Layout: cards always visible in responsive grid
-        counterCards.forEach(card => {
-          card.style.opacity = '1';
-          card.style.transform = 'none';
-        });
-        if (progress > 0.06 && !countersAnimated) {
-          countersAnimated = true;
-          animateCountUpNumbers();
-        }
-      }
-    }
 
     // ========================================================
     // 7. RADIAL SERVICE & PILLAR SHOWCASE (PINNED ROTATING VORTEX)
@@ -4525,7 +5103,6 @@
 
     function onCombinedScroll() {
       updateAboutExpandOnScroll();
-      updateCounterZoomOnScroll();
       updateRadialServicesOnScroll();
     }
 

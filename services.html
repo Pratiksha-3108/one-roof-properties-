@@ -127,21 +127,20 @@
       margin: 0;
     }
 
-    /* Fixed Navigation Header Matching About & Project Pages */
+    /* ======================================================== */
+    /* HEADER (SAME AS HOME PAGE: TRANSPARENT ON HERO, SCROLLED) */
+    /* ======================================================== */
     .header {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1500;
-      padding: 16px 0;
-      background: #38444E;
-      background: rgba(56, 68, 78, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      border-bottom: 1px solid rgba(179, 182, 183, 0.22);
-      transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+      padding: 34px 0 0;
+      background: transparent;
+      box-shadow: none;
+      border-bottom: none;
+      transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
     .holder {
@@ -174,6 +173,7 @@
       width: auto;
       display: block;
       object-fit: contain;
+      filter: none !important;
     }
 
     .header-nav-list {
@@ -194,7 +194,7 @@
     .header-nav-list li {
       font-family: 'Jost', sans-serif;
       font-size: clamp(13px, 0.88vw, 15px);
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: 1.4px;
       text-transform: uppercase;
     }
@@ -214,19 +214,259 @@
       bottom: -3px;
       width: 100%;
       height: 1px;
-      background: #ffffff;
+      background: currentColor;
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.4s ease;
     }
 
-    .header-nav-list a:hover::before,
-    .header-nav-list a.active::before {
+    .header-nav-list a:hover::before {
       transform: scaleX(1);
     }
 
-    .header-nav-list a:hover {
-      color: #d4af37;
+    .nav-mobile-btn,
+    #mobileBtn {
+      display: none !important;
+    }
+
+    .mobile-drawer {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .header-nav-list,
+      .header-nav-right {
+        display: none !important;
+      }
+
+      .header {
+        position: fixed !important;
+        padding: 14px 0 !important;
+        background: rgba(31, 52, 63, 0.96) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+        border-bottom: 1px solid rgba(179, 182, 183, 0.18) !important;
+      }
+
+      .header-block {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        min-height: 44px !important;
+      }
+
+      .header-logo {
+        order: 1 !important;
+        margin: 0 !important;
+      }
+
+      .header-logo img {
+        height: 40px !important;
+      }
+
+      .nav-mobile-btn,
+      #mobileBtn {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(179, 182, 183, 0.25) !important;
+        color: #ffffff !important;
+        font-size: 1.45rem !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .mobile-drawer {
+        position: fixed !important;
+        top: 72px !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100vh - 72px) !important;
+        background: rgba(26, 42, 51, 0.98) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        z-index: 10000 !important;
+        display: none;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-bottom: 2px solid #c5a059 !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+
+      .mobile-drawer.is-open {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      .mobile-drawer-content {
+        padding: 24px 20px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-height: 100%;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(179, 182, 183, 0.14);
+        color: #ffffff;
+        font-family: 'Jost', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-nav-link:hover,
+      .mobile-nav-link.active {
+        background: rgba(197, 160, 89, 0.15);
+        border-color: rgba(197, 160, 89, 0.4);
+        color: #ffffff;
+      }
+
+      .mobile-arrow,
+      .mobile-caret {
+        font-size: 0.78rem;
+        color: #b3b6b7;
+        transition: transform 0.25s ease;
+      }
+
+      .mobile-dropdown-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-sub-menu {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px 14px;
+        background: rgba(17, 30, 38, 0.65);
+        border: 1px solid rgba(179, 182, 183, 0.14);
+        border-radius: 10px;
+      }
+
+      .mobile-sub-menu.is-visible {
+        display: flex !important;
+      }
+
+      .mobile-sub-section {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-sub-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.86rem;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+        border-radius: 6px;
+        transition: background 0.2s ease;
+      }
+
+      .mobile-sub-header i {
+        color: #b3b6b7;
+      }
+
+      .mobile-nested-list {
+        list-style: none;
+        padding: 2px 0 4px 18px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nested-list li a {
+        display: block;
+        padding: 6px 8px;
+        font-size: 0.8rem;
+        color: #b3b6b7;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .mobile-nested-list li a:hover {
+        color: #ffffff;
+      }
+
+      .mobile-drawer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 16px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(179, 182, 183, 0.18);
+      }
+
+      .mobile-drawer-call {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(179, 182, 183, 0.24);
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .mobile-drawer-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 24px;
+        border-radius: 999px;
+        background: #c5a059;
+        border: 1px solid #c5a059;
+        color: #1f343f;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
     }
 
     /* ===================== SERVICES: 3-COLUMN CENTERED SPINE WITH SLIDE ANIMATION ===================== */
@@ -786,140 +1026,100 @@
 <body>
 
   <!-- ======================================================== -->
-  <!-- SERVICES HERO SECTION (MATCHING ABOUT US EDITORIAL STYLE) -->
+  <!-- TOP NAVIGATION BAR (TRANSPARENT ON HERO, BG FROM HOME/ABOUT) -->
   <!-- ======================================================== -->
-  <section class="services-hero" id="servicesHeroSection">
-    <div class="services-hero-bg"></div>
-
-    <!-- Header Navigation Overlay (Matching About & Home Page) -->
-    <header class="header" id="mainHeader">
-      <div class="holder">
-        <div class="header-block">
+  <header class="header" id="mainHeader">
+    <div class="holder">
+      <div class="header-block">
+        <!-- Left Nav Items: Home | About | Properties -->
         <ul class="header-nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
 
-          <li class="dropdown-parent" style="position: relative;"
-            onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';"
-            onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-            <a href="javascript:void(0)"
-              onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }"
-              style="display: flex; align-items: center; gap: 6px;">
-              Properties <i class="fa-solid fa-chevron-down prop-caret"
-                style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
+          <!-- Properties Dropdown with Caret Icon -->
+          <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
+            <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="display: flex; align-items: center; gap: 6px;">
+              Properties <i class="fa-solid fa-chevron-down prop-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
             </a>
 
-            <div class="prop-dropdown"
-              style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(10, 18, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
-              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);">
-                <a href="properties.html"
-                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;"
-                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
-                  onmouseout="this.style.background='transparent';">
+            <!-- Dropdown Card (Residential & Plotting) -->
+            <div class="prop-dropdown" style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
+              <!-- Residential Section -->
+              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.16);">
+                <a href="properties.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
                   <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-building-user" style="color: #60a5fa;"></i> Residential Properties
+                    <i class="fa-solid fa-building-user" style="color: #b3b6b7;"></i> Residential Properties
                   </span>
-                  <span style="font-size: 0.72rem; color: #60a5fa; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="residential-1.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Skyview
-                    Residency (3-4 BHK)</a>
-                  <a href="residential-2.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Palm Crest
-                    Villas (4 BHK)</a>
-                  <a href="residential-3.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Skyline
-                    Imperial (5 BHK)</a>
+                  <a href="residential-1.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Skyview Residency (3-4 BHK)</a>
+                  <a href="residential-2.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Palm Crest Villas (4 BHK)</a>
+                  <a href="residential-3.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Skyline Imperial (5 BHK)</a>
                 </div>
               </div>
 
+              <!-- Plotting Section -->
               <div style="padding-top: 10px;">
-                <a href="plotting.html"
-                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;"
-                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
-                  onmouseout="this.style.background='transparent';">
+                <a href="plotting.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
                   <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-map-location-dot" style="color: #FAF8EE; font-weight: 600;"></i> Plotting Developments
+                    <i class="fa-solid fa-map-location-dot" style="color: #b3b6b7;"></i> Plotting Developments
                   </span>
-                  <span style="font-size: 0.72rem; color: #5e571b; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="plotting-1.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Green
-                    Valley Township Plots</a>
-                  <a href="plotting-2.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Royal
-                    Meadows Farmhouse Plots</a>
-                  <a href="plotting-3.html"
-                    style="font-size: 0.8rem; color: #94a3b8; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#94a3b8';">&bull; Metro
-                    Boulevard Commercial Plots</a>
+                  <a href="plotting-1.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Green Valley Township Plots</a>
+                  <a href="plotting-2.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Royal Meadows Farmhouse Plots</a>
+                  <a href="plotting-3.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Metro Boulevard Commercial Plots</a>
                 </div>
               </div>
             </div>
           </li>
         </ul>
 
+        <!-- Center Uploaded One Roof Properties Logo -->
         <div class="header-logo">
           <a href="index.html">
-            <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties">
+            <img src="assets/one_roof_page-0001.png?v=original" id="navbarLogoImg" alt="One Roof Properties">
           </a>
         </div>
 
+        <!-- Right Nav Items: Services | Blog | NRI Support | Contact Us -->
         <div class="header-nav-right">
           <ul class="header-nav-list">
-            <li><a href="services.html" style="color: #FAF8EE; font-weight: 600;">Services</a></li>
+            <li><a href="services.html" style="color: #b3b6b7; font-weight: 500;">Services</a></li>
             <li><a href="blog.html">Blog</a></li>
 
-            <li class="dropdown-parent" style="position: relative;"
-              onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';"
-              onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
-              <a href="javascript:void(0)"
-                onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }"
-                style="display: flex; align-items: center; gap: 6px;">
-                NRI Support <i class="fa-solid fa-chevron-down nri-caret"
-                  style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
+            <!-- NRI Support Dropdown with Caret Icon -->
+            <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
+              <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="display: flex; align-items: center; gap: 6px;">
+                NRI Support <i class="fa-solid fa-chevron-down nri-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
               </a>
 
-              <div class="nri-dropdown"
-                style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(10, 18, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
-                <a href="legal-information.html"
-                  style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;"
-                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
-                  onmouseout="this.style.background='transparent';">
-                  <div
-                    style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #5e571b; font-size: 1.05rem; flex-shrink: 0;">
+              <!-- Dropdown Card (Legal Information & Loan Help) -->
+              <div class="nri-dropdown" style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
+                <!-- Legal Information -->
+                <a href="legal-information.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
+                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-scale-balanced"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal
-                      Information</div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title
-                      &amp; RERA Guidance</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
                   </div>
                 </a>
 
-                <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 6px 0;"></div>
+                <!-- Separator -->
+                <div style="height: 1px; background: rgba(179, 182, 183, 0.16); margin: 6px 0;"></div>
 
-                <a href="loan-help.html"
-                  style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;"
-                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
-                  onmouseout="this.style.background='transparent';">
-                  <div
-                    style="width: 38px; height: 38px; border-radius: 8px; background: rgba(96, 165, 250, 0.15); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 1.05rem; flex-shrink: 0;">
+                <!-- Loan Help -->
+                <a href="loan-help.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
+                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-hand-holding-dollar"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help
-                    </div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">NRI Home Loans,
-                      Eligibility &amp; Banking</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
@@ -928,9 +1128,115 @@
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
+
+        <!-- Mobile Toggle Button (Three Lines) -->
+        <button id="mobileBtn" class="nav-mobile-btn" aria-label="Toggle navigation menu" type="button">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- ======================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                -->
+  <!-- ======================================================== -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-content">
+      <nav class="mobile-drawer-nav">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="index.html" class="mobile-nav-link">
+              <span>Home</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="mobile-nav-link">
+              <span>About Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobilePropToggle">
+              <span>Properties</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobilePropSub">
+              <div class="mobile-sub-section">
+                <a href="properties.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-building-user"></i> Residential Properties (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="residential-1.html">&bull; Skyview Residency (3-4 BHK)</a></li>
+                  <li><a href="residential-2.html">&bull; Palm Crest Villas (4 BHK)</a></li>
+                  <li><a href="residential-3.html">&bull; Skyline Imperial (5 BHK)</a></li>
+                </ul>
+              </div>
+              <div class="mobile-sub-section">
+                <a href="plotting.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-map-location-dot"></i> Plotting Developments (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="plotting-1.html">&bull; Green Valley Township Plots</a></li>
+                  <li><a href="plotting-2.html">&bull; Royal Meadows Farmhouse Plots</a></li>
+                  <li><a href="plotting-3.html">&bull; Metro Boulevard Commercial Plots</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a href="services.html" class="mobile-nav-link active">
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobileNriToggle">
+              <span>NRI Support</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobileNriSub">
+              <ul class="mobile-nested-list">
+                <li><a href="legal-information.html"><i class="fa-solid fa-scale-balanced"></i> Legal Information</a></li>
+                <li><a href="loan-help.html"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Help</a></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="blog.html" class="mobile-nav-link">
+              <span>Editorial &amp; Blogs</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="mobile-nav-link">
+              <span>Contact Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Drawer Footer Actions -->
+      <div class="mobile-drawer-actions">
+        <a href="tel:9494168733" class="mobile-drawer-call">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91 949-416-8733</span>
+        </a>
+        <a href="contact.html" class="mobile-drawer-cta">
+          <span>Book A Consultation</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SERVICES HERO SECTION (MATCHING ABOUT US EDITORIAL STYLE) -->
+  <!-- ======================================================== -->
+  <section class="services-hero" id="servicesHeroSection">
+    <div class="services-hero-bg"></div>
 
     <!-- Services Title in Website Serif Font (Bottom-Left) -->
     <div class="services-hero-content">
@@ -1117,7 +1423,7 @@
     .orf-footer-main {
       max-width: 1320px;
       margin: 0 auto;
-      padding: clamp(48px, 6vw, 76px) clamp(20px, 4vw, 40px) clamp(36px, 4.5vw, 52px);
+      padding: 70px clamp(20px, 4vw, 40px) clamp(36px, 4.5vw, 52px);
       display: grid;
       grid-template-columns: 1.4fr 0.85fr 1fr 1.15fr;
       gap: clamp(28px, 3.8vw, 56px);
@@ -1280,20 +1586,24 @@
     }
 
     /* ===== GIANT HORIZONTAL SCROLLING "ONE ROOF PROPERTIES" BANNER ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');
+
     .orf-marquee-banner {
       width: 100%;
       overflow: hidden;
       position: relative;
-      padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 3vw, 34px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.22);
+      padding: clamp(40px, 5.5vw, 72px) 0 clamp(36px, 5vw, 64px);
+      border-top: 1px solid rgba(197, 160, 89, 0.28);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+      background: rgba(0, 0, 0, 0.28);
     }
     .orf-marquee-track {
+      position: relative;
+      z-index: 3;
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: orfMarqueeScroll 26s linear infinite;
+      animation: orfMarqueeScroll 28s linear infinite;
     }
     .orf-marquee-track:hover {
       animation-play-state: paused;
@@ -1309,35 +1619,36 @@
       white-space: nowrap;
     }
     .orf-marquee-text {
-      font-family: var(--head-font), 'Cinzel', 'Playfair Display', Georgia, serif;
-      font-size: clamp(3.4rem, 7.8vw, 6.8rem);
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(4.5rem, 11vw, 9.8rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 0.35em;
-      padding: 0 clamp(16px, 2vw, 32px);
-      line-height: 1.1;
+      gap: 0.42em;
+      padding: 0 clamp(24px, 3.5vw, 56px);
+      line-height: 1.05;
       user-select: none;
     }
     .orf-marquee-chunk {
       display: inline-block;
-      background-image: url('assets/about-building.jpg');
+      background-image: url('assets/footer-word-bg.jpg');
       background-size: cover;
-      background-position: center 55%;
+      background-position: center center;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
-      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.7);
-      filter: brightness(1.28) contrast(1.18) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
+      -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.75);
+      filter: brightness(1.25) contrast(1.2) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
     }
     .orf-marquee-bullet {
-      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
       color: #c5a059;
-      opacity: 0.75;
-      padding: 0 clamp(12px, 1.5vw, 24px);
+      opacity: 0.95;
+      text-shadow: 0 0 14px rgba(197, 160, 89, 0.75);
+      padding: 0 clamp(16px, 2.5vw, 36px);
       line-height: 1;
       display: inline-block;
       user-select: none;
@@ -1524,11 +1835,150 @@
 
   <!-- ===================== JAVASCRIPT ===================== -->
   <script>
-    // ---------- Navbar scroll state ----------
+    // ========================================================
+    // STICKY NAVBAR ON SCROLL & MOBILE DRAWER CONTROLLER (SAME AS HOME & ABOUT)
+    // ========================================================
     const mainHeader = document.getElementById('mainHeader');
-    function updateNavbar() {
+    function updateNavbarBackground() {
       if (!mainHeader) return;
-      mainHeader.classList.toggle('scrolled', window.scrollY > 40);
+      const heroSec = document.getElementById('servicesHeroSection');
+      const threshold = heroSec ? Math.max(80, heroSec.offsetHeight - 90) : (window.innerHeight - 90);
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
+      const mobileBtnEl = document.getElementById('mobileBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      const isMobile = window.innerWidth <= 900;
+      const isDrawerOpen = drawer && drawer.classList.contains('is-open');
+
+      if (isDrawerOpen) {
+        mainHeader.style.position = 'fixed';
+        mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+        mainHeader.style.borderColor = 'rgba(179, 182, 183, 0.18)';
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
+        return;
+      }
+
+      if (window.scrollY >= threshold) {
+        mainHeader.style.position = 'fixed';
+        mainHeader.style.background = 'rgba(250, 248, 238, 0.97)';
+        mainHeader.style.backdropFilter = 'blur(14px)';
+        mainHeader.style.webkitBackdropFilter = 'blur(14px)';
+        mainHeader.style.padding = '14px 0';
+        mainHeader.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+        mainHeader.style.borderBottom = '1px solid rgba(70, 86, 101, 0.16)';
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === 'services.html') {
+            a.style.color = '#5e571b';
+          } else {
+            a.style.color = '#1f343f';
+          }
+        });
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#1f343f';
+          mobileBtnEl.style.borderColor = 'rgba(70, 86, 101, 0.25)';
+        }
+      } else {
+        mainHeader.style.position = isMobile ? 'fixed' : 'absolute';
+        mainHeader.style.background = isMobile ? 'rgba(31, 52, 63, 0.96)' : 'transparent';
+        mainHeader.style.backdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.webkitBackdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.padding = isMobile ? '14px 0' : '34px 0 0';
+        mainHeader.style.boxShadow = isMobile ? '0 4px 20px rgba(0, 0, 0, 0.25)' : 'none';
+        mainHeader.style.borderBottom = isMobile ? '1px solid rgba(179, 182, 183, 0.18)' : 'none';
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === 'services.html') {
+            a.style.color = '#b3b6b7';
+          } else {
+            a.style.color = '#ffffff';
+          }
+        });
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
+      }
+    }
+    window.addEventListener('scroll', updateNavbarBackground, { passive: true });
+    window.addEventListener('resize', updateNavbarBackground);
+    updateNavbarBackground();
+
+    // Master Mobile Drawer & Navigation Controller
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobilePropToggle = document.getElementById('mobilePropToggle');
+    const mobilePropSub = document.getElementById('mobilePropSub');
+    const mobileNriToggle = document.getElementById('mobileNriToggle');
+    const mobileNriSub = document.getElementById('mobileNriSub');
+
+    if (mobileBtn && mobileDrawer) {
+      function toggleMobileMenu() {
+        const isOpen = mobileDrawer.classList.contains('is-open');
+        if (isOpen) {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        } else {
+          mobileDrawer.classList.add('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          if (mainHeader) {
+            mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+            mobileBtn.style.color = '#ffffff';
+          }
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        });
+      });
+
+      if (mobilePropToggle && mobilePropSub) {
+        mobilePropToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobilePropSub.classList.toggle('is-visible');
+          const caret = mobilePropToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      if (mobileNriToggle && mobileNriSub) {
+        mobileNriToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobileNriSub.classList.toggle('is-visible');
+          const caret = mobileNriToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (mobileDrawer.classList.contains('is-open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        }
+      });
     }
 
     // ---------- Card effect: photo slides out from behind the content card ----------
@@ -1612,7 +2062,7 @@
     }
 
     window.addEventListener('scroll', () => {
-      updateNavbar();
+      updateNavbarBackground();
       updateCards(false);
     }, { passive: true });
 
@@ -1621,7 +2071,7 @@
     reducedMotion.addEventListener('change', () => updateCards(true));
 
     // First paint: place photos instantly (no animation on page load)
-    window.addEventListener('DOMContentLoaded', () => { updateNavbar(); updateCards(true); });
+    window.addEventListener('DOMContentLoaded', () => { updateNavbarBackground(); updateCards(true); });
     window.addEventListener('load', () => updateCards(true));
   </script>
 

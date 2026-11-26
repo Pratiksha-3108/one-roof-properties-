@@ -1,276 +1,4272 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Royal Meadows - Farmhouse Plots Detail | One Roof Properties</title>
+  <title>Royal Meadows Country Farmhouse Plots | Luxury Gated Farmhouse Estates | One Roof Properties</title>
+  <meta name="description" content="Royal Meadows: 120-acre scenic countryside gated farmhouse plotting development in Mulshi / Lonavala foothills, Pune. Clear title plots with mountain views and clubhouse.">
+  <meta name="theme-color" content="#1f343f">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: #f8fafc; color: #334155; line-height: 1.6; }
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-    img { max-width: 100%; height: auto; display: block; }
-    .dropdown-parent:hover .prop-dropdown { display: block !important; }
-    .dropdown-parent:hover .prop-caret { transform: rotate(180deg) !important; }
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FAF8EE;
+      --cream-soft: #F4EFE3;
+      --cream-alt: #F8F5EC;
+      --navy: #465665;
+      --navy-deep: #1f343f;
+      --navy-darkest: #111e26;
+      --muted: #7b8791;
+      --border-line: rgba(70, 86, 101, 0.16);
+      --border-line-subtle: rgba(70, 86, 101, 0.22);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --head-font: 'Nanum Myeongjo', Georgia, serif;
+      --body-font: 'Jost', sans-serif;
+      --title-font: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--navy);
+      font-family: var(--body-font);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      /* NOT hidden: 'hidden' on body breaks position: sticky */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .skip-to-content {
+      position: absolute;
+      left: -999px;
+      top: 10px;
+      background: var(--navy-deep);
+      color: var(--cream);
+      padding: 10px 18px;
+      z-index: 9999;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .skip-to-content:focus {
+      left: 16px;
+    }
+
+    /* ======================================================== */
+    /* EDITORIAL UTILITY STYLES (MATCHING REFERENCE DESIGN)    */
+    /* ======================================================== */
+    .sec-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+      box-sizing: border-box;
+    }
+
+    /* ALL SECTION TITLES ARE STRICTLY LEFT-ALIGNED */
+    .sec-header {
+      margin-bottom: clamp(40px, 6vw, 64px);
+      text-align: left;
+      max-width: 860px;
+    }
+
+    .sec-num-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--body-font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .sec-num-eyebrow span.dash {
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      display: inline-block;
+    }
+
+    .sec-num-eyebrow span.num-highlight {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sec-headline {
+      font-family: var(--head-font);
+      font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .sec-lead {
+      font-family: var(--body-font);
+      font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Reveal Transitions */
+    .plot-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      will-change: opacity, transform;
+    }
+
+    .plot-reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Elegant Action Buttons */
+    .btn-slate-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      background: var(--navy);
+      color: var(--cream);
+      border: 1.5px solid var(--navy);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      box-shadow: 0 6px 20px rgba(70, 86, 101, 0.22);
+    }
+
+    .btn-slate-action:hover {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(31, 52, 63, 0.32);
+    }
+
+    .btn-outline-slate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid rgba(70, 86, 101, 0.45);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+
+    .btn-outline-slate:hover {
+      background: var(--navy);
+      color: var(--cream);
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* ======================================================== */
+    /* THE SIGNATURE 3-CARD PHOTO & METRIC ROW (REFERENCE DESIGN) */
+    /* ======================================================== */
+    .ref-triad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 3.5vw, 36px);
+      margin-bottom: 40px;
+    }
+
+    .ref-triad-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ref-triad-img-box {
+      position: relative;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(70, 86, 101, 0.08);
+      background: #111e26;
+      margin-bottom: 24px;
+    }
+
+    .ref-triad-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+      display: block;
+    }
+
+    .ref-triad-item:hover .ref-triad-img {
+      transform: scale(1.06);
+    }
+
+    .ref-watermark {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .ref-triad-meta {
+      padding-top: 4px;
+      text-align: center;
+      position: relative;
+    }
+
+    .ref-triad-num {
+      font-family: var(--head-font);
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .ref-triad-cap {
+      font-family: var(--body-font);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Vertical dividing lines between triad columns */
+    .ref-triad-dividers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+      margin-top: 14px;
+    }
+
+    .ref-triad-dividers>div {
+      position: relative;
+      text-align: center;
+      padding: 14px 10px;
+    }
+
+    .ref-triad-dividers>div:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: rgba(70, 86, 101, 0.22);
+    }
+
+    /* ======================================================== */
+    /* HEADER (TRANSPARENT ON HERO, GLASS ON SCROLL)           */
+    /* ======================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1500;
+      padding: 24px 0;
+      background: transparent;
+      transition: all 0.35s ease;
+    }
+
+    .header.scrolled {
+      background: rgba(23, 34, 45, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .holder {
+      padding: 0 max(24px, 4.5vw);
+      max-width: 1820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-block {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 54px;
+      gap: 24px;
+    }
+
+    .header-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-logo img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-nav-list {
+      display: flex;
+      gap: clamp(18px, 2.2vw, 36px);
+      align-items: center;
+    }
+
+    .header-nav-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .header-nav-list li {
+      font-size: clamp(13px, 0.88vw, 15px);
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .header-nav-list a {
+      color: #ffffff;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .header-nav-list a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background: var(--cream);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .header-nav-list a:hover::before {
+      transform: scaleX(1);
+    }
+
+    .header-nav-list a:hover {
+      color: var(--cream);
+    }
+
+    .dd-parent {
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .dd {
+      display: none;
+      position: absolute;
+      top: 100%;
+      min-width: 290px;
+      background: rgba(17, 30, 38, 0.97);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      padding: 14px;
+      z-index: 1200;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .dd.left {
+      left: 0;
+    }
+
+    .dd.right {
+      right: 0;
+    }
+
+    .dd-parent:hover .dd,
+    .dd-parent:focus-within .dd {
+      display: block;
+    }
+
+    .dd a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .dd a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .dd a::before {
+      display: none !important;
+    }
+
+    .dd .dd-h {
+      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .dd .sub {
+      padding-left: 24px;
+      margin-bottom: 8px;
+    }
+
+    .dd .sub a.on {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .nav-mobile-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #ffffff;
+      cursor: pointer;
+      justify-self: end;
+      grid-column: 3;
+    }
+
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      background: rgba(17, 30, 38, 0.98);
+      backdrop-filter: blur(14px);
+      padding: 20px 24px 28px;
+      z-index: 1400;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      max-height: calc(100vh - 76px);
+      overflow: auto;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer a {
+      display: block;
+      padding: 12px 0;
+      color: #ffffff;
+      font-size: 0.95rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drawer a.on {
+      color: var(--cream);
+    }
+
+    /* ======================================================== */
+    /* 01 — PROJECT HERO (MATCHING TOP BANNER OF REFERENCE)     */
+    /* ======================================================== */
+    .hero-project-sec {
+      position: relative;
+      height: 72vh;
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 60px;
+      background: #0f1a20;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .hero-project-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      opacity: 0.55;
+    }
+
+    .hero-project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 26, 32, 0.45) 0%, rgba(15, 26, 32, 0.1) 40%, rgba(15, 26, 32, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .hero-center-box {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-main-title {
+      font-family: var(--head-font);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subline-pipes {
+      font-family: var(--body-font);
+      font-size: clamp(0.82rem, 1vw, 0.94rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(8px, 1.4vw, 16px);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subline-pipes span.sep {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ============================================================
+       ABOUT SECTION  — pinned scroll animation
+       JS only writes ONE variable: --p  (0 → 1) on #about
+       ============================================================ */
+    .about {
+      --header-h: 78px;
+      --stage-h: clamp(390px, 54vh, 500px);
+      --p: 0;
+      /* scroll progress, set by JS */
+      --grow: 0;
+      /* cards growth 0→1  (first 70% of scroll) */
+      --text-out: 0;
+      /* text fade-out 0→1 (first 40%) */
+      --stats-in: 0;
+      /* stats fade-in 0→1 (from 35%) */
+      position: relative;
+      height: 240vh;
+      /* scroll distance of the animation */
+      background: var(--cream);
+    }
+
+    .about__sticky {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .about__inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+
+    /* ---------- 3-column stage ---------- */
+    .about__stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2.6vw, 32px);
+      height: var(--stage-h);
+    }
+
+    .about__col {
+      position: relative;
+      height: 100%;
+    }
+
+    /* ---------- cards ---------- */
+    .card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #111e26;
+      box-shadow: 0 14px 36px rgba(70, 86, 101, .12);
+      will-change: height;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* LEFT: anchored bottom → grows UP     60% → 100% */
+    .card--left {
+      bottom: 0;
+      height: calc(60% + 40% * var(--grow));
+    }
+
+    /* RIGHT: anchored top → grows DOWN     52% → 100% */
+    .card--right {
+      top: 0;
+      height: calc(52% + 48% * var(--grow));
+    }
+
+    /* CENTER: always full height */
+    .card--center {
+      top: 0;
+      bottom: 0;
+    }
+
+    .card__tag {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      z-index: 2;
+      font-size: .62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .8);
+      background: rgba(0, 0, 0, .38);
+      padding: 3px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ---------- floating text (fades while cards grow) ---------- */
+    .about__title,
+    .about__text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      opacity: calc(1 - var(--text-out));
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .about__title {
+      top: 8%;
+      transform: translate3d(0, calc(var(--text-out) * -40px), 0);
+      padding-right: 12px;
+    }
+
+    .about__text {
+      bottom: 0;
+      transform: translate3d(0, calc(var(--text-out) * 40px), 0);
+    }
+
+    .about__eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .about__headline {
+      font-family: var(--head-font);
+      font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.5px;
+      color: var(--navy-deep);
+    }
+
+    .about__text p {
+      font-size: clamp(.88rem, 1.05vw, .98rem);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ---------- stats strip (fades in under the 3 big cards) ---------- */
+    .about__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 26px;
+      opacity: var(--stats-in);
+      transform: translate3d(0, calc((1 - var(--stats-in)) * 24px), 0);
+      will-change: opacity, transform;
+    }
+
+    .stat {
+      position: relative;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: rgba(70, 86, 101, .25);
+    }
+
+    .stat__num {
+      font-family: var(--head-font);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 6px;
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      color: var(--navy-deep);
+    }
+
+    .stat__label {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- tablet / mobile: no pinning, simple stacked layout ---------- */
+    @media (max-width: 991px) {
+      .about {
+        height: auto;
+      }
+
+      .about__sticky {
+        position: relative;
+        top: 0;
+        height: auto;
+        padding: 70px 0;
+        overflow: visible;
+      }
+
+      .about__stage {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 28px;
+      }
+
+      .about__col {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .card,
+      .card--left,
+      .card--right,
+      .card--center {
+        position: relative;
+        inset: auto;
+        height: 320px;
+      }
+
+      .about__title,
+      .about__text {
+        position: static;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .about__stats {
+        opacity: 1;
+        transform: none;
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+      }
+
+      .stat:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    /* respect reduced-motion: show final state */
+    @media (prefers-reduced-motion: reduce) {
+      .about {
+        height: auto;
+      }
+
+      .about__sticky {
+        position: relative;
+        top: 0;
+        height: auto;
+        padding: 70px 0;
+      }
+    }
+
+    /* ======================================================== */
+    /* 02 — PROJECT HIGHLIGHTS                                  */
+    /* ======================================================== */
+    .highlights-sec {
+      padding: clamp(80px, 8vw, 120px) 0;
+      background: var(--cream);
+      border-top: 1px solid var(--border-line);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .highlight-card {
+      background: #ffffff;
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      padding: 34px 28px;
+      box-shadow: 0 8px 24px rgba(70, 86, 101, 0.05);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(17, 30, 38, 0.22);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .highlight-bg-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .highlight-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      display: block;
+    }
+
+    .highlight-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 29, 37, 0.45) 0%, rgba(12, 22, 29, 0.88) 100%);
+    }
+
+    .highlight-card:hover .highlight-bg-cover {
+      opacity: 1;
+    }
+
+    .highlight-card:hover .highlight-bg-img {
+      transform: scale(1.08);
+    }
+
+    .highlight-icon-wrap {
+      position: relative;
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: var(--navy-deep);
+      margin-bottom: 20px;
+      transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .highlight-card:hover .highlight-icon-wrap {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: translateY(-2px);
+    }
+
+    .highlight-tag {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--cream-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .highlight-card:hover .highlight-tag {
+      background: rgba(212, 175, 55, 0.28);
+      color: #ffffff;
+      border-color: rgba(212, 175, 55, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .highlight-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--head-font);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+      line-height: 1.25;
+      transition: color 0.35s ease;
+    }
+
+    .highlight-card:hover .highlight-title {
+      color: #ffffff;
+    }
+
+    .highlight-desc {
+      position: relative;
+      z-index: 2;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.65;
+      transition: color 0.35s ease;
+    }
+
+    .highlight-card:hover .highlight-desc {
+      color: rgba(250, 248, 238, 0.92);
+    }
+
+    /* ======================================================== */
+    /* 03 — PLOT LAYOUT & CONFIGURATIONS                        */
+    /* ======================================================== */
+    .sizes-sec {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 92% 4%, rgba(217, 119, 6, 0.07) 0%, transparent 50%),
+        radial-gradient(circle at 6% 96%, #F3EFE2 0%, transparent 50%);
+      position: relative;
+    }
+
+    .size-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .size-filter-btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-line);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .size-filter-btn.active,
+    .size-filter-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--cream);
+    }
+
+    .sizes-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 44px;
+      align-items: stretch;
+    }
+
+    .size-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 26px;
+      border: 1px solid var(--border-line);
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(31, 52, 63, 0.07);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .size-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(31, 52, 63, 0.16);
+      border-color: rgba(217, 119, 6, 0.5);
+    }
+
+    .size-card.is-featured {
+      border-color: rgba(217, 119, 6, 0.55);
+      box-shadow: 0 24px 56px rgba(217, 119, 6, 0.14);
+    }
+
+    /* Photo area */
+    .size-card-media {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: #1f343f;
+    }
+
+    .size-card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease);
+    }
+
+    .size-card:hover .size-card-photo {
+      transform: scale(1.08);
+    }
+
+    .size-card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 30, 38, 0.30) 0%, rgba(17, 30, 38, 0) 38%, rgba(17, 30, 38, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .size-card-num {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      font-family: var(--title-font);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background: rgba(17, 30, 38, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .size-card-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      font-family: var(--title-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #716922 0%, #5e571b 100%);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.4);
+    }
+
+    .size-card-badge.is-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .size-card-title {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      right: 22px;
+      z-index: 2;
+      color: #ffffff;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .size-card-title b {
+      font-family: var(--head-font);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .size-card-title span {
+      font-family: var(--title-font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Body */
+    .size-card-body {
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* ===== Image-overlay hover reveal (info grows up over the photo) ===== */
+    .sizes-cards-grid {
+      align-items: stretch;
+    }
+
+    .size-card {
+      height: 520px;
+      outline: none;
+      border-radius: 22px;
+    }
+
+    .size-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .size-card-media {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+
+    .size-card-body {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      padding: 24px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(17, 30, 38, 0) 38%, rgba(17, 30, 38, 0.82) 100%);
+      transition: background 0.45s ease;
+    }
+
+    .size-card:hover .size-card-body,
+    .size-card:focus-within .size-card-body {
+      background: linear-gradient(180deg, rgba(17, 30, 38, 0.05) 15%, rgba(17, 30, 38, 0.92) 100%);
+    }
+
+    .size-card-title {
+      position: static;
+      inset: auto;
+      margin: 0;
+    }
+
+    .size-teaser {
+      margin: 6px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .size-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.55s var(--ease), opacity 0.45s ease, margin-top 0.55s var(--ease);
+    }
+
+    .size-card:hover .size-details,
+    .size-card:focus-within .size-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 16px;
+      pointer-events: auto;
+    }
+
+    .size-details-inner {
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .size-details-inner .size-spec-list,
+    .size-details-inner .size-footprint {
+      display: none;
+    }
+
+    .size-details-inner .size-meta-row {
+      margin: 0;
+      padding: 14px 0 0;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: block;
+    }
+
+    .size-details-inner .size-sqft-subtitle,
+    .size-details-inner .size-price-tag small {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 2px;
+    }
+
+    .size-details-inner .size-sqft-big {
+      color: #fff;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .size-details-inner .size-sqft-big span {
+      color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .size-details-inner .size-price-tag {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .size-details-inner .size-price-tag strong {
+      color: #fff;
+      font-size: 1.15rem;
+      display: block;
+    }
+
+    .size-details-inner .size-price-tag em {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .size-details-inner .size-cta {
+      margin: 2px 0 0;
+      width: 100%;
+      justify-content: center;
+      background: #5e571b;
+      color: #fff;
+    }
+
+    @media (max-width: 1024px) {
+      .size-card {
+        height: 540px;
+      }
+    }
+
+    .size-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border-line);
+    }
+
+    .size-footprint {
+      flex: 0 0 74px;
+      height: 74px;
+      border-radius: 16px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .size-footprint i {
+      display: block;
+      border: 2px solid var(--navy-deep);
+      border-radius: 3px;
+      background: repeating-linear-gradient(45deg, rgba(217, 119, 6, 0.16) 0 6px, transparent 6px 12px);
+    }
+
+    .size-sqft-subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 4px;
+      padding: 0;
+      border: none;
+    }
+
+    .size-sqft-big {
+      font-family: var(--head-font);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.25;
+    }
+
+    .size-spec-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .size-spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.88rem;
+    }
+
+    .size-spec-row .k {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .size-spec-row .k i {
+      color: var(--gold-accent, #5e571b);
+      font-size: 0.78rem;
+      width: 14px;
+      text-align: center;
+    }
+
+    .size-spec-row .v {
+      font-weight: 600;
+      color: var(--navy-deep);
+      line-height: 1.35;
+      padding-left: 22px;
+    }
+
+    .size-price-tag {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fbf3e3 0%, #f6ead2 100%);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+    }
+
+    .size-price-tag small {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #8a6a3a;
+      font-weight: 700;
+    }
+
+    .size-price-tag strong {
+      font-family: var(--head-font);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #b45309;
+      line-height: 1.2;
+    }
+
+    .size-price-tag em {
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #8a6a3a;
+      white-space: nowrap;
+    }
+
+    .size-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--navy-deep);
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: all 0.3s var(--ease);
+    }
+
+    .size-cta i {
+      transition: transform 0.3s var(--ease);
+    }
+
+    .size-card:hover .size-cta {
+      background: #5e571b;
+      color: #ffffff;
+    }
+
+    .size-card:hover .size-cta i {
+      transform: translateX(5px);
+    }
+
+    /* Assurance strip */
+    .size-assure {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--navy-deep);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(31, 52, 63, 0.22);
+    }
+
+    .size-assure-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 24px;
+      color: var(--cream);
+      border-right: 1px solid rgba(250, 248, 238, 0.12);
+    }
+
+    .size-assure-item:last-child {
+      border-right: none;
+    }
+
+    .size-assure-ic {
+      flex: 0 0 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #716922;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .size-assure-item b {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .size-assure-item small {
+      font-size: 0.76rem;
+      color: rgba(250, 248, 238, 0.6);
+    }
+
+    @media (max-width: 960px) {
+      .size-assure {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .size-assure-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .size-assure-item:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(250, 248, 238, 0.12);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .size-assure {
+        grid-template-columns: 1fr;
+      }
+
+      .size-assure-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(250, 248, 238, 0.12);
+      }
+
+      .size-assure-item:last-child {
+        border-bottom: none;
+      }
+
+      .size-spec-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ======================================================== */
+    /* 04 — AMENITIES & INFRASTRUCTURE (3-COL PHOTO CARDS)      */
+    /* ======================================================== */
+    .amenities-sec {
+      padding: clamp(80px, 8vw, 120px) 0;
+      background: var(--cream);
+      border-top: 1px solid var(--border-line);
+    }
+
+    .amenities-triad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 3.5vw, 36px);
+    }
+
+    .amenity-ref-card {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .amenity-img-box {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(70, 86, 101, 0.08);
+      background: #111e26;
+      margin-bottom: 20px;
+    }
+
+    .amenity-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+      display: block;
+    }
+
+    .amenity-ref-card:hover .amenity-img {
+      transform: scale(1.06);
+    }
+
+    .amenity-title-serif {
+      font-family: var(--head-font);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .amenity-desc-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ======================================================== */
+    /* 05 — LOCATION & CONNECTIVITY (SHRI VRINDA STYLIZED MAP)  */
+    /* ======================================================== */
+    .location-sec {
+      padding: clamp(80px, 8vw, 120px) 0 0;
+      background: var(--cream);
+      border-top: 1px solid var(--border-line);
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .sec-header-center {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 36px;
+    }
+
+    .sec-eyebrow-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-accent, #5e571b);
+      margin-bottom: 12px;
+    }
+
+    .sec-headline-center {
+      font-family: var(--head-font);
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-lead-center {
+      font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+      color: #556575;
+      line-height: 1.65;
+    }
+
+    /* FULL-WIDTH STYLIZED CONNECTIVITY MAP CANVAS */
+    .connect-map-stage {
+      position: relative;
+      width: 100vw;
+      min-height: 580px;
+      background: #FFF8EE url('assets/connectivity-map-bg.jpg') center / cover no-repeat;
+      border-top: 1px solid rgba(70, 86, 101, 0.12);
+      border-bottom: 1px solid rgba(70, 86, 101, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    /* Map SVG Roads & Topography */
+    .connect-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Floating Cursor-Following "View All" Magnetic Badge (Shri Vrinda Style) */
+    .connect-follower {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transform: translate3d(50vw, 290px, 0) translate(-50%, -50%);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .connect-map-stage.has-cursor .connect-follower,
+    .connect-map-stage:hover .connect-follower {
+      opacity: 1;
+    }
+
+    /* Concentric Ping / Radar Ripples */
+    .connect-follower-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: rgba(36, 44, 51, 0.32);
+      pointer-events: none;
+    }
+
+    .connect-follower-ring.ring-1 {
+      animation: pingRadar 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .connect-follower-ring.ring-2 {
+      animation: pingRadar 2.2s cubic-bezier(0, 0, 0.2, 1) infinite 0.75s;
+    }
+
+    @keyframes pingRadar {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+
+      70%,
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* Solid Core Pill */
+    .connect-follower-core {
+      position: relative;
+      z-index: 2;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(36, 44, 51, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF8EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--body-font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      box-shadow: 0 14px 36px rgba(17, 30, 38, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .connect-map-stage:active .connect-follower-core {
+      transform: scale(0.94);
+    }
+
+    /* Touch & Mobile Fallback */
+    @media (max-width: 768px),
+    (pointer: coarse) {
+      .connect-follower {
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+      }
+    }
+
+    /* Interactive Location Pins */
+    .connect-pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 10;
+    }
+
+    .connect-pin:hover {
+      transform: translate(-50%, -105%) scale(1.06);
+      z-index: 30;
+    }
+
+    .connect-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(70, 86, 101, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+      text-align: center;
+      margin-bottom: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .connect-pin:hover .connect-card {
+      border-color: var(--gold-accent, #5e571b);
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.18);
+    }
+
+    .connect-card-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .connect-card-time {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .connect-marker-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 50% 0;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+      position: relative;
+    }
+
+    .connect-marker-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      transform: rotate(45deg);
+    }
+
+    /* Pin Coordinates across Full-Width Canvas */
+    .pin-1 {
+      left: 12%;
+      top: 72%;
+    }
+
+    .pin-2 {
+      left: 24%;
+      top: 38%;
+    }
+
+    .pin-3 {
+      left: 42%;
+      top: 70%;
+    }
+
+    .pin-4 {
+      left: 58%;
+      top: 38%;
+    }
+
+    .pin-5 {
+      left: 72%;
+      top: 80%;
+    }
+
+    .pin-6 {
+      left: 88%;
+      top: 60%;
+    }
+
+    /* Modal Dialog with Elastic Pop-up Entrance (Shri Vrinda Exact Design Replica) */
+    .connect-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 34, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 24px);
+      box-sizing: border-box;
+    }
+
+    .connect-modal-backdrop.open {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    .connect-modal-card {
+      background: #FAF8EE;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 0;
+      padding: clamp(34px, 4.5vw, 54px) clamp(32px, 5vw, 60px);
+      border: 1px solid rgba(70, 86, 101, 0.16);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+      position: relative;
+      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+    }
+
+    @keyframes modalFadeIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .connect-modal-close {
+      position: absolute;
+      top: clamp(26px, 3.5vw, 38px);
+      right: clamp(26px, 3.5vw, 38px);
+      width: 44px;
+      height: 44px;
+      border-radius: 0;
+      border: 1px solid #1f343f;
+      background: transparent;
+      color: #1f343f;
+      font-size: 1.15rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .connect-modal-close:hover {
+      background: #1f343f;
+      color: #FAF8EE;
+    }
+
+    .connect-modal-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #7b8791;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+      text-transform: none;
+    }
+
+    .connect-modal-title {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+      font-weight: 400;
+      color: #1f343f;
+      margin: 0 0 28px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .connect-list-table {
+      width: 100%;
+      border-top: 1px solid #1f343f;
+    }
+
+    .connect-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(16px, 2.2vh, 22px) 2px;
+      border-bottom: 1px solid #1f343f;
+      transition: background 0.15s ease;
+      gap: 20px;
+    }
+
+    .connect-list-row:hover {
+      background: rgba(70, 86, 101, 0.03);
+    }
+
+    .connect-list-name {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(1.15rem, 1.4vw, 1.32rem);
+      font-weight: 400;
+      color: #1f343f;
+      letter-spacing: 0.1px;
+    }
+
+    .connect-list-time {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+      font-weight: 400;
+      color: #555555;
+      text-align: right;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .connect-map-stage {
+        min-height: 440px;
+      }
+
+      .pin-1 {
+        left: 14%;
+        top: 68%;
+      }
+
+      .pin-2 {
+        left: 24%;
+        top: 32%;
+      }
+
+      .pin-3 {
+        left: 45%;
+        top: 74%;
+      }
+
+      .pin-4 {
+        left: 62%;
+        top: 34%;
+      }
+
+      .pin-5 {
+        left: 74%;
+        top: 82%;
+      }
+
+      .pin-6 {
+        left: 86%;
+        top: 58%;
+      }
+
+      .connect-card {
+        padding: 5px 10px;
+      }
+
+      .connect-card-name {
+        font-size: 0.65rem;
+      }
+
+      .connect-card-time {
+        font-size: 0.7rem;
+      }
+    }
+
+    /* ======================================================== */
+    /* 05 — PREMIUM DIAGONAL SCROLLING GALLERY                  */
+    /* ======================================================== */
+    .gx {
+      --ink: #0b141a;
+      --gold: #d4af37;
+      --cream: #FAF8EE;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+      background: var(--ink);
+      color: var(--cream);
+      /* FIX: 'overflow: hidden' here broke the sticky pin and left a blank gap.
+         'clip' still hides overflow but keeps position: sticky working. */
+      overflow: clip;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gx-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-top: 85px;
+      /* Clear sticky navbar completely */
+      padding-bottom: 70px;
+      /* Clear bottom HUD bar */
+      box-sizing: border-box;
+    }
+
+    .gx-pin::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 50% at 18% 20%, rgba(212, 175, 55, 0.12), transparent 70%),
+        radial-gradient(50% 60% at 92% 90%, rgba(70, 86, 101, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .gx-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(40px, 5.5vw, 90px);
+      padding: 0 14vw 0 8vw;
+      will-change: transform;
+      height: 100%;
+    }
+
+    .gx-intro {
+      flex: 0 0 min(38vw, 500px);
+    }
+
+    .gx-intro .gx-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--body-font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .gx-intro .gx-eyebrow span.dash {
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .gx-intro h2 {
+      font: 700 clamp(2.2rem, 4.2vw, 3.8rem)/1.15 'Nanum Myeongjo', Georgia, serif;
+      color: var(--cream);
+      letter-spacing: -0.5px;
+      margin: 0;
+    }
+
+    .gx-intro p {
+      font: 300 0.98rem/1.75 'Jost', sans-serif;
+      color: rgba(250, 248, 238, 0.72);
+      margin-top: 18px;
+      max-width: 400px;
+    }
+
+    .gx-intro i {
+      display: block;
+      width: 72px;
+      height: 2px;
+      background: var(--gold);
+      margin-top: 28px;
+      transform-origin: left;
+      animation: gxLine 2.4s var(--ease) infinite;
+    }
+
+    @keyframes gxLine {
+      0% {
+        transform: scaleX(0);
+      }
+
+      55% {
+        transform: scaleX(1);
+      }
+
+      100% {
+        transform: scaleX(1);
+        opacity: 0.2;
+      }
+    }
+
+    /* Alternating Vertical & Horizontal Layout */
+    .gx-card {
+      flex: 0 0 auto;
+      cursor: pointer;
+      position: relative;
+      align-self: center;
+      max-height: calc(100vh - 200px);
+    }
+
+    /* ALL VERTICAL CARDS (Cards 1, 3, 5, 7) — Unified Alignment, safely below navbar */
+    .gx-v {
+      width: min(27vw, 360px);
+      aspect-ratio: 3/4;
+      transform: translateY(-26px);
+    }
+
+    .gx-v .gx-cap {
+      top: calc(100% + 14px);
+      bottom: auto;
+    }
+
+    /* ALL HORIZONTAL CARDS (Cards 2, 4, 6, 8) — Unified Alignment */
+    .gx-h {
+      width: min(42vw, 580px);
+      aspect-ratio: 16/10;
+      transform: translateY(26px);
+    }
+
+    .gx-h .gx-cap {
+      top: auto;
+      bottom: calc(100% + 14px);
+    }
+
+    /* Fallback helper classes */
+    .gx-a,
+    .gx-c {
+      width: min(27vw, 360px);
+      aspect-ratio: 3/4;
+      transform: translateY(-26px);
+    }
+
+    .gx-b {
+      width: min(42vw, 580px);
+      aspect-ratio: 16/10;
+      transform: translateY(26px);
+    }
+
+    .gx-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: transparent;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .gx-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .gx-card.seen .gx-frame {
+      opacity: 1;
+    }
+
+    .gx-card.seen .gx-frame img {
+      opacity: 1;
+    }
+
+    .gx-frame::after {
+      display: none;
+    }
+
+    .gx-cap {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 14px);
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s 0.3s, transform 0.85s 0.3s var(--ease);
+      white-space: nowrap;
+    }
+
+    .gx-card.seen .gx-cap {
+      opacity: 1;
+      transform: none;
+    }
+
+    .gx-cap b {
+      font: 600 0.8rem 'Jost', sans-serif;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .gx-cap span {
+      font: 400 1.15rem 'Nanum Myeongjo', Georgia, serif;
+      color: var(--cream);
+    }
+
+    /* HUD Bar matching reference */
+    .gx-hud {
+      position: absolute;
+      left: 8vw;
+      right: 8vw;
+      bottom: clamp(22px, 5vh, 44px);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font: 400 0.78rem 'Jost', sans-serif;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+
+    .gx-count {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 96px;
+    }
+
+    .gx-roll {
+      display: inline-block;
+      height: 1.9rem;
+      overflow: hidden;
+      font: 400 1.7rem/1.9rem 'Nanum Myeongjo', serif;
+      color: var(--cream);
+    }
+
+    .gx-roll span {
+      display: block;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .gx-roll span em {
+      display: block;
+      height: 1.9rem;
+      font-style: normal;
+    }
+
+    .gx-bar {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.18);
+      position: relative;
+      border-radius: 999px;
+    }
+
+    .gx-bar span {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #b4832c, var(--gold));
+      transform-origin: left;
+      transform: scaleX(0);
+      border-radius: 999px;
+    }
+
+    .gx-hint {
+      color: rgba(250, 248, 238, 0.65);
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+    }
+
+    /* Custom Floating Cursor */
+    .gx-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2500;
+      width: 80px;
+      height: 80px;
+      margin: -40px 0 0 -40px;
+      border-radius: 50%;
+      background: rgba(250, 248, 238, 0.94);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 0.74rem 'Jost', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.3s, transform 0.35s var(--ease);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .gx-cursor.on {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Lightbox Modal */
+    .gx-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(6, 11, 14, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      padding: 5vh 5vw;
+    }
+
+    .gx-lb.open {
+      display: flex;
+      animation: gxFade 0.4s ease;
+    }
+
+    @keyframes gxFade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    .gx-lb img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      object-fit: contain;
+    }
+
+    .gx-lb p {
+      font: 400 1.25rem 'Nanum Myeongjo', serif;
+      color: var(--cream);
+      margin: 0;
+    }
+
+    .gx-lb button {
+      position: absolute;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 2.2rem;
+      cursor: pointer;
+      padding: 12px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gx-lb button:hover {
+      color: var(--gold);
+      transform: scale(1.15);
+    }
+
+    .gx-lb .x {
+      top: 22px;
+      right: 28px;
+    }
+
+    .gx-lb .p {
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gx-lb .n {
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gx-lb .p:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .gx-lb .n:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    @media (max-width: 800px),
+    (prefers-reduced-motion: reduce) {
+      .gx-pin {
+        position: relative;
+        height: auto;
+        display: block;
+        padding: 80px 0 60px;
+      }
+
+      .gx-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        transform: none !important;
+        padding: 0 6vw 50px;
+        height: auto;
+        align-items: flex-start;
+      }
+
+      .gx-card {
+        scroll-snap-align: center;
+        margin: 0 !important;
+        transform: none !important;
+        align-self: flex-start !important;
+        cursor: pointer;
+      }
+
+      .gx-intro {
+        flex-basis: 80vw;
+      }
+
+      .gx-a,
+      .gx-b,
+      .gx-c,
+      .gx-v,
+      .gx-h {
+        width: 78vw;
+      }
+
+      .gx-card .gx-cap {
+        top: calc(100% + 12px) !important;
+        bottom: auto !important;
+        opacity: 1;
+        transform: none;
+      }
+
+      .gx-frame {
+        clip-path: inset(0 round 20px);
+        border-radius: 20px;
+      }
+
+      .gx-frame img {
+        transform: none;
+        border-radius: 20px;
+      }
+
+      .gx-hud {
+        display: none;
+      }
+
+      .gx-cursor {
+        display: none;
+      }
+    }
+
+    /* ======================================================== */
+    /* 06 — TOWNSHIP SPECIFICATIONS (PINNED SCROLL TRACK)       */
+    /* ======================================================== */
+    .legal-sec.sf-scroll-track {
+      position: relative;
+      height: 420vh;
+      /* Scroll-driven track through all 6 specifications */
+      background: var(--cream);
+      overflow: clip;
+      /* Keeps position: sticky active */
+      border-top: 1px solid var(--border-line);
+      padding: 0;
+    }
+
+    .sf-sticky-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: clamp(80px, 10vh, 92px) clamp(20px, 3vw, 40px) clamp(20px, 3vh, 32px);
+      box-sizing: border-box;
+      background: var(--cream);
+    }
+
+    .sf-sticky-pin>.sec-container {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sf-sticky-pin .sec-header {
+      text-align: center;
+      margin: 0 auto clamp(10px, 1.8vh, 18px);
+      max-width: 720px;
+    }
+
+    .sf-sticky-pin .sec-headline {
+      font-size: clamp(1.6rem, 4.2vh, 2.6rem);
+      margin-bottom: 6px;
+    }
+
+    .sf-sticky-pin .sec-lead {
+      font-size: clamp(0.8rem, 1.9vh, 1rem);
+      margin-bottom: 0;
+    }
+
+    @media (max-height: 760px) and (min-width: 1025px) {
+      .sf-sticky-pin .sec-lead {
+        display: none;
+      }
+    }
+
+    /* ======================================================== */
+    /* ======================================================== */
+    /* 06 — 3-IMAGE EXACT LAYOUT SPECIFICATIONS SHOWCASE        */
+    /* ======================================================== */
+    .spec-exact-stage {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Balanced 3-column grid: 1fr | Big Image | 1fr -> Center Big Image is DEAD CENTER */
+    .spec-exact-layout {
+      display: grid;
+      grid-template-columns: 1fr clamp(320px, 28vw, 420px) 1fr;
+      gap: clamp(24px, 3.2vw, 48px);
+      align-items: stretch;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      height: clamp(520px, 70vh, 640px);
+      min-height: 0;
+      position: relative;
+      justify-content: center;
+    }
+
+    /* 1. LEFT COLUMN: Top-Left Small Image + Bottom Left Indicator */
+    .spec-col-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end; /* Sits naturally balanced on the left of center image */
+      height: 100%;
+      min-height: 0;
+    }
+
+    /* Slender portrait small thumbnail */
+    .spec-small-thumb {
+      position: relative;
+      width: clamp(96px, 8.5vw, 126px);
+      aspect-ratio: 1 / 1.34;
+      border-radius: clamp(14px, 1.5vw, 20px);
+      overflow: hidden;
+      background: #0b151e;
+      box-shadow: 0 14px 32px rgba(31, 52, 63, 0.16);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .spec-thumb-tl {
+      align-self: flex-end; /* Align towards the center or left as desired */
+    }
+
+    .spec-small-thumb:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(31, 52, 63, 0.22);
+    }
+
+    .spec-thumb-deck {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spec-small-item {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.12);
+      transition: opacity 0.75s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+
+    .spec-small-item.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .spec-small-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 2. CENTER COLUMN: Big Center Image (Dead Center in the viewport) */
+    .spec-col-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .spec-big-center-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(22px, 2.4vw, 32px);
+      overflow: hidden;
+      background: #0b151e;
+      box-shadow: 0 24px 60px rgba(31, 52, 63, 0.22);
+    }
+
+    .spec-big-deck {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spec-big-item {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+      will-change: transform, opacity;
+    }
+
+    .spec-big-item.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .spec-big-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 3. RIGHT COLUMN: Content Directly on Cream + Bottom-Right Small Image */
+    .spec-col-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100%;
+      min-height: 0;
+      padding: clamp(4px, 1vh, 14px) 0;
+    }
+
+    /* Content directly on cream background - NO separate box */
+    .spec-exact-content {
+      width: 100%;
+      max-width: 440px;
+      margin-top: clamp(56px, 10vh, 96px);
+    }
+
+    .spec-exact-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-accent, #5e571b);
+      margin-bottom: 12px;
+    }
+
+    .spec-exact-headline-deck {
+      position: relative;
+      min-height: 68px;
+      margin-bottom: 12px;
+    }
+
+    .spec-exact-hl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
+    }
+
+    .spec-exact-hl.active {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    .spec-exact-hl h3 {
+      font-family: var(--title-font, 'Cinzel');
+      font-size: clamp(1.45rem, 2vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--navy-deep, #1f343f);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .spec-exact-desc-deck {
+      position: relative;
+      min-height: 54px;
+      margin-bottom: 20px;
+    }
+
+    .spec-exact-desc {
+      display: none;
+      font-family: var(--body-font);
+      font-size: clamp(0.92rem, 1.02vw, 1.02rem);
+      line-height: 1.65;
+      color: #556575;
+      margin: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.55s ease;
+    }
+
+    .spec-exact-desc.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottom-Right Small Image */
+    .spec-thumb-br {
+      align-self: flex-start;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 991px) {
+      .spec-exact-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 28px;
+      }
+
+      .spec-col-left {
+        display: none;
+      }
+
+      .spec-big-center-card {
+        min-height: 440px;
+        height: 500px;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .spec-col-right {
+        height: auto;
+      }
+
+      .spec-thumb-br {
+        display: none;
+      }
+    }
+    
+    /* ======================================================== */
+    /* 08 — FAQS ACCORDION                                      */
+    /* ======================================================== */
+    .faq-sec {
+      padding: clamp(80px, 8vw, 120px) 0;
+      background: var(--cream);
+      border-top: 1px solid var(--border-line);
+    }
+
+    .faq-accordion-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .faq-acc-item {
+      background: #ffffff;
+      border: 1.5px solid var(--border-line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(70, 86, 101, 0.04);
+      transition: all 0.3s var(--ease);
+    }
+
+    .faq-acc-item.open {
+      border-color: var(--navy);
+      box-shadow: 0 10px 30px rgba(70, 86, 101, 0.1);
+    }
+
+    .faq-acc-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      gap: 16px;
+      font-family: var(--head-font);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      transition: color 0.25s ease;
+    }
+
+    .faq-acc-trigger:hover {
+      color: var(--navy);
+    }
+
+    .faq-acc-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      border: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: var(--navy);
+      transition: all 0.35s var(--ease);
+    }
+
+    .faq-acc-item.open .faq-acc-icon {
+      background: var(--navy-deep);
+      color: #ffffff;
+      transform: rotate(180deg);
+      border-color: var(--navy-deep);
+    }
+
+    .faq-acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.35s ease;
+      padding: 0 28px;
+    }
+
+    .faq-acc-item.open .faq-acc-body {
+      padding: 0 28px 24px 28px;
+    }
+
+    .faq-acc-body p {
+      font-family: var(--body-font);
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* ======================================================== */
+    /* 09 — ENQUIRY & SITE VISIT                                */
+    /* ======================================================== */
+    .enquiry-sec {
+      padding: clamp(80px, 8vw, 120px) 0;
+      background: var(--cream);
+      border-top: 1px solid var(--border-line);
+    }
+
+    .enquiry-split-box {
+      background: #ffffff;
+      border: 1px solid var(--border-line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(70, 86, 101, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+    }
+
+    .enquiry-info-pane {
+      background: var(--cream-soft);
+      padding: clamp(36px, 5vw, 60px);
+      border-right: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .enquiry-form-pane {
+      padding: clamp(36px, 5vw, 60px);
+      background: #ffffff;
+    }
+
+    .form-grid-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-col-full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .form-input-ctrl {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border-line-subtle);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--navy-deep);
+      background: #FAF8EE;
+      transition: all 0.3s ease;
+    }
+
+    .form-input-ctrl:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(70, 86, 101, 0.12);
+    }
+
+    .enquiry-head {
+      text-align: left;
+      max-width: 760px;
+      margin: 0 0 clamp(28px, 4vw, 48px);
+    }
+
+    .enquiry-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .enquiry-title {
+      font-family: var(--head-font);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--navy-deep);
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .enquiry-sub {
+      font-size: clamp(0.9rem, 1.1vw, 1rem);
+      line-height: 1.7;
+      color: #6b7a86;
+      margin: 0;
+      max-width: 560px;
+    }
+
+    .enquiry-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(32px, 6vw, 90px);
+      align-items: center;
+    }
+
+    .enquiry-map {
+      height: clamp(300px, 34vw, 440px);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #e8e4d8;
+      border: 1px solid var(--border-line);
+    }
+
+    .enquiry-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: saturate(0.85);
+    }
+
+    .enquiry-form-col {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .enq-line {
+      display: block;
+      width: 100%;
+      padding: 14px 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(70, 86, 101, 0.35);
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--navy-deep);
+      margin-bottom: 14px;
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .enq-line::placeholder {
+      color: #7b8791;
+    }
+
+    .enq-line:focus {
+      outline: none;
+      border-bottom-color: var(--navy-deep);
+    }
+
+    .enq-submit {
+      display: block;
+      margin: 28px auto 0;
+      padding: 12px 38px;
+      background: transparent;
+      border: 1px solid var(--navy-deep);
+      color: var(--navy-deep);
+      font-family: inherit;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .enq-submit:hover {
+      background: var(--navy-deep);
+      color: #fff;
+    }
+
     @media (max-width: 900px) {
-      .details-layout-res { grid-template-columns: 1fr !important; }
-      .nav-links-menu { display: none !important; }
-      .nav-mobile-btn { display: block !important; }
-      .specs-grid-res { grid-template-columns: repeat(2, 1fr) !important; }
-      .footer-grid-res { grid-template-columns: 1fr !important; }
-      .prop-dropdown { position: static !important; width: 100% !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; background: #f8fafc !important; }
+      .enquiry-split {
+        grid-template-columns: 1fr;
+      }
+
+      .enquiry-form-col {
+        max-width: 100%;
+      }
+    }
+
+    .form-success-alert {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .form-success-alert i {
+      font-size: 3rem;
+      color: #16a34a;
+      margin-bottom: 16px;
+    }
+
+    /* ======================================================== */
+    /* 09 — FOOTER (SITE WIDE FOOTER)                           */
+    /* ======================================================== */
+    .nw-footer {
+      position: relative;
+      padding: 110px 24px 36px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(70, 86, 101, 0.14) 0%, rgba(70, 86, 101, 0.04) 45%, transparent 75%),
+        linear-gradient(180deg, #E3EAE8 0%, #EFF2EC 42%, #FAF8EE 100%);
+      color: var(--navy);
+      overflow: hidden;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .nw-footer-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .nw-footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      margin-bottom: 56px;
+      gap: 24px;
+    }
+
+    .nw-footer-brand {
+      display: flex;
+      justify-content: center;
+    }
+
+    .nw-footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .nw-social-pill {
+      width: 58px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(70, 86, 101, 0.48);
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .nw-social-pill:hover {
+      background: var(--navy-deep);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .nw-footer-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nw-member-label {
+      font-family: var(--head-font);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .nw-credai-badge {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .nw-credai-roof {
+      color: #c05640;
+      font-size: 0.95rem;
+      transform: translateY(-7px);
+    }
+
+    .nw-footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+      padding-bottom: 50px;
+    }
+
+    .nw-col-title {
+      font-family: var(--head-font);
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: var(--navy-deep);
+    }
+
+    .nw-col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nw-col-list a,
+    .nw-contact-item {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.22s ease;
+    }
+
+    .nw-col-list a:hover {
+      color: var(--navy-deep);
+    }
+
+    .nw-contact-address {
+      max-width: 240px;
+    }
+
+    .nw-footer-bottom {
+      border-top: 1px solid rgba(70, 86, 101, 0.14);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nw-footer-bottom a:hover {
+      color: var(--navy-deep);
+    }
+
+    /* ======================================================== */
+    /* RESPONSIVE BREAKPOINTS                                   */
+    /* ======================================================== */
+    @media (max-width: 991px) {
+      .header-nav-list {
+        display: none;
+      }
+
+      .nav-mobile-btn {
+        display: block;
+      }
+
+      .ref-triad-grid,
+      .sizes-cards-grid,
+      .amenities-triad-grid,
+      .gal-masonry-3col,
+      .legal-triad-grid,
+      .highlights-grid,
+      .specs-matrix-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .overview-narrative-split,
+      .enquiry-split-box {
+        grid-template-columns: 1fr;
+      }
+
+      .ref-triad-dividers {
+        grid-template-columns: 1fr;
+      }
+
+      .ref-triad-dividers>div::after {
+        display: none;
+      }
+
+      .nw-footer-top,
+      .nw-footer-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .ref-triad-grid,
+      .sizes-cards-grid,
+      .amenities-triad-grid,
+      .gal-masonry-3col,
+      .legal-triad-grid,
+      .highlights-grid,
+      .specs-matrix-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .form-col-full {
+        grid-column: span 1;
+      }
+
+      .hero-subline-pipes {
+        font-size: 0.76rem;
+      }
     }
   </style>
 </head>
-<body style="background-color: #f8fafc; color: #334155; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif;">
 
-  <!-- Top Contact Bar (Inline CSS) -->
-  <div style="background-color: #0f172a; color: #cbd5e1; font-size: 0.84rem; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
-    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <div style="display: flex; gap: 24px;">
-        <span><i class="fa-solid fa-phone" style="color: #FAF8EE; font-weight: 600;"></i> +1 (800) 555-ROOF</span>
-        <span><i class="fa-solid fa-envelope" style="color: #FAF8EE; font-weight: 600;"></i> royalmeadows@oneroofproperties.com</span>
-      </div>
-      <div>
-        <a href="nri-corner.html" style="color: #cbd5e1; text-decoration: underline;"><i class="fa-solid fa-earth-americas"></i> NRI Booking Desk</a>
-      </div>
-    </div>
-  </div>
+<body>
+  <a href="#main" class="skip-to-content">Skip to content</a>
 
-  <!-- Navigation Bar (Inline CSS) -->
-  <header style="background: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; padding: 16px 0;">
-    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center;">
-      <a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; color: #0f172a; text-decoration: none;">
-        <i class="fa-solid fa-house-chimney" style="color: #5e571b; font-size: 1.7rem;"></i>
-        <div>One<span style="color: #1e3a8a;">Roof</span></div>
-      </a>
-
-      <button id="mobileBtn" class="nav-mobile-btn" style="display: none; background: none; border: none; font-size: 1.5rem; color: #0f172a; cursor: pointer;">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <ul id="navLinks" class="nav-links-menu" style="display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0;">
-        <li><a href="index.html" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none;">Home</a></li>
-        <li><a href="about.html" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none;">About Us</a></li>
-
-        <!-- Properties Dropdown with Caret Icon (Active) -->
-        <li class="dropdown-parent" style="position: relative; padding: 8px 0;" onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-          <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="font-size: 0.95rem; font-weight: 700; color: #1e3a8a; text-decoration: none; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            Properties <i class="fa-solid fa-chevron-down prop-caret" style="font-size: 0.72rem; color: #1e3a8a; transition: transform 0.25s ease;"></i>
-          </a>
-
-          <!-- Dropdown Card (Residential & Plotting) -->
-          <div class="prop-dropdown" style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); padding: 12px; z-index: 1200;">
-            <!-- Residential Section -->
-            <div style="padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
-              <a href="properties.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; font-weight: 700; color: #0f172a; transition: background 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='transparent';">
-                <span style="display: flex; align-items: center; gap: 8px;">
-                  <i class="fa-solid fa-building-user" style="color: #1e3a8a;"></i> Residential Properties
-                </span>
-                <span style="font-size: 0.75rem; color: #1e3a8a; font-weight: 600;">View (3) &rarr;</span>
-              </a>
-              <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                <a href="residential-1.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#1e3a8a';" onmouseout="this.style.color='#64748b';">&bull; The Grand Emerald (3-4 BHK)</a>
-                <a href="residential-2.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#1e3a8a';" onmouseout="this.style.color='#64748b';">&bull; Palm Crest Villas (4 BHK)</a>
-                <a href="residential-3.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#1e3a8a';" onmouseout="this.style.color='#64748b';">&bull; Skyline Imperial (5 BHK)</a>
+  <!-- ======================================================== -->
+  <!-- NAVIGATION BAR (TRANSPARENT ON HERO, GLASS ON SCROLL)     -->
+  <!-- ======================================================== -->
+  <header class="header" id="mainHeader">
+    <div class="holder">
+      <div class="header-block">
+        <ul class="header-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="dd-parent">
+            <a href="properties.html" style="display:flex;align-items:center;gap:6px;color:#cbd5e1;">Properties <i
+                class="fa-solid fa-chevron-down" style="font-size:.65rem;"></i></a>
+            <div class="dd left">
+              <a class="dd-h" href="properties.html"><i class="fa-solid fa-building-user" style="color:#60a5fa;"></i>
+                Residential Properties</a>
+              <div class="sub">
+                <a href="residential-1.html">The Grand Emerald (3-4 BHK)</a>
+                <a href="residential-2.html">Palm Crest Villas (4 BHK)</a>
+                <a href="residential-3.html">Skyline Imperial (5 BHK)</a>
+              </div>
+              <a class="dd-h" href="plotting.html"><i class="fa-solid fa-map-location-dot" style="color:#cbd5e1;"></i>
+                Plotting Developments</a>
+              <div class="sub" style="margin-bottom:0;">
+                <a href="plotting-1.html">Green Valley Township Plots</a>
+                <a class="on" href="plotting-2.html">Royal Meadows Farmhouse Plots</a>
+                <a href="plotting-3.html">Metro Boulevard Commercial Plots</a>
               </div>
             </div>
+          </li>
+        </ul>
 
-            <!-- Plotting Section -->
-            <div style="padding-top: 10px;">
-              <a href="plotting.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; font-weight: 700; color: #0f172a; transition: background 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='transparent';">
-                <span style="display: flex; align-items: center; gap: 8px;">
-                  <i class="fa-solid fa-map-location-dot" style="color: #FAF8EE; font-weight: 600;"></i> Plotting Developments
-                </span>
-                <span style="font-size: 0.75rem; color: #5e571b; font-weight: 600;">View (3) &rarr;</span>
-              </a>
-              <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                <a href="plotting-1.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#5e571b';" onmouseout="this.style.color='#64748b';">&bull; Green Valley Township Plots</a>
-                <a href="plotting-2.html" style="font-size: 0.82rem; color: #5e571b; font-weight: 700; text-decoration: none; padding: 2px 0;">&bull; Royal Meadows Farmhouse (Active)</a>
-                <a href="plotting-3.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#5e571b';" onmouseout="this.style.color='#64748b';">&bull; Metro Boulevard Commercial Plots</a>
+        <div class="header-logo">
+          <a href="index.html"><img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties"></a>
+        </div>
+
+        <div class="header-nav-right">
+          <ul class="header-nav-list">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li class="dd-parent">
+              <a href="nri-corner.html" style="display:flex;align-items:center;gap:6px;">NRI Support <i
+                  class="fa-solid fa-chevron-down" style="font-size:.65rem;color:#cbd5e1;"></i></a>
+              <div class="dd right" style="min-width:270px;">
+                <a href="legal-information.html"><i class="fa-solid fa-scale-balanced"
+                    style="color:#cbd5e1;margin-right:8px;"></i>Legal Information</a>
+                <a href="loan-help.html"><i class="fa-solid fa-hand-holding-dollar"
+                    style="color:#60a5fa;margin-right:8px;"></i>Loan Help</a>
               </div>
-            </div>
-          </div>
-        </li>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
 
-        <li><a href="services.html" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none;">Services</a></li>
-                <!-- NRI Support Dropdown with Caret Icon -->
-        <li class="dropdown-parent" style="position: relative; padding: 8px 0;" onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
-          <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none; display: flex; align-items: center; gap: 6px;">
-            NRI Support <i class="fa-solid fa-chevron-down nri-caret" style="font-size: 0.72rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
-          </a>
-
-          <!-- Dropdown Card (Legal Information & Loan Help) -->
-          <div class="nri-dropdown" style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); padding: 12px; z-index: 1200;">
-            <!-- Legal Information -->
-            <a href="legal-information.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0f172a; transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc';" onmouseout="this.style.background='transparent';">
-              <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.35); display: flex; align-items: center; justify-content: center; color: #5e571b; font-size: 1.05rem; flex-shrink: 0;">
-                <i class="fa-solid fa-scale-balanced"></i>
-              </div>
-              <div>
-                <div style="font-weight: 700; font-size: 0.88rem; color: #0f172a; letter-spacing: 0.5px;">Legal Information</div>
-                <div style="font-size: 0.74rem; color: #64748b; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
-              </div>
-            </a>
-
-            <!-- Separator -->
-            <div style="height: 1px; background: #e2e8f0; margin: 6px 0;"></div>
-
-            <!-- Loan Help -->
-            <a href="loan-help.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0f172a; transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc';" onmouseout="this.style.background='transparent';">
-              <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(30, 58, 138, 0.1); display: flex; align-items: center; justify-content: center; color: #1e3a8a; font-size: 1.05rem; flex-shrink: 0;">
-                <i class="fa-solid fa-hand-holding-dollar"></i>
-              </div>
-              <div>
-                <div style="font-weight: 700; font-size: 0.88rem; color: #0f172a; letter-spacing: 0.5px;">Loan Help</div>
-                <div style="font-size: 0.74rem; color: #64748b; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
-              </div>
-            </a>
-          </div>
-        </li>
-        <li><a href="blog.html" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none;">Blogs</a></li>
-        <li><a href="contact.html" style="font-size: 0.95rem; font-weight: 600; color: #334155; text-decoration: none;">Contact</a></li>
-      </ul>
-
-      <a href="contact.html" style="display: inline-flex; align-items: center; gap: 8px; background: #1e3a8a; color: #ffffff; padding: 10px 22px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; text-decoration: none;">
-        <i class="fa-solid fa-map-location-dot"></i> Book Plot
-      </a>
+        <button id="mobileBtn" class="nav-mobile-btn" aria-label="Toggle navigation" aria-expanded="false"><i
+            class="fa-solid fa-bars"></i></button>
+      </div>
     </div>
   </header>
 
-  <!-- Header Banner (Inline CSS) -->
-  <section style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 30px 24px 20px;">
-    <div style="max-width: 1280px; margin: 0 auto;">
-      <div style="display: flex; gap: 8px; font-size: 0.88rem; color: #64748b; margin-bottom: 10px;">
-        <a href="index.html" style="color: #64748b; text-decoration: none;">Home</a> / <a href="plotting.html" style="color: #64748b; text-decoration: none;">Plotting</a> / <span style="color: #0f172a; font-weight: 600;">Royal Meadows</span>
+  <nav class="drawer" id="drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="properties.html">Residential Properties</a>
+    <a href="plotting.html" class="on">Plotting Developments</a>
+    <a href="services.html">Services</a>
+    <a href="blog.html">Blog</a>
+    <a href="nri-corner.html">NRI Support</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ======================================================== -->
+    <!-- 01 — PROJECT HERO (TOP PANORAMIC BANNER OF REFERENCE)    -->
+    <!-- ======================================================== -->
+    <section class="hero-project-sec" id="heroProject">
+      <img src="assets/project-3.jpg"
+        alt="Royal Meadows Country Farmhouse Plots Horizon" class="hero-project-bg">
+      <div class="hero-project-overlay"></div>
+
+      <div class="hero-center-box">
+        <h1 class="hero-main-title">Royal Meadows</h1>
+        <div class="hero-subline-pipes">
+          <span>Collector NA Sanctioned</span>
+          <span class="sep">|</span>
+          <span>Clear 7/12 Land Titles</span>
+          <span class="sep">|</span>
+          <span>Mulshi / Lonavala Foothills, Pune</span>
+          <span class="sep">|</span>
+          <span>1,000 – 2,500 Sq. Yards Farmhouse Estates</span>
+        </div>
       </div>
+    </section>
 
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
-        <div>
-          <span style="display: inline-block; padding: 4px 12px; background: #fef3c7; color: #b45309; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px;">Plotting Project 2</span>
-          <h1 style="font-size: 2.3rem; font-weight: 800; color: #0f172a; line-height: 1.2; margin-bottom: 6px;">Royal Meadows Country Farmhouse Plots</h1>
-          <div style="font-size: 1rem; color: #64748b; display: flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-location-dot" style="color: #FAF8EE; font-weight: 600;"></i> Aravalli Foothills Sanctuary, Clean Air Zone
+    <!-- ======================================================== -->
+    <!-- 01 — PROJECT OVERVIEW (PINNED SCROLL TRIPTYCH ANIMATION)  -->
+    <!-- ======================================================== -->
+    <section class="about" id="about">
+      <div class="about__sticky">
+        <div class="about__inner">
+
+          <div class="about__stage">
+
+            <!-- Column 1: headline (top) + small card (bottom, grows up) -->
+            <div class="about__col">
+              <div class="about__title">
+                <span class="about__eyebrow">01 &mdash; Project Overview</span>
+                <h2 class="about__headline">Discover Your Next Address</h2>
+              </div>
+              <figure class="card card--left">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+                  alt="Township landscape">
+                <span class="card__tag">Artistic Impression</span>
+              </figure>
+            </div>
+
+            <!-- Column 2: tall centre card -->
+            <div class="about__col">
+              <figure class="card card--center">
+                <img src="assets/pune-luxury-villas.jpg" alt="Residential architecture">
+                <span class="card__tag">Actual Site View</span>
+              </figure>
+            </div>
+
+            <!-- Column 3: small card (top, grows down) + paragraph (bottom) -->
+            <div class="about__col">
+              <figure class="card card--right">
+                <img src="assets/amenity-garden.jpg" alt="Leisure waters and gardens">
+                <span class="card__tag">Artistic Impression</span>
+              </figure>
+              <div class="about__text">
+                <p>Green Valley Township is an 80-acre master-planned residential enclave along Pune's Mumbai-Pune Expressway (Lonavala Exit)
+                  corridor, with 420+ demarcated freehold plots, 80% bank loan approval and vast landscaped parks.
+                  Designed for generational legacy and complete peace of mind.</p>
+              </div>
+            </div>
+
           </div>
-        </div>
 
-        <div style="text-align: right;">
-          <div style="font-size: 2.4rem; font-weight: 800; color: #1e3a8a;">$180,000 - $420,000</div>
-          <span style="color: #16a34a; font-weight: 700; font-size: 0.9rem;"><i class="fa-solid fa-leaf"></i> 100% Organic Living Zone</span>
+          <!-- Stats — appear when the cards have aligned -->
+          <div class="about__stats">
+            <div class="stat">
+              <div class="stat__num">80 Acres</div>
+              <div class="stat__label">Total Land Area</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">420+</div>
+              <div class="stat__label">Freehold Plots</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">80%</div>
+              <div class="stat__label">Landscaped Greens</div>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Project Main Content (Inline CSS) -->
-  <main style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px;">
-    <div class="details-layout-res" style="display: grid; grid-template-columns: 2fr 1fr; gap: 36px;">
+    <!-- ======================================================== -->
+    <!-- 02 — PROJECT HIGHLIGHTS                                  -->
+    <!-- ======================================================== -->
+    <section class="highlights-sec" id="highlightsSection">
+      <div class="sec-container">
 
-      <!-- Left Column -->
-      <div>
-        <div style="background: #ffffff; padding: 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-          <div style="width: 100%; height: 440px; border-radius: 10px; overflow: hidden; margin-bottom: 12px;">
-            <img id="mainPlot2Img" src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1200&q=80" alt="Royal Meadows" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="sec-header plot-reveal">
+          <div class="sec-num-eyebrow">
+            Project Highlights
           </div>
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
-            <div onclick="document.getElementById('mainPlot2Img').src='https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1200&q=80'" style="height: 85px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid #1e3a8a;">
-              <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=300&q=80" alt="Farm Plots" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div onclick="document.getElementById('mainPlot2Img').src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80'" style="height: 85px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent;">
-              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80" alt="Landscape" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div onclick="document.getElementById('mainPlot2Img').src='https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=80'" style="height: 85px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent;">
-              <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=300&q=80" alt="Orchards" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div onclick="document.getElementById('mainPlot2Img').src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'" style="height: 85px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent;">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80" alt="Clubhouse" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-          </div>
-        </div>
-
-        <!-- Specs -->
-        <div class="specs-grid-res" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; background: #ffffff; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 28px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-          <div>
-            <i class="fa-solid fa-tree" style="font-size: 1.8rem; color: #1e3a8a; margin-bottom: 8px;"></i>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">1,000 - 2,500</div>
-            <div style="font-size: 0.85rem; color: #64748b;">Square Yards</div>
-          </div>
-          <div>
-            <i class="fa-solid fa-faucet-drip" style="font-size: 1.8rem; color: #1e3a8a; margin-bottom: 8px;"></i>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">Automatic Drip</div>
-            <div style="font-size: 0.85rem; color: #64748b;">Irrigation Network</div>
-          </div>
-          <div>
-            <i class="fa-solid fa-shield-halved" style="font-size: 1.8rem; color: #1e3a8a; margin-bottom: 8px;"></i>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">24/7 Patrol</div>
-            <div style="font-size: 0.85rem; color: #64748b;">Gated Boundary Wall</div>
-          </div>
-          <div>
-            <i class="fa-solid fa-utensils" style="font-size: 1.8rem; color: #1e3a8a; margin-bottom: 8px;"></i>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">Organic Dining</div>
-            <div style="font-size: 0.85rem; color: #64748b;">Equestrian Club</div>
-          </div>
-        </div>
-
-        <!-- Description -->
-        <div style="background: #ffffff; padding: 32px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-          <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 14px;">Country Living Redefined</h2>
-          <p style="color: #475569; font-size: 1rem; line-height: 1.7; margin-bottom: 16px;">
-            Escape the noise and pollution with Royal Meadows. Each sprawling country plot is landscaped with 20 mature fruit trees (Mango, Pomegranate, Fig, and Guava) and connected to solar micro-grid power lines.
+          <h2 class="sec-headline">
+            A Vision of Thoughtful Planning
+          </h2>
+          <p class="sec-lead">
+            An expansive, fully sanctioned plotted enclave crafted with institutional discipline, generational
+            foresight, and integrated civil infrastructure.
           </p>
-          <p style="color: #475569; font-size: 1rem; line-height: 1.7; margin-bottom: 20px;">
-            The estate includes an 18-hole putting green, horse stables, organic farm-to-table café, and full maintenance staff to tend to your plants while you are traveling or residing in the city.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <span style="background: #f1f5f9; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; color: #1e3a8a;"><i class="fa-solid fa-check"></i> Individual Borewell Rights</span>
-            <span style="background: #f1f5f9; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; color: #1e3a8a;"><i class="fa-solid fa-check"></i> 8-Foot Perimeter Fencing</span>
-            <span style="background: #f1f5f9; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; color: #1e3a8a;"><i class="fa-solid fa-check"></i> Clear Agri-Residential Title</span>
+        </div>
+
+        <div class="highlights-grid">
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/pune-luxury-villas.jpg" alt="Gated Countryside Estate" class="highlight-bg-img"
+                loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-tree-city"></i></div>
+            <h3 class="highlight-title">Gated Countryside Estate</h3>
+            <p class="highlight-desc">Well-planned plots, landscaped spaces, organized roads and thoughtfully designed
+              layouts.</p>
           </div>
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/project-3.jpg" alt="Clear 7/12 Land Titles" class="highlight-bg-img" loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="highlight-title">Clear 7/12 Land Titles</h3>
+            <p class="highlight-desc">Transparent ownership documentation and verified land records.</p>
+          </div>
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/realestate23.webp" alt="Collector NA Approved" class="highlight-bg-img"
+                loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-stamp"></i></div>
+            <h3 class="highlight-title">Collector NA Approved</h3>
+            <p class="highlight-desc">Applicable planning permissions and project registration details.</p>
+          </div>
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/counter-day.jpg" alt="Underground Infrastructure" class="highlight-bg-img"
+                loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3 class="highlight-title">Underground Infrastructure</h3>
+            <p class="highlight-desc">Planned electricity, water supply and underground drainage facilities.</p>
+          </div>
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/loan-hero-bread.jpg" alt="Bank Loan Assistance" class="highlight-bg-img" loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-building-columns"></i></div>
+            <h3 class="highlight-title">Bank Loan Assistance</h3>
+            <p class="highlight-desc">Assistance with eligible plot financing through associated banking partners.</p>
+          </div>
+
+          <div class="highlight-card plot-reveal">
+            <div class="highlight-bg-cover">
+              <img src="assets/project-5.webp" alt="Villa Construction Potential" class="highlight-bg-img"
+                loading="lazy">
+              <div class="highlight-bg-overlay"></div>
+            </div>
+            <div class="highlight-icon-wrap"><i class="fa-solid fa-compass-drafting"></i></div>
+            <h3 class="highlight-title">Villa Construction Potential</h3>
+            <p class="highlight-desc">Opportunity to build your dream villa, subject to applicable permissions.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 03 — PLOT LAYOUT & CONFIGURATIONS                        -->
+    <!-- ======================================================== -->
+    <section class="sizes-sec" id="sizesSection">
+      <div class="sec-container">
+
+        <div class="sec-header plot-reveal">
+          <div class="sec-num-eyebrow">
+            <span class="dash"></span> <span class="num-highlight">03</span> &mdash; Plot Layout &amp; Configurations
+          </div>
+          <h2 class="sec-headline">
+            Explore Your Perfect Plot
+          </h2>
+          <p class="sec-lead">
+            Select from standard villa footprints to sprawling corner parcels. Every plot enjoys direct road frontage,
+            independent water/power tapping points, and G+2 residential villa sanction.
+          </p>
+        </div>
+
+        <!-- Filter Tabs (Left Aligned) -->
+        <div class="size-filter-tabs plot-reveal">
+          <button class="size-filter-btn active" onclick="filterPlotSizes('all', this)">All Configurations</button>
+          <button class="size-filter-btn" onclick="filterPlotSizes('1000', this)">1,000 Sq. Yds</button>
+          <button class="size-filter-btn" onclick="filterPlotSizes('1500', this)">1,500 Sq. Yds</button>
+          <button class="size-filter-btn" onclick="filterPlotSizes('2500', this)">2,500 Sq. Yds</button>
+        </div>
+
+        <!-- Cards Grid with Photos -->
+        <div class="sizes-cards-grid">
+
+          <!-- Card 1 -->
+          <div class="size-card plot-reveal" tabindex="0" data-size="1000">
+            <div class="size-card-media">
+              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+                alt="Executive Villa 150 Sq. Yds" class="size-card-photo">
+            </div>
+            <div class="size-card-body">
+              <div class="size-card-title"><b>1,000</b><span>Sq. Yards</span></div>
+              <p class="size-teaser">Compact executive footprint, ideal for your first villa.</p>
+              <div class="size-details">
+                <div class="size-details-inner">
+                  <div class="size-meta-row">
+                    <div class="size-footprint"><i style="width:30px;height:44px;"></i></div>
+                    <div>
+                      <p class="size-sqft-subtitle">Plot Footprint</p>
+                      <div class="size-sqft-big">9,000 Sq. Ft.<br><span
+                          style="font-size:0.95rem;font-weight:600;color:var(--muted);">90' &times; 100'</span></div>
+                    </div>
+                  </div>
+                  <div class="size-spec-list">
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-road"></i> Road Width</span><span
+                        class="v">40 Ft. Blacktop</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-compass"></i>
+                        Orientation</span><span class="v">East / North Facing</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-building"></i>
+                        Permissible</span><span class="v">G + 2 Floors</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-key"></i> Possession</span><span
+                        class="v">Immediate</span></div>
+                  </div>
+                  <div class="size-price-tag">
+                    <div><small>Starting Price</small><strong>&#8377;65.00 Lakhs*</strong></div>
+                    <em>All-inclusive</em>
+                  </div>
+                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="size-card is-featured plot-reveal" tabindex="0" data-size="1500">
+            <div class="size-card-media">
+              <img src="assets/pune-luxury-villas.jpg" alt="Park Facing Villa 250 Sq. Yds" class="size-card-photo">
+            </div>
+            <div class="size-card-body">
+              <div class="size-card-title"><b>1,500</b><span>Sq. Yards</span></div>
+              <p class="size-teaser">Garden-facing plots with generous space, our most loved size.</p>
+              <div class="size-details">
+                <div class="size-details-inner">
+                  <div class="size-meta-row">
+                    <div class="size-footprint"><i style="width:36px;height:46px;"></i></div>
+                    <div>
+                      <p class="size-sqft-subtitle">Plot Footprint</p>
+                      <div class="size-sqft-big">2,250 Sq. Ft.<br><span
+                          style="font-size:0.95rem;font-weight:600;color:var(--muted);">35' &times; 64'</span></div>
+                    </div>
+                  </div>
+                  <div class="size-spec-list">
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-road"></i> Road Width</span><span
+                        class="v">40 Ft. Tree-Lined</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-compass"></i>
+                        Orientation</span><span class="v">Garden Facing</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-building"></i>
+                        Permissible</span><span class="v">G + 2 with Terrace</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-key"></i> Possession</span><span
+                        class="v">Immediate</span></div>
+                  </div>
+                  <div class="size-price-tag">
+                    <div><small>Starting Price</small><strong>&#8377;95.00 Lakhs*</strong></div>
+                    <em>All-inclusive</em>
+                  </div>
+                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="size-card plot-reveal" tabindex="0" data-size="2500">
+            <div class="size-card-media">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                alt="Corner Boulevard 350 Sq. Yds" class="size-card-photo">
+            </div>
+            <div class="size-card-body">
+              <div class="size-card-title"><b>2,500</b><span>Sq. Yards</span></div>
+              <p class="size-teaser">Corner boulevard parcel with dual road access.</p>
+              <div class="size-details">
+                <div class="size-details-inner">
+                  <div class="size-meta-row">
+                    <div class="size-footprint"><i style="width:42px;height:48px;"></i></div>
+                    <div>
+                      <p class="size-sqft-subtitle">Plot Footprint</p>
+                      <div class="size-sqft-big">3,150 Sq. Ft.<br><span
+                          style="font-size:0.95rem;font-weight:600;color:var(--muted);">42' &times; 75'</span></div>
+                    </div>
+                  </div>
+                  <div class="size-spec-list">
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-road"></i> Road Width</span><span
+                        class="v">60 Ft. Boulevard</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-compass"></i>
+                        Orientation</span><span class="v">Corner Access</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-building"></i>
+                        Permissible</span><span class="v">G + 2 Independent</span></div>
+                    <div class="size-spec-row"><span class="k"><i class="fa-solid fa-key"></i> Possession</span><span
+                        class="v">Immediate</span></div>
+                  </div>
+                  <div class="size-price-tag">
+                    <div><small>Starting Price</small><strong>&#8377;1.05 Crores*</strong></div>
+                    <em>All-inclusive</em>
+                  </div>
+                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 04 — PROJECT GALLERY (DIAGONAL SCROLLING PINNED REEL)     -->
+    <!-- ======================================================== -->
+    <section class="gx" id="gallerySection" aria-label="Project gallery">
+      <div class="gx-pin" id="gxPin">
+        <div class="gx-track" id="gxTrack">
+
+          <div class="gx-intro">
+            <div class="gx-eyebrow">
+              <span class="dash"></span> <span>04 &mdash; Project Gallery</span>
+            </div>
+            <h2>A Closer Look at the Project</h2>
+            <p>
+              Light-filled avenues, manicured botanical parks, and generational land. Scroll to move through Green
+              Valley Township.
+            </p>
+            <i></i>
+          </div>
+
+          <!-- Card 1 (Vertical) -->
+          <figure class="gx-card gx-v" data-t="Township Entrance Avenue">
+            <div class="gx-frame">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+                alt="Township Entrance Avenue">
+            </div>
+            <figcaption class="gx-cap"><b>01</b><span>Township Entrance Avenue</span></figcaption>
+          </figure>
+
+          <!-- Card 2 (Horizontal) -->
+          <figure class="gx-card gx-h" data-t="Executive Villa Enclave">
+            <div class="gx-frame">
+              <img src="assets/pune-luxury-villas.jpg" alt="Executive Villa Enclave">
+            </div>
+            <figcaption class="gx-cap"><b>02</b><span>Executive Villa Enclave</span></figcaption>
+          </figure>
+
+          <!-- Card 3 (Vertical) -->
+          <figure class="gx-card gx-v" data-t="Clubhouse &amp; Leisure Pool">
+            <div class="gx-frame">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+                alt="Clubhouse &amp; Leisure Pool">
+            </div>
+            <figcaption class="gx-cap"><b>03</b><span>Clubhouse &amp; Leisure Pool</span></figcaption>
+          </figure>
+
+          <!-- Card 4 (Horizontal) -->
+          <figure class="gx-card gx-h" data-t="Central Botanical Gardens">
+            <div class="gx-frame">
+              <img src="assets/amenity-garden.jpg" alt="Central Botanical Gardens">
+            </div>
+            <figcaption class="gx-cap"><b>04</b><span>Central Botanical Gardens</span></figcaption>
+          </figure>
+
+          <!-- Card 5 (Vertical) -->
+          <figure class="gx-card gx-v" data-t="Demarcated Villa Footprints">
+            <div class="gx-frame">
+              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80"
+                alt="Demarcated Villa Footprints">
+            </div>
+            <figcaption class="gx-cap"><b>05</b><span>Demarcated Villa Footprints</span></figcaption>
+          </figure>
+
+          <!-- Card 6 (Horizontal) -->
+          <figure class="gx-card gx-h" data-t="Grand Boulevard Avenue">
+            <div class="gx-frame">
+              <img src="assets/realestate25.webp" alt="Grand Boulevard Avenue">
+            </div>
+            <figcaption class="gx-cap"><b>06</b><span>Grand Boulevard Avenue</span></figcaption>
+          </figure>
+
+          <!-- Card 7 (Vertical) -->
+          <figure class="gx-card gx-v" data-t="Sky Club Pavilion">
+            <div class="gx-frame">
+              <img src="assets/counter-day.webp" alt="Sky Club Pavilion">
+            </div>
+            <figcaption class="gx-cap"><b>07</b><span>Sky Club Pavilion</span></figcaption>
+          </figure>
+
+          <!-- Card 8 (Horizontal) -->
+          <figure class="gx-card gx-h" data-t="Illuminated Night Skyline">
+            <div class="gx-frame">
+              <img src="assets/counter-night.webp" alt="Illuminated Night Skyline">
+            </div>
+            <figcaption class="gx-cap"><b>08</b><span>Illuminated Night Skyline</span></figcaption>
+          </figure>
+
+        </div>
+
+        <!-- HUD Bar with live roll counter & gold progress bar -->
+        <div class="gx-hud">
+          <div class="gx-count">
+            <span class="gx-roll"><span id="gxRoll"></span></span>
+            <span id="gxTotal"></span>
+          </div>
+          <div class="gx-bar"><span id="gxBar"></span></div>
+          <div class="gx-hint">Scroll</div>
+        </div>
+
+      </div>
+
+      <!-- Custom Circular Cursor -->
+      <div class="gx-cursor" id="gxCursor">View</div>
+
+      <!-- Modal Lightbox -->
+      <div class="gx-lb" id="gxLb">
+        <button class="x" aria-label="Close">&times;</button>
+        <button class="p" aria-label="Previous">&#8592;</button>
+        <img alt="">
+        <p></p>
+        <button class="n" aria-label="Next">&#8594;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 05 — LOCATION & CONNECTIVITY (SHRI VRINDA STYLIZED MAP)  -->
+    <!-- ======================================================== -->
+    <section class="location-sec" id="locationSection">
+      <div class="sec-container">
+        <div class="sec-header-center plot-reveal">
+          <div class="sec-eyebrow-center">
+            <span>Connectivity</span> <i class="fa-solid fa-compass" style="font-size: 0.85rem;"></i>
+          </div>
+          <h2 class="sec-headline-center">
+            Every Prime Destination,<br>Effortlessly Within Reach.
+          </h2>
+          <p class="sec-lead-center">
+            Nestled along the picturesque Mulshi Valley and Lonavala foothills, Royal Meadows combines tranquil untouched nature with seamless access to the Mumbai-Pune Expressway and Pune metropolitan centers.
+          </p>
         </div>
       </div>
 
-      <!-- Right Column -->
-      <div>
-        <div style="background: #ffffff; padding: 28px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 24px;">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Reserve Farmhouse Plot</h3>
-          <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 20px;">Schedule an on-site weekend visit with family and explore ready-to-build farm plots.</p>
+      <!-- FULL WIDTH MAP STAGE (EDGE-TO-EDGE) -->
+      <div class="connect-map-stage plot-reveal" id="connectMapStage">
 
-          <form onsubmit="event.preventDefault(); alert('Farmhouse plot visit scheduled! We look forward to hosting you at Royal Meadows Clubhouse.');" style="display: flex; flex-direction: column; gap: 14px;">
-            <input type="text" placeholder="Your Name" required style="padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; outline: none;">
-            <input type="email" placeholder="Email Address" required style="padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; outline: none;">
-            <input type="tel" placeholder="Mobile / WhatsApp" required style="padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; outline: none;">
-            <select style="padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; outline: none; background: #fff;">
-              <option>1,000 Sq Yards Farm Plot</option>
-              <option>1,500 Sq Yards Farm Plot</option>
-              <option>2,500 Sq Yards (Full Acre)</option>
-            </select>
-            <button type="submit" style="background: #5e571b; color: #ffffff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <i class="fa-solid fa-calendar-check"></i> Book Farmhouse Tour
+        <!-- Full-Width Stylized Route Network SVG -->
+        <svg class="connect-svg-bg" viewBox="0 0 1600 580" fill="none" preserveAspectRatio="none" style="display:none"
+          aria-hidden="true">
+          <path d="M 0,420 C 300,380 450,460 750,340 C 1050,220 1350,320 1600,260" stroke="rgba(217, 119, 6, 0.16)"
+            stroke-width="4.5" stroke-dasharray="10 7" />
+          <path d="M 100,580 C 350,440 650,300 850,280 C 1050,260 1350,480 1600,410" stroke="rgba(70, 86, 101, 0.13)"
+            stroke-width="3.5" />
+          <path d="M 0,240 C 400,300 700,180 1100,240 C 1350,280 1480,200 1600,220" stroke="rgba(70, 86, 101, 0.09)"
+            stroke-width="2.5" />
+          <path d="M 80,460 Q 500,200 850,280 T 1550,380" stroke="rgba(234, 88, 12, 0.24)" stroke-width="6"
+            stroke-linecap="round" />
+          <circle cx="850" cy="280" r="220" stroke="rgba(217, 119, 6, 0.09)" stroke-width="1.5" stroke-dasharray="5 5"
+            fill="none" />
+        </svg>
+
+        <!-- Floating Cursor-Following "View All" Circle with Concentric Ping Ripples (Shri Vrinda Animation) -->
+        <div class="connect-follower connect-floating-btn" id="btnConnectFloating" onclick="openConnectModal(event)"
+          aria-label="View all nearby destinations">
+          <span class="connect-follower-ring ring-1"></span>
+          <span class="connect-follower-ring ring-2"></span>
+          <div class="connect-follower-core">
+            <span>View All</span>
+          </div>
+        </div>
+
+        <!-- Pin 1: Mumbai-Pune Expressway (Lonavala Exit) -->
+        <div class="connect-pin pin-1" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Mumbai-Pune Expressway (Lonavala Exit) Exit</div>
+            <div class="connect-card-time">2 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+        <!-- Pin 2: Upcoming Ring Road -->
+        <div class="connect-pin pin-2" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Upcoming Ring Road</div>
+            <div class="connect-card-time">5 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+        <!-- Pin 3: Wagholi City Centre -->
+        <div class="connect-pin pin-3" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Wagholi City Centre</div>
+            <div class="connect-card-time">10 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+        <!-- Pin 4: Kharadi EON IT Park -->
+        <div class="connect-pin pin-4" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Kharadi EON IT Park</div>
+            <div class="connect-card-time">15 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+        <!-- Pin 5: Pune International Airport -->
+        <div class="connect-pin pin-5" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Pune International Airport</div>
+            <div class="connect-card-time">20 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+        <!-- Pin 6: Pune Railway Junction -->
+        <div class="connect-pin pin-6" onclick="openConnectModal(event)">
+          <div class="connect-card">
+            <div class="connect-card-name">Pune Railway Junction</div>
+            <div class="connect-card-time">30 mins</div>
+          </div>
+          <div class="connect-marker-icon">
+            <div class="connect-marker-dot"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 06 — SPECIFICATIONS (PINNED SCROLL TRACK)                -->
+    <!-- ======================================================== -->
+    <section class="legal-sec sf-scroll-track" id="specsSection">
+      <div class="sf-sticky-pin" id="sfStickyPin">
+        <div class="sec-container">
+
+          <div class="sec-header">
+            <h2 class="sec-headline">
+              Specifications
+            </h2>
+            <p class="sec-lead">
+              Comprehensive civil infrastructure, underground utility networks, and statutory layout approvals governing
+              every individual plot.
+            </p>
+          </div>
+
+          <!-- 3-IMAGE EXACT LAYOUT SPECIFICATIONS SHOWCASE (NO SEPARATE DIV FOR CONTENT) -->
+          <div class="spec-exact-stage" id="specExactStage">
+            <div class="spec-exact-layout">
+
+              <!-- 1. LEFT COLUMN: Top-Left Small Image + Bottom Left Indicator -->
+              <div class="spec-col-left">
+                <div class="spec-small-thumb spec-thumb-tl">
+                  <div class="spec-thumb-deck">
+                    <div class="spec-small-item active" data-index="0"><img src="assets/project-1.jpg" alt="Avenues Detail"></div>
+                    <div class="spec-small-item" data-index="1"><img src="assets/project-4.jpg" alt="Underground Conduit"></div>
+                    <div class="spec-small-item" data-index="2"><img src="assets/project-2.jpg" alt="Water Management"></div>
+                    <div class="spec-small-item" data-index="3"><img src="assets/realestate25.webp" alt="Villa Demarcation"></div>
+                    <div class="spec-small-item" data-index="4"><img src="assets/cta-building-luxury.jpg" alt="Perimeter Security"></div>
+                    <div class="spec-small-item" data-index="5"><img src="assets/about-building.jpg" alt="Statutory Sanctions"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. CENTER COLUMN: Big Center Image with Translucent Play Icon -->
+              <div class="spec-col-center">
+                <div class="spec-big-center-card">
+                  <div class="spec-big-deck">
+                    <div class="spec-big-item active" data-index="0"><img src="assets/pune-luxury-villas.jpg" alt="Civic Infrastructure Boulevards"></div>
+                    <div class="spec-big-item" data-index="1"><img src="assets/project-5.jpg" alt="Concealed Underground Utilities"></div>
+                    <div class="spec-big-item" data-index="2"><img src="assets/project-3.jpg" alt="Water Supply and Drainage Network"></div>
+                    <div class="spec-big-item" data-index="3"><img src="assets/realestate23.webp" alt="Plot Demarcation and Frontage"></div>
+                    <div class="spec-big-item" data-index="4"><img src="assets/amenity-security.jpg" alt="Gated Security and Perimeter"></div>
+                    <div class="spec-big-item" data-index="5"><img src="assets/pune-luxury-tower.jpg" alt="Town Planning Sanctions"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. RIGHT COLUMN: Content Directly on Cream + Bottom-Right Small Image -->
+              <div class="spec-col-right">
+                
+                <!-- Content placed directly on background (NO separate white card box!) -->
+                <div class="spec-exact-content">
+                  <div class="spec-exact-eyebrow" id="specExactEyebrow">
+                    Civic Infrastructure
+                  </div>
+
+                  <div class="spec-exact-headline-deck">
+                    <div class="spec-exact-hl active" data-index="0">
+                      <h3>Avenues engineered for permanence.</h3>
+                    </div>
+                    <div class="spec-exact-hl" data-index="1">
+                      <h3>100% Underground grids. Zero overhead wires.</h3>
+                    </div>
+                    <div class="spec-exact-hl" data-index="2">
+                      <h3>Dual water lines &amp; stormwater culverts.</h3>
+                    </div>
+                    <div class="spec-exact-hl" data-index="3">
+                      <h3>Pre-cast markers &amp; pegged footprints.</h3>
+                    </div>
+                    <div class="spec-exact-hl" data-index="4">
+                      <h3>Manned gatehouse &amp; 9 Ft. compound wall.</h3>
+                    </div>
+                    <div class="spec-exact-hl" data-index="5">
+                      <h3>Sanctioned planning with 100% clear title.</h3>
+                    </div>
+                  </div>
+
+                  <div class="spec-exact-desc-deck">
+                    <p class="spec-exact-desc active" data-index="0">
+                      60 Ft. and 40 Ft. heavy-duty blacktop boulevards with tree-lined pedestrian curbs and integrated solar lighting.
+                    </p>
+                    <p class="spec-exact-desc" data-index="1">
+                      Concealed power networks, optical fiber conduits, and independent sector feeder pillars for uninterrupted open skies.
+                    </p>
+                    <p class="spec-exact-desc" data-index="2">
+                      Independent boundary tapping at every plot, backed by concealed RCC culverts, eco STP, and rainwater recharge pits.
+                    </p>
+                    <p class="spec-exact-desc" data-index="3">
+                      Physical concrete corner stones, peg-marked villa footprints, and wide road frontage for immediate construction handover.
+                    </p>
+                    <p class="spec-exact-desc" data-index="4">
+                      Round-the-clock security post, RFID automatic boom barriers, and high-definition CCTV surveillance along all boulevards.
+                    </p>
+                    <p class="spec-exact-desc" data-index="5">
+                      Approved town planning permissions, G+2 villa construction clearance, and pre-approved nationalized bank loans.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Bottom-Right Small Image (aligned with bottom of big center image) -->
+                <div class="spec-small-thumb spec-thumb-br">
+                  <div class="spec-thumb-deck">
+                    <div class="spec-small-item active" data-index="0"><img src="assets/amenity-garden.jpg" alt="Boulevard Curbs"></div>
+                    <div class="spec-small-item" data-index="1"><img src="assets/realestate24.webp" alt="Feeder Pillar"></div>
+                    <div class="spec-small-item" data-index="2"><img src="assets/amenity-clubhouse.jpg" alt="Rainwater Recharge"></div>
+                    <div class="spec-small-item" data-index="3"><img src="assets/realestate8.webp" alt="Corner Stones"></div>
+                    <div class="spec-small-item" data-index="4"><img src="assets/amenity-parking.jpg" alt="Boom Barrier"></div>
+                    <div class="spec-small-item" data-index="5"><img src="assets/one-roof-office-about.jpg" alt="Title Deeds"></div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+</div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================== -->
+    <!-- 07 — FAQS                                                -->
+    <!-- ======================================================== -->
+    <section class="faq-sec" id="faqSection">
+      <div class="sec-container">
+
+        <div class="sec-header plot-reveal">
+          <div class="sec-num-eyebrow">
+            <span class="dash"></span> <span class="num-highlight">07</span> &mdash; FAQs
+          </div>
+          <h2 class="sec-headline">
+            Everything You Need to Know
+          </h2>
+          <p class="sec-lead">
+            Clear, transparent answers regarding title certifications, development sanctions, loan eligibility, and
+            custom bungalow construction.
+          </p>
+        </div>
+
+        <div class="faq-accordion-wrap plot-reveal">
+
+          <div class="faq-acc-item open">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>Are the plots registered under MahaRERA and approved by PMRDA?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
             </button>
-          </form>
-        </div>
-
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; text-align: center;">
-          <h4 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Other Land Projects</h4>
-          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
-            <a href="plotting-1.html" style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; color: #1e3a8a; text-decoration: none;">
-              Green Valley Township Plots &rarr;
-            </a>
-            <a href="plotting-3.html" style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; color: #1e3a8a; text-decoration: none;">
-              Metro Boulevard Commercial Plots &rarr;
-            </a>
+            <div class="faq-acc-body" style="max-height: 200px;">
+              <p>Yes. Royal Meadows holds clear Collector NA sanctions, verified individual 7/12 land records, and statutory town planning approvals
+                (PMRDA Layout Order: PMRDA/TPS/2024/098) and registered under MahaRERA (Registration No: P52100054321).
+                All title clearances, layout approvals, and escrow account details are officially documented and
+                available for solicitor verification.</p>
+            </div>
           </div>
-        </div>
-      </div>
 
-    </div>
+          <div class="faq-acc-item">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>Can I avail a bank loan for purchasing a residential plot?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-acc-body">
+              <p>Yes. Royal Meadows farmhouse plots are legally scrutinized and approved by leading private and nationalized banks for land purchase loans of
+                India (SBI), HDFC Bank, ICICI Bank, and Axis Bank. Eligible buyers can secure up to 75% to 80% funding
+                on the plot value as well as composite plot-plus-construction loans at attractive home loan interest
+                rates.</p>
+            </div>
+          </div>
+
+          <div class="faq-acc-item">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>What is the permissible construction limit (FSI) on each plot?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-acc-body">
+              <p>Every plot enjoys sanctioned permission for G+2 residential villa construction with an independent
+                terrace. You have full architectural freedom to build your bespoke bungalow within PMRDA development
+                control rules, or you may utilize our pre-approved architect floor plans for accelerated development.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-acc-item">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>When will I get physical possession and registry of my plot?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-acc-body">
+              <p>Possession and registry are immediate. The township infrastructure—including asphalt blacktop roads,
+                boundary demarcation stones, water supply tapping valves, and underground power conduits—is already
+                delivered on-ground. Registry is executed at the sub-registrar office within 15–30 days of statutory
+                agreement.</p>
+            </div>
+          </div>
+
+          <div class="faq-acc-item">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>What civic infrastructure and ongoing maintenance are provided?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-acc-body">
+              <p>The township provides 40 and 60 ft. wide asphalt roads, concealed storm drainage, dedicated underground
+                electrical conduits, central water supply, 24/7 security with CCTV surveillance, and landscaped
+                botanical gardens. A professional facilities management agency oversees road sweeping, street lighting,
+                and green maintenance.</p>
+            </div>
+          </div>
+
+          <div class="faq-acc-item">
+            <button type="button" class="faq-acc-trigger" onclick="togglePlotFaq(this)">
+              <span>Can Non-Resident Indians (NRIs) purchase farmhouse plots in Royal Meadows?</span>
+              <span class="faq-acc-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-acc-body">
+              <p>Absolutely. Under RBI general permissions, NRIs and OCIs can freely invest in residential plots in
+                India using standard NRE/NRO banking channels. Our specialized One Roof NRI Advisory team provides
+                seamless remote video verification, Power of Attorney (POA) documentation, and repatriation assistance.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 08 — ENQUIRY & SITE VISIT                                -->
+    <!-- ======================================================== -->
+    <section class="enquiry-sec" id="enquirySection">
+      <div class="sec-container">
+
+        <div class="enquiry-head plot-reveal">
+          <div class="enquiry-eyebrow">Contact Us</div>
+          <h2 class="enquiry-title">Begin Your Journey Towards A Timeless Legacy</h2>
+          <p class="enquiry-sub">Connect with One Roof Properties and take the first step towards owning a thoughtfully
+            planned plot crafted for your dreams and aspirations.</p>
+        </div>
+
+        <div class="enquiry-split plot-reveal">
+
+          <!-- Left: Map -->
+          <div class="enquiry-map">
+            <iframe src="https://www.google.com/maps?q=Wagholi,+Pune,+Maharashtra&output=embed" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Project location map"></iframe>
+          </div>
+
+          <!-- Right: Minimal Form -->
+          <div class="enquiry-form-col">
+            <div id="enquiryFormWrap">
+              <form id="projectEnquiryForm" onsubmit="handlePlotEnquiry(event)">
+                <input type="text" id="fName" class="enq-line" placeholder="Name*" required>
+                <input type="email" id="fEmail" class="enq-line" placeholder="Email*" required>
+                <input type="tel" id="fPhone" class="enq-line" placeholder="Phone*" required>
+                <input type="text" id="fLocation" class="enq-line" placeholder="Location*" required>
+                <input type="text" id="fMessage" class="enq-line" placeholder="Message">
+                <button type="submit" class="enq-submit">Submit Enquiry</button>
+              </form>
+            </div>
+
+            <!-- Success State -->
+            <div id="enquirySuccessState" class="form-success-alert">
+              <i class="fa-solid fa-circle-check"></i>
+              <h4 class="sec-headline" style="font-size: 1.5rem; margin-bottom: 8px;">Enquiry Received!</h4>
+              <p style="color: var(--muted); font-size: 0.95rem; max-width: 420px; margin: 0 auto;">
+                Thank you! Our team will contact you shortly with the master layout and your private visit schedule.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <!-- Footer (Inline CSS) -->
+  <!-- ======================================================== -->
+  <!-- 09 — FOOTER (SITE WIDE FOOTER)                           -->
+  <!-- ======================================================== -->
         <!-- ======================== ONE ROOF SOWITECH-STYLE LUXURY FOOTER ======================== -->
   <style>
     /* ===== BESPOKE ONE ROOF FOOTER (SOWITECH-INSPIRED WITH ARCHITECTURAL MARQUEE) ===== */
@@ -477,16 +4473,20 @@
     }
 
     /* ===== GIANT HORIZONTAL SCROLLING "ONE ROOF PROPERTIES" BANNER ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');
+
     .orf-marquee-banner {
       width: 100%;
       overflow: hidden;
       position: relative;
       padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 3vw, 34px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.22);
+      border-top: 1px solid rgba(197, 160, 89, 0.22);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+      background: rgba(0, 0, 0, 0.25);
     }
     .orf-marquee-track {
+      position: relative;
+      z-index: 3;
       display: flex;
       width: max-content;
       will-change: transform;
@@ -506,10 +4506,10 @@
       white-space: nowrap;
     }
     .orf-marquee-text {
-      font-family: var(--head-font), 'Cinzel', 'Playfair Display', Georgia, serif;
+      font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: clamp(3.4rem, 7.8vw, 6.8rem);
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 900;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -520,20 +4520,21 @@
     }
     .orf-marquee-chunk {
       display: inline-block;
-      background-image: url('assets/about-building.jpg');
+      background-image: url('assets/footer-word-bg.jpg');
       background-size: cover;
-      background-position: center 55%;
+      background-position: center center;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
       -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.7);
-      filter: brightness(1.28) contrast(1.18) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
+      filter: brightness(1.22) contrast(1.18) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85));
     }
     .orf-marquee-bullet {
       font-size: clamp(2rem, 4vw, 3.5rem);
       color: #c5a059;
-      opacity: 0.75;
+      opacity: 0.95;
+      text-shadow: 0 0 12px rgba(197, 160, 89, 0.7);
       padding: 0 clamp(12px, 1.5vw, 24px);
       line-height: 1;
       display: inline-block;
@@ -719,26 +4720,569 @@
     </div>
   </footer>
 
+  <!-- Modal Dialog (Nearby Destinations — Mounted at Body Level) -->
+  <div class="connect-modal-backdrop" id="connectModalBackdrop" role="dialog" aria-modal="true"
+    aria-labelledby="modalDestTitle" onclick="if(event.target === this) closeConnectModal(event);">
+    <div class="connect-modal-card" onclick="event.stopPropagation();">
+      <button type="button" class="connect-modal-close" id="btnCloseConnectModal"
+        onclick="closeConnectModal(event, true)" aria-label="Close dialog">&#10005;</button>
+      <div class="connect-modal-eyebrow">Connectivity</div>
+      <h3 class="connect-modal-title" id="modalDestTitle">Nearby Destinations</h3>
+      <div class="connect-list-table">
+        <div class="connect-list-row">
+          <span class="connect-list-name">Mumbai-Pune Expressway (Lonavala Exit) Exit</span>
+          <span class="connect-list-time">2 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Upcoming Ring Road</span>
+          <span class="connect-list-time">5 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Wagholi City Centre</span>
+          <span class="connect-list-time">10 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Kharadi EON IT Park</span>
+          <span class="connect-list-time">15 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Pune International Airport</span>
+          <span class="connect-list-time">20 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Hadapsar &amp; Magarpatta Cybercity</span>
+          <span class="connect-list-time">25 mins</span>
+        </div>
+        <div class="connect-list-row">
+          <span class="connect-list-name">Pune Railway Junction</span>
+          <span class="connect-list-time">30 mins</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const mobileBtn = document.getElementById('mobileBtn');
-    const navLinks = document.getElementById('navLinks');
-    if (mobileBtn && navLinks) {
-      mobileBtn.addEventListener('click', () => {
-        if (navLinks.style.display === 'flex') {
-          navLinks.style.display = 'none';
+    // Global Connectivity Modal Handlers (Accessible from button click and map pins)
+    let lastOpenTime = 0;
+
+    window.openConnectModal = function (e) {
+      if (e) {
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+      }
+      lastOpenTime = Date.now();
+      const m = document.getElementById('connectModalBackdrop');
+      if (m) {
+        m.classList.add('open');
+        m.style.setProperty('display', 'flex', 'important');
+        m.style.setProperty('visibility', 'visible', 'important');
+        m.style.setProperty('opacity', '1', 'important');
+        document.body.style.overflow = 'hidden';
+      }
+    };
+
+    window.closeConnectModal = function (e, force = false) {
+      // Prevent click bleed-through from immediately closing the modal on the same click
+      if (!force && Date.now() - lastOpenTime < 350) return;
+      if (e && e.stopPropagation) e.stopPropagation();
+      const m = document.getElementById('connectModalBackdrop');
+      if (m) {
+        m.classList.remove('open');
+        m.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+      }
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.closeConnectModal(null, true);
+      }
+    });
+
+    // Header Scroll Effect & Mobile Drawer
+    (function initNav() {
+      const header = document.getElementById('mainHeader');
+      if (!header) return;
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.add('scrolled');
         } else {
-          navLinks.style.display = 'flex';
-          navLinks.style.flexDirection = 'column';
-          navLinks.style.position = 'absolute';
-          navLinks.style.top = '70px';
-          navLinks.style.left = '0';
-          navLinks.style.width = '100%';
-          navLinks.style.backgroundColor = '#ffffff';
-          navLinks.style.padding = '20px';
-          navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader(); // Run immediately on load in case page is restored with scroll
+
+      const mobileBtn = document.getElementById('mobileBtn');
+      const drawer = document.getElementById('drawer');
+      if (mobileBtn && drawer) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = drawer.classList.toggle('open');
+          mobileBtn.setAttribute('aria-expanded', isOpen);
+          mobileBtn.firstElementChild.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        });
+      }
+    })();
+
+    // Reveal animations on scroll
+    (function initReveals() {
+      const elements = document.querySelectorAll('.plot-reveal');
+      if (!elements.length) return;
+
+      function checkVisible() {
+        elements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 60 && rect.bottom > 0) {
+            el.classList.add('is-in');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+        elements.forEach(el => observer.observe(el));
+      } else {
+        elements.forEach(el => el.classList.add('is-in'));
+      }
+
+      // Immediate check for above-the-fold or pre-scrolled elements
+      checkVisible();
+      setTimeout(checkVisible, 200);
+      window.addEventListener('scroll', checkVisible, { passive: true });
+    })();
+
+    // Plot Size Filter
+    function filterPlotSizes(size, btn) {
+      document.querySelectorAll('.size-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.size-card');
+      cards.forEach(card => {
+        if (size === 'all' || card.dataset.size === size) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
         }
       });
     }
+
+    // FAQ Accordion Toggle
+    function togglePlotFaq(btn) {
+      const item = btn.closest('.faq-acc-item');
+      const body = item.querySelector('.faq-acc-body');
+      const isOpen = item.classList.contains('open');
+
+      // Optional accordion behavior: close other open items
+      document.querySelectorAll('.faq-acc-item').forEach(other => {
+        if (other !== item && other.classList.contains('open')) {
+          other.classList.remove('open');
+          const otherBody = other.querySelector('.faq-acc-body');
+          if (otherBody) otherBody.style.maxHeight = null;
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('open');
+        body.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        body.style.maxHeight = (body.scrollHeight + 30) + 'px';
+      }
+    }
+
+    // Enquiry Form Submission Handler
+    function handlePlotEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquiryFormWrap').style.display = 'none';
+      document.getElementById('enquirySuccessState').style.display = 'block';
+    }
+
+    // Prevent browser auto-scrolling down on reload / keep page at top
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+
+    // Project Overview — pinned scroll triptych
+    (function () {
+      const section = document.getElementById('about');
+      const header = 78;                                     // fixed header height
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const smooth = t => t * t * (3 - 2 * t);               // smoothstep easing
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mobile = () => innerWidth <= 991;
+
+      let target = 0, current = 0, raf = null;
+
+      function apply(p) {
+        const grow = smooth(clamp(p / 0.70));              // cards grow during first 70%
+        const textOut = smooth(clamp(p / 0.40));              // text fades during first 40%
+        const statsIn = smooth(clamp((p - 0.35) / 0.45));     // stats fade in from 35% → 80%
+        section.style.setProperty('--p', p.toFixed(4));
+        section.style.setProperty('--grow', grow.toFixed(4));
+        section.style.setProperty('--text-out', textOut.toFixed(4));
+        section.style.setProperty('--stats-in', statsIn.toFixed(4));
+      }
+
+      function tick() {                                       // lerp = silky smooth scrubbing
+        current += (target - current) * 0.14;
+        if (Math.abs(target - current) < 0.0005) current = target;
+        apply(current);
+        raf = current === target ? null : requestAnimationFrame(tick);
+      }
+
+      function onScroll() {
+        if (mobile() || reduce) return;
+        const total = section.offsetHeight - innerHeight;
+        if (total <= 0) return;
+        target = clamp((header - section.getBoundingClientRect().top) / total);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      if (reduce) {                                           // static final-state layout, text stays visible
+        section.style.setProperty('--grow', 1);
+        section.style.setProperty('--text-out', 0);
+        section.style.setProperty('--stats-in', 1);
+      } else if (!mobile()) onScroll();
+    })();
+
+    // 05 — Diagonal Scrolling Gallery (Scroll-Pinned Reel with HUD & Lightbox)
+    (function initDiagonalGallery() {
+      const sec = document.getElementById('gallerySection');
+      const pin = document.getElementById('gxPin');
+      const track = document.getElementById('gxTrack');
+      if (!sec || !track || !pin) return;
+
+      const cards = Array.from(track.querySelectorAll('.gx-card'));
+      const n = cards.length;
+      const roll = document.getElementById('gxRoll');
+      const bar = document.getElementById('gxBar');
+      const cur = document.getElementById('gxCursor');
+      const lb = document.getElementById('gxLb');
+      const mq = matchMedia('(max-width:800px),(prefers-reduced-motion:reduce)');
+
+      // Vertical scroll length = horizontal travel × SCROLL_RATIO.
+      // Lower value = shorter gallery section (faster to scroll through).
+      // 1 = original length. Try 0.4 – 0.7.
+      const SCROLL_RATIO = 0.55;
+
+      let total = 0, travel = 0, pos = 0, target = 0, active = -1, raf = 0, lbI = 0;
+
+      function pad(i) { return (i < 10 ? '0' : '') + i; }
+      if (roll) {
+        roll.innerHTML = cards.map((_, i) => '<em>' + pad(i + 1) + '</em>').join('');
+      }
+      const gxTotal = document.getElementById('gxTotal');
+      if (gxTotal) gxTotal.textContent = '/ ' + pad(n);
+
+      function measure() {
+        if (mq.matches) {
+          sec.style.height = '';
+          return;
+        }
+        total = track.scrollWidth;
+        travel = Math.max(0, total - window.innerWidth);
+        sec.style.height = (travel * SCROLL_RATIO + pin.offsetHeight) + 'px';
+      }
+
+      function frame() {
+        raf = 0;
+        if (!mq.matches) {
+          const r = sec.getBoundingClientRect();
+          const max = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+          const p = Math.min(1, Math.max(0, -r.top / max));
+          target = p * travel;
+          pos += (target - pos) * 0.085;
+          track.style.transform = 'translate3d(' + (-pos).toFixed(1) + 'px, 0, 0)';
+          if (bar && bar.firstElementChild) bar.firstElementChild.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+
+          let best = 0, bd = 1e9;
+          cards.forEach((c, i) => {
+            const b = c.getBoundingClientRect();
+            const mid = b.left + b.width / 2;
+            const off = (mid - window.innerWidth / 2) / window.innerWidth;
+            if (b.left < window.innerWidth * 0.9) c.classList.add('seen');
+            const d = Math.abs(mid - window.innerWidth / 2);
+            if (d < bd) { bd = d; best = i; }
+          });
+
+          if (best !== active && roll) {
+            active = best;
+            roll.style.transform = 'translateY(' + (-best * 1.9) + 'rem)';
+          }
+
+          if (Math.abs(target - pos) > 0.5) {
+            raf = requestAnimationFrame(frame);
+          }
+        }
+      }
+
+      function kick() {
+        if (!raf) raf = requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('scroll', kick, { passive: true });
+      window.addEventListener('resize', () => { measure(); kick(); });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { measure(); kick(); });
+      }
+      window.addEventListener('load', () => { measure(); kick(); });
+      measure();
+      kick();
+
+      // Mobile / Reduced motion reveal
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('seen');
+          });
+        }, { threshold: 0.15 });
+        cards.forEach(c => io.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('seen'));
+      }
+
+      // Cursor movement
+      if (cur) {
+        window.addEventListener('mousemove', (e) => {
+          cur.style.left = e.clientX + 'px';
+          cur.style.top = e.clientY + 'px';
+        }, { passive: true });
+
+        cards.forEach((c, i) => {
+          c.addEventListener('mouseenter', () => cur.classList.add('on'));
+          c.addEventListener('mouseleave', () => cur.classList.remove('on'));
+          c.addEventListener('click', () => openLb(i));
+        });
+      }
+
+      // Lightbox
+      function openLb(i) {
+        if (!lb) return;
+        lbI = (i + n) % n;
+        const c = cards[lbI];
+        const img = c.querySelector('img');
+        const cap = c.querySelector('.gx-cap span');
+        if (img) lb.querySelector('img').src = img.src;
+        if (cap) lb.querySelector('p').textContent = pad(lbI + 1) + ' — ' + (c.dataset.t || cap.textContent);
+        lb.classList.add('open');
+        if (cur) cur.classList.remove('on');
+      }
+
+      if (lb) {
+        const btnX = lb.querySelector('.x');
+        const btnP = lb.querySelector('.p');
+        const btnN = lb.querySelector('.n');
+        if (btnX) btnX.onclick = () => lb.classList.remove('open');
+        if (btnP) btnP.onclick = (e) => { e.stopPropagation(); openLb(lbI - 1); };
+        if (btnN) btnN.onclick = (e) => { e.stopPropagation(); openLb(lbI + 1); };
+        lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+        window.addEventListener('keydown', (e) => {
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') lb.classList.remove('open');
+          if (e.key === 'ArrowRight') openLb(lbI + 1);
+          if (e.key === 'ArrowLeft') openLb(lbI - 1);
+        });
+      }
+    })();
+
+    // ========================================================
+    // 05 — CONNECTIVITY MAP: "VIEW ALL" & MODAL CONTROLLER
+    // ========================================================
+    (function initConnectivityMap() {
+      const stage = document.getElementById('connectMapStage');
+      const follower = document.getElementById('btnConnectFloating');
+      const modal = document.getElementById('connectModalBackdrop');
+      const closeBtn = document.getElementById('btnCloseConnectModal');
+      const pins = document.querySelectorAll('.connect-pin');
+
+      if (!stage) return;
+
+      // Clicking anywhere on the map stage opens modal on the first click
+      stage.addEventListener('click', (e) => {
+        window.openConnectModal(e);
+      });
+
+      if (follower) {
+        follower.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.openConnectModal(e);
+        });
+      }
+
+      pins.forEach(pin => {
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.openConnectModal(e);
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.closeConnectModal(e, true);
+        });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) window.closeConnectModal(e);
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeConnectModal(null, true);
+        }
+      });
+
+      // Smooth Cursor Follower Animation (Organic Lerp tracking like Shri Vrinda)
+      if (follower && window.matchMedia('(pointer: fine)').matches) {
+        let rect = stage.getBoundingClientRect();
+        let targetX = rect.width / 2;
+        let targetY = rect.height / 2;
+        let currentX = targetX;
+        let currentY = targetY;
+        let isHovered = false;
+        let animFrameId = null;
+
+        const updateBounds = () => {
+          rect = stage.getBoundingClientRect();
+        };
+
+        window.addEventListener('resize', updateBounds, { passive: true });
+        window.addEventListener('scroll', updateBounds, { passive: true });
+
+        const render = () => {
+          // Smooth Lerp spring
+          currentX += (targetX - currentX) * 0.18;
+          currentY += (targetY - currentY) * 0.18;
+
+          follower.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+
+          if (isHovered || Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+            animFrameId = requestAnimationFrame(render);
+          } else {
+            animFrameId = null;
+          }
+        };
+
+        stage.addEventListener('mouseenter', (e) => {
+          updateBounds();
+          isHovered = true;
+          stage.classList.add('has-cursor');
+          targetX = e.clientX - rect.left;
+          targetY = e.clientY - rect.top;
+          currentX = targetX;
+          currentY = targetY;
+          follower.style.opacity = '1';
+          if (!animFrameId) animFrameId = requestAnimationFrame(render);
+        });
+
+        stage.addEventListener('mousemove', (e) => {
+          targetX = e.clientX - rect.left;
+          targetY = e.clientY - rect.top;
+          if (!isHovered) {
+            isHovered = true;
+            stage.classList.add('has-cursor');
+            follower.style.opacity = '1';
+          }
+          if (!animFrameId) animFrameId = requestAnimationFrame(render);
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          isHovered = false;
+          stage.classList.remove('has-cursor');
+          follower.style.opacity = '0';
+        });
+      }
+    })();
+
+    // ========================================================
+    // 06 — STILL / FORM LUXURY SPECIFICATIONS CONTROLLER
+    // ========================================================
+    (function initExactSpecsShowcase() {
+      const sec = document.getElementById('specsSection');
+      const pin = document.getElementById('sfStickyPin');
+      const stage = document.getElementById('specExactStage');
+      if (!sec || !pin || !stage) return;
+
+      const titles = [
+        "Civic Infrastructure",
+        "Concealed Utilities",
+        "Water & Drainage Network",
+        "Plot Demarcation",
+        "Gated Security",
+        "Sanctions & Clear Title"
+      ];
+
+      const bigItems = stage.querySelectorAll('.spec-big-deck .spec-big-item');
+      const tlItems = stage.querySelectorAll('.spec-thumb-tl .spec-small-item');
+      const brItems = stage.querySelectorAll('.spec-thumb-br .spec-small-item');
+      const headlines = stage.querySelectorAll('.spec-exact-hl');
+      const descItems = stage.querySelectorAll('.spec-exact-desc');
+      const eyebrow = document.getElementById('specExactEyebrow');
+
+      const total = 6;
+      let currentIndex = 0;
+
+      function goToSlide(idx) {
+        if (idx < 0) idx = total - 1;
+        if (idx >= total) idx = 0;
+        currentIndex = idx;
+
+        // 1. Center Big Image
+        bigItems.forEach((item, i) => item.classList.toggle('active', i === idx));
+
+        // 2. Top-Left Small Image
+        tlItems.forEach((item, i) => item.classList.toggle('active', i === idx));
+
+        // 3. Bottom-Right Small Image
+        brItems.forEach((item, i) => item.classList.toggle('active', i === idx));
+
+        // 4. Headline
+        headlines.forEach((hl, i) => hl.classList.toggle('active', i === idx));
+
+        // 5. Description
+        descItems.forEach((ds, i) => ds.classList.toggle('active', i === idx));
+
+        // 6. Eyebrow category
+        if (eyebrow) eyebrow.textContent = titles[idx] || "Specification";
+      }
+
+      function handlePinnedScroll() {
+        if (window.innerWidth <= 991) return;
+        const r = sec.getBoundingClientRect();
+        const max = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+        const p = Math.min(1, Math.max(0, -r.top / max));
+
+        if (r.top <= 10 && r.bottom >= window.innerHeight - 10) {
+          const targetIdx = Math.min(total - 1, Math.floor(p * total));
+          if (targetIdx !== currentIndex) {
+            goToSlide(targetIdx);
+          }
+        }
+      }
+
+      window.addEventListener('scroll', handlePinnedScroll, { passive: true });
+      window.addEventListener('resize', handlePinnedScroll, { passive: true });
+
+      // Init first slide
+      goToSlide(0);
+      handlePinnedScroll();
+    })();
+
   </script>
 
   <!-- Floating Contact Buttons (Left: Call, Right: WhatsApp) -->
@@ -832,5 +5376,5 @@
   </a>
 
 </body>
-</html>
 
+</html>

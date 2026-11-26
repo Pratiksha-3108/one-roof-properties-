@@ -692,18 +692,7 @@
     }
 
     .card__tag {
-      position: absolute;
-      right: 14px;
-      bottom: 12px;
-      z-index: 2;
-      font-size: .62rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, .8);
-      background: rgba(0, 0, 0, .38);
-      padding: 3px 8px;
-      border-radius: 4px;
-      backdrop-filter: blur(4px);
+      display: none !important;
     }
 
     /* ---------- floating text (fades while cards grow) ---------- */
@@ -1704,7 +1693,7 @@
       min-height: 580px;
       background: #FFF8EE url('assets/connectivity-map-bg.jpg') center / cover no-repeat;
       border-top: 1px solid rgba(70, 86, 101, 0.12);
-      border-bottom: 1px solid rgba(70, 86, 101, 0.12);
+      border-bottom: none !important;
       overflow: hidden;
       cursor: pointer;
       margin-top: 20px;
@@ -2125,8 +2114,8 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      padding-top: 85px;
-      /* Clear sticky navbar completely */
+      padding-top: 130px;
+      /* Generous clearance below floating navbar */
       padding-bottom: 70px;
       /* Clear bottom HUD bar */
       box-sizing: border-box;
@@ -2163,36 +2152,38 @@
       font-weight: 600;
       letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #c5a059 !important;
       margin-bottom: 12px;
     }
 
     .gx-intro .gx-eyebrow span.dash {
       width: 22px;
       height: 2px;
-      background: var(--gold);
+      background: #c5a059 !important;
       display: inline-block;
     }
 
     .gx-intro h2 {
-      font: 700 clamp(2.2rem, 4.2vw, 3.8rem)/1.15 'Nanum Myeongjo', Georgia, serif;
-      color: var(--cream);
+      font: 700 clamp(2.2rem, 4.2vw, 3.8rem)/1.15 'Nanum Myeongjo', Georgia, serif !important;
+      color: #FAF8EE !important;
       letter-spacing: -0.5px;
       margin: 0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85) !important;
     }
 
     .gx-intro p {
-      font: 300 0.98rem/1.75 'Jost', sans-serif;
-      color: rgba(250, 248, 238, 0.72);
+      font: 400 1.02rem/1.75 'Jost', sans-serif !important;
+      color: rgba(250, 248, 238, 0.88) !important;
       margin-top: 18px;
-      max-width: 400px;
+      max-width: 420px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8) !important;
     }
 
     .gx-intro i {
       display: block;
       width: 72px;
       height: 2px;
-      background: var(--gold);
+      background: #c5a059 !important;
       margin-top: 28px;
       transform-origin: left;
       animation: gxLine 2.4s var(--ease) infinite;
@@ -2219,14 +2210,14 @@
       cursor: pointer;
       position: relative;
       align-self: center;
-      max-height: calc(100vh - 200px);
+      max-height: calc(100vh - 240px);
     }
 
     /* ALL VERTICAL CARDS (Cards 1, 3, 5, 7) — Unified Alignment, safely below navbar */
     .gx-v {
       width: min(27vw, 360px);
       aspect-ratio: 3/4;
-      transform: translateY(-26px);
+      transform: translateY(0);
     }
 
     .gx-v .gx-cap {
@@ -2238,7 +2229,7 @@
     .gx-h {
       width: min(42vw, 580px);
       aspect-ratio: 16/10;
-      transform: translateY(26px);
+      transform: translateY(24px);
     }
 
     .gx-h .gx-cap {
@@ -2566,7 +2557,7 @@
       background: var(--cream);
       overflow: clip;
       /* Keeps position: sticky active */
-      border-top: 1px solid var(--border-line);
+      border-top: none !important;
       padding: 0;
     }
 
@@ -2577,10 +2568,10 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
       overflow: hidden;
-      padding: clamp(80px, 10vh, 92px) clamp(20px, 3vw, 40px) clamp(20px, 3vh, 32px);
+      padding: clamp(86px, 10.5vh, 98px) clamp(20px, 3vw, 40px) clamp(12px, 1.8vh, 20px);
       box-sizing: border-box;
       background: var(--cream);
     }
@@ -2595,24 +2586,19 @@
 
     .sf-sticky-pin .sec-header {
       text-align: center;
-      margin: 0 auto clamp(10px, 1.8vh, 18px);
+      margin: 0 auto clamp(6px, 1vh, 12px);
       max-width: 720px;
     }
 
     .sf-sticky-pin .sec-headline {
-      font-size: clamp(1.6rem, 4.2vh, 2.6rem);
-      margin-bottom: 6px;
+      font-size: clamp(1.8rem, 3.4vh, 2.5rem);
+      margin-bottom: 0;
+      color: var(--navy-deep);
+      line-height: 1.15;
     }
 
     .sf-sticky-pin .sec-lead {
-      font-size: clamp(0.8rem, 1.9vh, 1rem);
-      margin-bottom: 0;
-    }
-
-    @media (max-height: 760px) and (min-width: 1025px) {
-      .sf-sticky-pin .sec-lead {
-        display: none;
-      }
+      display: none;
     }
 
     /* ======================================================== */
@@ -2634,12 +2620,12 @@
     .spec-exact-layout {
       display: grid;
       grid-template-columns: 1fr clamp(320px, 28vw, 420px) 1fr;
-      gap: clamp(24px, 3.2vw, 48px);
+      gap: clamp(24px, 3vw, 44px);
       align-items: stretch;
       width: 100%;
       max-width: 1320px;
       margin: 0 auto;
-      height: clamp(520px, 70vh, 640px);
+      height: clamp(480px, 64vh, 580px);
       min-height: 0;
       position: relative;
       justify-content: center;
@@ -2649,21 +2635,22 @@
     .spec-col-left {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: flex-end; /* Sits naturally balanced on the left of center image */
       height: 100%;
       min-height: 0;
+      padding-top: clamp(6px, 1.4vh, 16px);
     }
 
     /* Slender portrait small thumbnail */
     .spec-small-thumb {
       position: relative;
-      width: clamp(96px, 8.5vw, 126px);
-      aspect-ratio: 1 / 1.34;
-      border-radius: clamp(14px, 1.5vw, 20px);
+      width: clamp(170px, 16vw, 240px);
+      aspect-ratio: 1 / 1.25;
+      border-radius: clamp(18px, 1.8vw, 26px);
       overflow: hidden;
       background: #0b151e;
-      box-shadow: 0 14px 32px rgba(31, 52, 63, 0.16);
+      box-shadow: 0 16px 40px rgba(31, 52, 63, 0.2);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
@@ -2774,8 +2761,8 @@
     /* Content directly on cream background - NO separate box */
     .spec-exact-content {
       width: 100%;
-      max-width: 440px;
-      margin-top: clamp(56px, 10vh, 96px);
+      max-width: 460px;
+      margin-top: clamp(10px, 2vh, 24px);
     }
 
     .spec-exact-eyebrow {
@@ -3494,7 +3481,6 @@
               <figure class="card card--left">
                 <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
                   alt="Township landscape">
-                <span class="card__tag">Artistic Impression</span>
               </figure>
             </div>
 
@@ -3502,7 +3488,6 @@
             <div class="about__col">
               <figure class="card card--center">
                 <img src="assets/pune-luxury-villas.jpg" alt="Residential architecture">
-                <span class="card__tag">Actual Site View</span>
               </figure>
             </div>
 
@@ -3510,7 +3495,6 @@
             <div class="about__col">
               <figure class="card card--right">
                 <img src="assets/amenity-garden.jpg" alt="Leisure waters and gardens">
-                <span class="card__tag">Artistic Impression</span>
               </figure>
               <div class="about__text">
                 <p>Green Valley Township is an 80-acre master-planned residential enclave along Pune's Mumbai-Pune Expressway (Direct Frontage)

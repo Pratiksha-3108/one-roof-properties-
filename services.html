@@ -10,7 +10,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
@@ -101,8 +103,13 @@
     }
 
     @keyframes servicesHeroZoom {
-      from { transform: scale(1.05); }
-      to   { transform: scale(1); }
+      from {
+        transform: scale(1.05);
+      }
+
+      to {
+        transform: scale(1);
+      }
     }
 
     .services-hero-content {
@@ -234,6 +241,7 @@
     }
 
     @media (max-width: 900px) {
+
       .header-nav-list,
       .header-nav-right {
         display: none !important;
@@ -474,9 +482,16 @@
       background: var(--bg-cream);
       padding: 90px 0 130px;
       position: relative;
-      overflow-x: clip; /* photo cards slide sideways; never cause horizontal scroll */
+      overflow-x: clip;
+      /* photo cards slide sideways; never cause horizontal scroll */
     }
-    .section-intro-center { text-align: center; max-width: 760px; margin: 0 auto 70px; }
+
+    .section-intro-center {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 70px;
+    }
+
     .tracker-pill {
       font-family: 'Jost', sans-serif;
       font-size: 0.78rem;
@@ -493,6 +508,7 @@
       align-items: center;
       gap: 8px;
     }
+
     .section-headline {
       font-family: var(--font-serif-head);
       font-size: clamp(2.1rem, 3.5vw, 3.2rem);
@@ -502,7 +518,11 @@
       letter-spacing: -0.5px;
       margin-bottom: 16px;
     }
-    .section-headline span { color: var(--gold-accent); }
+
+    .section-headline span {
+      color: var(--gold-accent);
+    }
+
     .section-subtext {
       font-family: 'Jost', sans-serif;
       color: var(--text-muted);
@@ -556,7 +576,8 @@
       justify-content: center;
       text-decoration: none;
       position: relative;
-      z-index: 2; /* above photo card */
+      z-index: 2;
+      /* above photo card */
       cursor: default;
     }
 
@@ -573,8 +594,10 @@
     }
 
     .card-service-title {
-      color: var(--navy-primary); /* #465665 from home page */
-      font-family: var(--font-serif-head); /* 'Nanum Myeongjo', Georgia, serif */
+      color: var(--navy-primary);
+      /* #465665 from home page */
+      font-family: var(--font-serif-head);
+      /* 'Nanum Myeongjo', Georgia, serif */
       font-size: clamp(1.35rem, 1.7vw, 1.85rem);
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -585,7 +608,8 @@
 
     .card-service-headline {
       font-family: 'Jost', sans-serif;
-      color: var(--navy-dark); /* #1f343f deep contrast subtitle from home page */
+      color: var(--navy-dark);
+      /* #1f343f deep contrast subtitle from home page */
       font-size: clamp(0.94rem, 1.08vw, 1.15rem);
       font-weight: 600;
       line-height: 1.4;
@@ -609,7 +633,8 @@
       border: 1px solid var(--border-card);
       box-shadow: 0 12px 32px rgba(70, 86, 101, 0.06);
       position: relative;
-      z-index: 1; /* below content card */
+      z-index: 1;
+      /* below content card */
       display: block;
       will-change: transform;
       transform: translate3d(0, 0, 0);
@@ -628,29 +653,36 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
       }
+
       .stagger-empty-spacer {
         display: none !important;
       }
+
       .stagger-row.type-left .stagger-photo-card {
         order: 2;
       }
+
       .stagger-row.type-left .stagger-content-card {
         order: 1;
       }
     }
+
     @media (max-width: 680px) {
       .stagger-row {
         grid-template-columns: 1fr;
         gap: 16px;
       }
+
       .stagger-content-card {
         aspect-ratio: auto;
         min-height: 300px;
       }
+
       .stagger-photo-card {
         transform: none !important;
       }
     }
+
     @media (prefers-reduced-motion: reduce) {
       .stagger-photo-card {
         transform: none !important;
@@ -1037,40 +1069,68 @@
           <li><a href="about.html">About</a></li>
 
           <!-- Properties Dropdown with Caret Icon -->
-          <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-            <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="display: flex; align-items: center; gap: 6px;">
-              Properties <i class="fa-solid fa-chevron-down prop-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
+          <li class="dropdown-parent" style="position: relative;"
+            onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';"
+            onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
+            <a href="properties.html" style="display: flex; align-items: center; gap: 6px;">
+              Properties <i class="fa-solid fa-chevron-down prop-caret"
+                style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
             </a>
 
             <!-- Dropdown Card (Residential & Plotting) -->
-            <div class="prop-dropdown" style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
+            <div class="prop-dropdown"
+              style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.98); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.28); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
               <!-- Residential Section -->
-              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.16);">
-                <a href="properties.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-building-user" style="color: #b3b6b7;"></i> Residential Properties
+              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.22);">
+                <a href="properties.html"
+                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
+                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
+                  onmouseout="this.style.background='transparent';">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-building-user" style="color: #60a5fa;"></i> Residential Properties
                   </span>
-                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #60a5fa; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="residential-1.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Skyview Residency (3-4 BHK)</a>
-                  <a href="residential-2.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Palm Crest Villas (4 BHK)</a>
-                  <a href="residential-3.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Skyline Imperial (5 BHK)</a>
+                  <a href="residential-1.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; The Grand
+                    Emerald (3-4 BHK)</a>
+                  <a href="residential-2.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Palm Crest
+                    Villas (4 BHK)</a>
+                  <a href="residential-3.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyline
+                    Imperial (5 BHK)</a>
                 </div>
               </div>
 
               <!-- Plotting Section -->
               <div style="padding-top: 10px;">
-                <a href="plotting.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-map-location-dot" style="color: #b3b6b7;"></i> Plotting Developments
+                <a href="plotting.html"
+                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
+                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
+                  onmouseout="this.style.background='transparent';">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-map-location-dot" style="color: #c5a059;"></i> Plotting Developments
                   </span>
-                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #c5a059; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="plotting-1.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Green Valley Township Plots</a>
-                  <a href="plotting-2.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Royal Meadows Farmhouse Plots</a>
-                  <a href="plotting-3.html" style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Metro Boulevard Commercial Plots</a>
+                  <a href="plotting-1.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Green
+                    Valley Township Plots</a>
+                  <a href="plotting-2.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Royal
+                    Meadows Farmhouse Plots</a>
+                  <a href="plotting-3.html"
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Metro
+                    Boulevard Commercial Plots</a>
                 </div>
               </div>
             </div>
@@ -1091,21 +1151,33 @@
             <li><a href="blog.html">Blog</a></li>
 
             <!-- NRI Support Dropdown with Caret Icon -->
-            <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
-              <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="display: flex; align-items: center; gap: 6px;">
-                NRI Support <i class="fa-solid fa-chevron-down nri-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
+            <li class="dropdown-parent" style="position: relative;"
+              onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';"
+              onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
+              <a href="javascript:void(0)"
+                onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }"
+                style="display: flex; align-items: center; gap: 6px;">
+                NRI Support <i class="fa-solid fa-chevron-down nri-caret"
+                  style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
               </a>
 
               <!-- Dropdown Card (Legal Information & Loan Help) -->
-              <div class="nri-dropdown" style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
+              <div class="nri-dropdown"
+                style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
                 <!-- Legal Information -->
-                <a href="legal-information.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
+                <a href="legal-information.html"
+                  style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;"
+                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
+                  onmouseout="this.style.background='transparent';">
+                  <div
+                    style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-scale-balanced"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal
+                      Information</div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title
+                      &amp; RERA Guidance</div>
                   </div>
                 </a>
 
@@ -1113,13 +1185,19 @@
                 <div style="height: 1px; background: rgba(179, 182, 183, 0.16); margin: 6px 0;"></div>
 
                 <!-- Loan Help -->
-                <a href="loan-help.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
+                <a href="loan-help.html"
+                  style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;"
+                  onmouseover="this.style.background='rgba(255,255,255,0.08)';"
+                  onmouseout="this.style.background='transparent';">
+                  <div
+                    style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-hand-holding-dollar"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help
+                    </div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans,
+                      Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
@@ -1199,7 +1277,8 @@
             </button>
             <div class="mobile-sub-menu" id="mobileNriSub">
               <ul class="mobile-nested-list">
-                <li><a href="legal-information.html"><i class="fa-solid fa-scale-balanced"></i> Legal Information</a></li>
+                <li><a href="legal-information.html"><i class="fa-solid fa-scale-balanced"></i> Legal Information</a>
+                </li>
                 <li><a href="loan-help.html"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Help</a></li>
               </ul>
             </div>
@@ -1252,7 +1331,8 @@
         <span class="tracker-pill">INTEGRATED REAL ESTATE DISCIPLINES</span>
         <h2 class="section-headline">Comprehensive Services Engineered for <span>High-Value Outcomes</span></h2>
         <p class="section-subtext">
-          Explore our signature disciplines below. Cleanly arranged with center visual showcase and alternating advisory cards.
+          Explore our signature disciplines below. Cleanly arranged with center visual showcase and alternating advisory
+          cards.
         </p>
       </div>
 
@@ -1269,7 +1349,9 @@
             <h3 class="card-service-title">Selling Properties &amp; Plots</h3>
             <div class="card-service-headline">Strategic Representation to Maximize High-Value Asset Realization.</div>
             <p class="card-service-desc">
-              Dedicated brokerage and targeted marketing advisory for premium residential homes, bespoke luxury villas, and clear-title plotting layouts. We connect sellers with qualified buyers for discreet, high-value, and seamless transaction closures.
+              Dedicated brokerage and targeted marketing advisory for premium residential homes, bespoke luxury villas,
+              and clear-title plotting layouts. We connect sellers with qualified buyers for discreet, high-value, and
+              seamless transaction closures.
             </p>
           </div>
         </div>
@@ -1281,7 +1363,9 @@
             <h3 class="card-service-title">Reselling and Purchasing</h3>
             <div class="card-service-headline">Seamless Secondary Market Acquisitions &amp; Liquidations.</div>
             <p class="card-service-desc">
-              End-to-end guidance for buying and reselling pre-owned residential properties, gated plots, and commercial inventory. From forensic market valuations and physical condition audits to 30-year revenue title search and frictionless deed transfer.
+              End-to-end guidance for buying and reselling pre-owned residential properties, gated plots, and commercial
+              inventory. From forensic market valuations and physical condition audits to 30-year revenue title search
+              and frictionless deed transfer.
             </p>
           </div>
           <div class="stagger-photo-card">
@@ -1301,7 +1385,9 @@
             <h3 class="card-service-title">Construction Projects</h3>
             <div class="card-service-headline">Turnkey Architectural Execution from Foundation to Key Handover.</div>
             <p class="card-service-desc">
-              Complete design-and-build stewardship for custom luxury villas, boutique residential buildings, and modern commercial spaces. We manage master planning, municipal statutory sanctions, premium material sourcing, and rigorous structural quality benchmarks.
+              Complete design-and-build stewardship for custom luxury villas, boutique residential buildings, and modern
+              commercial spaces. We manage master planning, municipal statutory sanctions, premium material sourcing,
+              and rigorous structural quality benchmarks.
             </p>
           </div>
         </div>
@@ -1313,7 +1399,9 @@
             <h3 class="card-service-title">Investment Projects</h3>
             <div class="card-service-headline">Strategic Land &amp; Real Estate Engineered for Wealth Compounding.</div>
             <p class="card-service-desc">
-              Curated high-growth investment opportunities in strategic plotting zones, pre-leased commercial assets, and emerging expressway corridors engineered for strong capital appreciation, reliable passive rental yields, and institutional wealth preservation.
+              Curated high-growth investment opportunities in strategic plotting zones, pre-leased commercial assets,
+              and emerging expressway corridors engineered for strong capital appreciation, reliable passive rental
+              yields, and institutional wealth preservation.
             </p>
           </div>
           <div class="stagger-photo-card">
@@ -1333,7 +1421,9 @@
             <h3 class="card-service-title">Redevelopment Projects</h3>
             <div class="card-service-headline">Transforming Legacy Housing Societies into Modern Landmarks.</div>
             <p class="card-service-desc">
-              Specialized advisory and turnkey project management for cooperative housing societies and prime urban parcels. We navigate member consensus, developer joint ventures, maximized FSI potential, legal covenants, and guaranteed timely delivery.
+              Specialized advisory and turnkey project management for cooperative housing societies and prime urban
+              parcels. We navigate member consensus, developer joint ventures, maximized FSI potential, legal covenants,
+              and guaranteed timely delivery.
             </p>
           </div>
         </div>
@@ -1345,7 +1435,9 @@
             <h3 class="card-service-title">Engineer And Contractor Service</h3>
             <div class="card-service-headline">Licensed Engineering, Structural Audits &amp; Civil Contracting.</div>
             <p class="card-service-desc">
-              Empanelled structural engineers, certified civil contractors, and site supervisors ensuring structural durability, MEP installations, green building compliance, and precise on-schedule project completion with zero compromise on safety.
+              Empanelled structural engineers, certified civil contractors, and site supervisors ensuring structural
+              durability, MEP installations, green building compliance, and precise on-schedule project completion with
+              zero compromise on safety.
             </p>
           </div>
           <div class="stagger-photo-card">
@@ -1358,7 +1450,7 @@
     </div>
   </section>
 
-    <!-- ===================== CTA ===================== -->
+  <!-- ===================== CTA ===================== -->
   <section class="cta-consult-section">
     <div class="container">
       <div class="cta-box">
@@ -1380,7 +1472,7 @@
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-        <!-- ======================== ONE ROOF SOWITECH-STYLE LUXURY FOOTER ======================== -->
+  <!-- ======================== ONE ROOF SOWITECH-STYLE LUXURY FOOTER ======================== -->
   <style>
     /* ===== BESPOKE ONE ROOF FOOTER (SOWITECH-INSPIRED WITH ARCHITECTURAL MARQUEE) ===== */
     .orf-footer {
@@ -1412,6 +1504,7 @@
       z-index: 10;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
+
     .orf-scroll-top-btn:hover {
       background: #c5a059;
       color: #08121E;
@@ -1435,6 +1528,7 @@
       display: flex;
       flex-direction: column;
     }
+
     .orf-logo-badge {
       display: inline-flex;
       align-items: center;
@@ -1447,15 +1541,18 @@
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
       transition: transform 0.3s ease;
     }
+
     .orf-logo-badge:hover {
       transform: translateY(-2px);
     }
+
     .orf-badge-logo {
       height: 38px;
       width: auto;
       object-fit: contain;
       display: block;
     }
+
     .orf-brand-quote {
       font-family: var(--head-font), 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(1.4rem, 2vw, 1.88rem);
@@ -1465,6 +1562,7 @@
       margin: 0 0 14px;
       letter-spacing: -0.015em;
     }
+
     .orf-brand-desc {
       font-size: 0.92rem;
       line-height: 1.65;
@@ -1472,12 +1570,14 @@
       margin: 0 0 18px;
       max-width: 420px;
     }
+
     .orf-trust-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
+
     .orf-trust-pill {
       display: inline-flex;
       align-items: center;
@@ -1503,6 +1603,7 @@
       margin: 0 0 20px;
       position: relative;
     }
+
     .orf-col-list {
       list-style: none;
       padding: 0;
@@ -1511,6 +1612,7 @@
       flex-direction: column;
       gap: 11px;
     }
+
     .orf-col-list li a {
       color: #cbd5e1;
       font-size: 0.92rem;
@@ -1519,6 +1621,7 @@
       display: inline-block;
       line-height: 1.45;
     }
+
     .orf-col-list li a:hover {
       color: #ffffff;
       transform: translateX(4px);
@@ -1530,12 +1633,14 @@
       flex-direction: column;
       gap: 18px;
     }
+
     .orf-social-row {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 4px;
     }
+
     .orf-social-btn {
       width: 38px;
       height: 38px;
@@ -1550,6 +1655,7 @@
       text-decoration: none;
       transition: all 0.3s ease;
     }
+
     .orf-social-btn:hover {
       background: #c5a059;
       border-color: #c5a059;
@@ -1557,11 +1663,13 @@
       transform: translateY(-3px);
       box-shadow: 0 6px 16px rgba(197, 160, 89, 0.35);
     }
+
     .orf-contact-block {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
+
     .orf-contact-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -1569,6 +1677,7 @@
       text-transform: uppercase;
       color: #c5a059;
     }
+
     .orf-contact-value {
       font-size: 0.98rem;
       font-weight: 500;
@@ -1576,9 +1685,11 @@
       text-decoration: none;
       transition: color 0.25s ease;
     }
+
     .orf-contact-value:hover {
       color: #c5a059;
     }
+
     .orf-contact-text {
       font-size: 0.88rem;
       line-height: 1.5;
@@ -1597,6 +1708,7 @@
       border-bottom: 1px solid rgba(197, 160, 89, 0.28);
       background: rgba(0, 0, 0, 0.28);
     }
+
     .orf-marquee-track {
       position: relative;
       z-index: 3;
@@ -1605,19 +1717,28 @@
       will-change: transform;
       animation: orfMarqueeScroll 28s linear infinite;
     }
+
     .orf-marquee-track:hover {
       animation-play-state: paused;
     }
+
     @keyframes orfMarqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
+
     .orf-marquee-group {
       display: flex;
       align-items: center;
       flex-shrink: 0;
       white-space: nowrap;
     }
+
     .orf-marquee-text {
       font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: clamp(4.5rem, 11vw, 9.8rem);
@@ -1631,6 +1752,7 @@
       line-height: 1.05;
       user-select: none;
     }
+
     .orf-marquee-chunk {
       display: inline-block;
       background-image: url('assets/footer-word-bg.jpg');
@@ -1643,6 +1765,7 @@
       -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.75);
       filter: brightness(1.25) contrast(1.2) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
     }
+
     .orf-marquee-bullet {
       font-size: clamp(2.8rem, 5.5vw, 5.2rem);
       color: #c5a059;
@@ -1667,9 +1790,11 @@
       font-size: 0.82rem;
       color: #64748b;
     }
+
     .orf-bottom-copy {
       color: #94a3b8;
     }
+
     .orf-bottom-rera {
       display: inline-flex;
       align-items: center;
@@ -1678,12 +1803,14 @@
       font-size: 0.78rem;
       letter-spacing: 0.05em;
     }
+
     .orf-bottom-credits a {
       color: #c5a059;
       text-decoration: none;
       font-weight: 600;
       transition: color 0.2s ease;
     }
+
     .orf-bottom-credits a:hover {
       color: #ffffff;
       text-decoration: underline;
@@ -1696,11 +1823,13 @@
         gap: 40px;
       }
     }
+
     @media (max-width: 640px) {
       .orf-footer-main {
         grid-template-columns: 1fr;
         gap: 32px;
       }
+
       .orf-bottom-bar {
         flex-direction: column;
         text-align: center;
@@ -1711,7 +1840,8 @@
 
   <footer class="orf-footer" aria-label="One Roof Properties Footer">
     <!-- Scroll To Top Button -->
-    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
+    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+      aria-label="Scroll to top of page">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
@@ -1726,7 +1856,8 @@
           “Curating Pune's Prime Sanctioned Plots &amp; Luxury Estates”
         </h3>
         <p class="orf-brand-desc">
-          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke luxury villas, and verified end-to-end property advisory under one trusted roof.
+          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke
+          luxury villas, and verified end-to-end property advisory under one trusted roof.
         </p>
         <div class="orf-trust-row">
           <span class="orf-trust-pill"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485</span>
@@ -1762,10 +1893,14 @@
       <!-- Column 4: Contact & Socials -->
       <div class="orf-contact-col">
         <div class="orf-social-row">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
+            aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
+            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
+            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
+            aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
 
         <div class="orf-contact-block">
@@ -1829,7 +1964,8 @@
     <div class="orf-bottom-bar">
       <div class="orf-bottom-copy">&copy; 2026 One Roof Properties Pvt. Ltd. All Rights Reserved.</div>
       <div class="orf-bottom-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
-      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank" rel="noopener noreferrer">Digitalize The Globe</a></div>
+      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank"
+          rel="noopener noreferrer">Digitalize The Globe</a></div>
     </div>
   </footer>
 
@@ -1843,7 +1979,7 @@
       if (!mainHeader) return;
       const heroSec = document.getElementById('servicesHeroSection');
       const threshold = heroSec ? Math.max(80, heroSec.offsetHeight - 90) : (window.innerHeight - 90);
-      const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list > li > a');
       const mobileBtnEl = document.getElementById('mobileBtn');
       const drawer = document.getElementById('mobileDrawer');
       const isMobile = window.innerWidth <= 900;
@@ -2091,23 +2227,28 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
     }
+
     .fixed-floating-btn:hover {
       transform: translateY(-4px) scale(1.08);
     }
+
     .fixed-floating-btn:active {
       transform: translateY(0) scale(0.96);
     }
+
     .fixed-floating-call {
       left: 24px;
       background: #1f343f;
       color: #FAF8EE;
       border: 2px solid rgba(255, 255, 255, 0.15);
     }
+
     .fixed-floating-call:hover {
       background: #111e26;
       color: #ffffff;
       box-shadow: 0 12px 30px rgba(31, 52, 63, 0.45);
     }
+
     .fixed-floating-call::before {
       content: '';
       position: absolute;
@@ -2117,22 +2258,37 @@
       animation: fixedCallPulse 2.4s infinite ease-out;
       pointer-events: none;
     }
+
     @keyframes fixedCallPulse {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      70% { transform: scale(1.35); opacity: 0; }
-      100% { transform: scale(1.35); opacity: 0; }
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+
+      70% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
     }
+
     .fixed-floating-whatsapp {
       right: 24px;
       background: #25D366;
       color: #ffffff;
       border: 2px solid rgba(255, 255, 255, 0.2);
     }
+
     .fixed-floating-whatsapp:hover {
       background: #20bd5a;
       color: #ffffff;
       box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
     }
+
     .fixed-floating-whatsapp::before {
       content: '';
       position: absolute;
@@ -2142,26 +2298,47 @@
       animation: fixedWaPulse 2.4s infinite ease-out 0.6s;
       pointer-events: none;
     }
+
     @keyframes fixedWaPulse {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      70% { transform: scale(1.35); opacity: 0; }
-      100% { transform: scale(1.35); opacity: 0; }
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+
+      70% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
     }
+
     @media (max-width: 768px) {
       .fixed-floating-btn {
         bottom: 18px;
         width: 46px;
         height: 46px;
       }
-      .fixed-floating-call { left: 16px; }
-      .fixed-floating-whatsapp { right: 16px; }
+
+      .fixed-floating-call {
+        left: 16px;
+      }
+
+      .fixed-floating-whatsapp {
+        right: 16px;
+      }
     }
   </style>
 
   <a href="tel:+919494168733" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
     <i class="fa-solid fa-phone" style="font-size: 20px;"></i>
   </a>
-  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
+  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties."
+    target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp"
+    aria-label="Chat with One Roof Properties on WhatsApp">
     <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
   </a>
 

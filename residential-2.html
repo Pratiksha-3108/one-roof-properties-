@@ -3688,8 +3688,7 @@
           <li class="dropdown-parent" style="position: relative;"
             onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';"
             onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-            <a href="javascript:void(0)"
-              onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }"
+            <a href="properties.html"
               style="display: flex; align-items: center; gap: 6px; color: #d97706;">
               Properties <i class="fa-solid fa-chevron-down prop-caret"
                 style="font-size: 0.65rem; color: #d97706; transition: transform 0.25s ease;"></i>
@@ -4474,7 +4473,204 @@
     </div>
   </section>
 
+  <!-- ===================================================================== -->
+  <!-- 09 — ENQUIRY & CONTACT SECTION (MATCHING REFERENCE UI)                 -->
+  <!-- ===================================================================== -->
+  <style>
+    /* ===== ENQUIRY & CONTACT SECTION ===== */
+    .enquiry-sec {
+      position: relative;
+      background-color: var(--bg-cream, #FAF8EE);
+      padding: clamp(60px, 7vw, 100px) 0;
+      border-top: 1px solid var(--border-light, rgba(70, 86, 101, 0.15));
+    }
 
+    .enquiry-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+      box-sizing: border-box;
+    }
+
+    .enquiry-head {
+      text-align: left;
+      max-width: 760px;
+      margin: 0 0 clamp(28px, 4vw, 48px);
+    }
+
+    .enquiry-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #6b7a86;
+      margin-bottom: 14px;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+    }
+
+    .enquiry-title {
+      font-family: var(--font-heading, 'Nanum Myeongjo', Georgia, serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #1f343f;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .enquiry-sub {
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: clamp(0.9rem, 1.1vw, 1rem);
+      line-height: 1.7;
+      color: #6b7a86;
+      margin: 0;
+      max-width: 560px;
+    }
+
+    .enquiry-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(32px, 6vw, 90px);
+      align-items: center;
+    }
+
+    .enquiry-map {
+      height: clamp(300px, 34vw, 440px);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #e8e4d8;
+      border: 1px solid rgba(70, 86, 101, 0.2);
+      box-shadow: 0 8px 24px rgba(70, 86, 101, 0.06);
+    }
+
+    .enquiry-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: saturate(0.85);
+    }
+
+    .enquiry-form-col {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .enq-line {
+      display: block;
+      width: 100%;
+      padding: 14px 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(70, 86, 101, 0.35);
+      background: transparent;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.95rem;
+      color: #1f343f;
+      margin-bottom: 14px;
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .enq-line::placeholder {
+      color: #7b8791;
+    }
+
+    .enq-line:focus {
+      outline: none;
+      border-bottom-color: #1f343f;
+    }
+
+    .enq-submit {
+      display: block;
+      margin: 28px auto 0;
+      padding: 12px 38px;
+      background: transparent;
+      border: 1px solid #1f343f;
+      color: #1f343f;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .enq-submit:hover {
+      background: #1f343f;
+      color: #ffffff;
+    }
+
+    .enquiry-form-col .form-success-alert {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: #ffffff;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .enquiry-form-col .form-success-alert i {
+      font-size: 2.8rem;
+      color: #16a34a;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .enquiry-split {
+        grid-template-columns: 1fr;
+      }
+
+      .enquiry-form-col {
+        max-width: 100%;
+      }
+    }
+  </style>
+
+  <section class="enquiry-sec" id="enquirySection">
+    <div class="enquiry-container">
+
+      <div class="enquiry-head">
+        <div class="enquiry-eyebrow">Contact Us</div>
+        <h2 class="enquiry-title">Begin Your Journey Towards A Timeless Legacy</h2>
+        <p class="enquiry-sub">Connect with One Roof Properties and take the first step towards owning a thoughtfully crafted residence designed for your dreams and aspirations.</p>
+      </div>
+
+      <div class="enquiry-split">
+
+        <!-- Left: Map -->
+        <div class="enquiry-map">
+          <iframe src="https://www.google.com/maps?q=Wakad,+Pune,+Maharashtra&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Palm Crest Villas location map"></iframe>
+        </div>
+
+        <!-- Right: Minimal Form -->
+        <div class="enquiry-form-col">
+          <div id="enquiryFormWrap">
+            <form id="projectEnquiryForm" onsubmit="handleProjectEnquiry(event)">
+              <input type="text" id="fName" class="enq-line" placeholder="Name*" required>
+              <input type="email" id="fEmail" class="enq-line" placeholder="Email*" required>
+              <input type="tel" id="fPhone" class="enq-line" placeholder="Phone*" required>
+              <input type="text" id="fLocation" class="enq-line" placeholder="Location*" required>
+              <input type="text" id="fMessage" class="enq-line" placeholder="Message">
+              <button type="submit" class="enq-submit">Submit Enquiry</button>
+            </form>
+          </div>
+
+          <!-- Success State -->
+          <div id="enquirySuccessState" class="form-success-alert">
+            <i class="fa-solid fa-circle-check"></i>
+            <h4 style="font-family: var(--font-heading, serif); font-size: 1.5rem; color: #1f343f; margin-bottom: 8px;">Enquiry Received!</h4>
+            <p style="color: #64748b; font-size: 0.95rem; max-width: 420px; margin: 0 auto;">
+              Thank you! Our advisory team will contact you shortly with the layout specifications and your private site tour schedule.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
 
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
@@ -6252,6 +6448,17 @@
         updateHlParallax();
       }
     })();
+
+    // Project Enquiry Form Handler
+    function handleProjectEnquiry(e) {
+      e.preventDefault();
+      const formWrap = document.getElementById('enquiryFormWrap');
+      const successState = document.getElementById('enquirySuccessState');
+      if (formWrap && successState) {
+        formWrap.style.display = 'none';
+        successState.style.display = 'block';
+      }
+    }
   </script>
 
   <!-- Floating Contact Buttons (Left: Call, Right: WhatsApp) -->

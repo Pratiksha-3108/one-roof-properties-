@@ -200,7 +200,7 @@
     .about-hero-bg {
       position: absolute;
       inset: 0;
-      background: url('assets/counter-day.jpg') center center / cover no-repeat;
+      background: url('assets/background_about.png') center top / cover no-repeat;
       transform: scale(1.03);
       animation: aboutHeroZoom 9s ease-out forwards;
       z-index: 1;
@@ -213,7 +213,7 @@
       right: 0;
       height: 220px;
       content: '';
-      background: linear-gradient(180deg, rgba(7, 14, 10, 0.58) 0%, rgba(7, 14, 10, 0.22) 55%, transparent 100%);
+      background: linear-gradient(180deg, rgba(7, 14, 10, 0.22) 0%, rgba(7, 14, 10, 0.05) 55%, transparent 100%);
       pointer-events: none;
       z-index: 2;
     }
@@ -222,7 +222,7 @@
       position: absolute;
       inset: 0;
       content: '';
-      background: linear-gradient(180deg, transparent 0%, transparent 52%, rgba(7, 14, 10, 0.78) 100%);
+      background: linear-gradient(180deg, transparent 0%, transparent 48%, rgba(7, 14, 10, 0.82) 100%);
       pointer-events: none;
       z-index: 2;
     }
@@ -420,13 +420,39 @@
     }
 
     @media (max-width: 960px) {
-      #whoWeAreSection { padding: 55px 16px 0 !important; }
-      .who-container { grid-template-columns: 1fr; gap: 44px; }
-      .who-right { justify-content: center; }
-      .who-visual-card { height: 440px; }
-      .who-stats-row { grid-template-columns: 1fr; gap: 24px; }
-      .who-stat-item, .who-stat-item:not(:first-child) { padding: 0 0 18px 0; border-right: none; border-bottom: 1px solid rgba(70,86,101,0.14); }
-      .who-stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+      #whoWeAreSection {
+        padding: 55px 16px 0 !important;
+      }
+
+      .who-container {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .who-right {
+        justify-content: center;
+      }
+
+      .who-visual-card {
+        height: 440px;
+      }
+
+      .who-stats-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .who-stat-item,
+      .who-stat-item:not(:first-child) {
+        padding: 0 0 18px 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(70, 86, 101, 0.14);
+      }
+
+      .who-stat-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
     }
 
     /* ===== VISION & MISSION ===== */
@@ -503,9 +529,9 @@
     .vm-text-viewport {
       position: absolute;
       left: 58%;
-      top: 6%;
+      top: 10%;
       width: 38%;
-      height: 80%;
+      height: 78%;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -2049,6 +2075,7 @@
         max-height: 38px !important;
         width: auto !important;
         object-fit: contain !important;
+        filter: none !important;
       }
 
       .nav-mobile-btn,
@@ -2270,61 +2297,60 @@
           <li class="dropdown-parent" style="position: relative;"
             onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';"
             onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-            <a href="javascript:void(0)"
-              onclick="const m=this.parentElement.querySelector('.prop-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.prop-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }"
+            <a href="properties.html"
               style="display: flex; align-items: center; gap: 6px;">
               Properties <i class="fa-solid fa-chevron-down prop-caret"
                 style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
             </a>
             <div class="prop-dropdown"
-              style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
-              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.16);">
+              style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.98); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.28); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
+              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.22);">
                 <a href="properties.html"
-                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;"
+                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
                   onmouseover="this.style.background='rgba(255,255,255,0.08)';"
                   onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-building-user" style="color: #b3b6b7;"></i> Residential Properties
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-building-user" style="color: #60a5fa;"></i> Residential Properties
                   </span>
-                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #60a5fa; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
                   <a href="residential-1.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; The Grand
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; The Grand
                     Emerald (3-4 BHK)</a>
                   <a href="residential-2.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Palm Crest
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Palm Crest
                     Villas (4 BHK)</a>
                   <a href="residential-3.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Skyline
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyline
                     Imperial (5 BHK)</a>
                 </div>
               </div>
               <div style="padding-top: 10px;">
                 <a href="plotting.html"
-                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff; font-weight: 700; transition: background 0.15s ease;"
+                  style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
                   onmouseover="this.style.background='rgba(255,255,255,0.08)';"
                   onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px;">
-                    <i class="fa-solid fa-map-location-dot" style="color: #b3b6b7;"></i> Plotting Developments
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-map-location-dot" style="color: #c5a059;"></i> Plotting Developments
                   </span>
-                  <span style="font-size: 0.72rem; color: #b3b6b7; font-weight: 600;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #c5a059; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
                   <a href="plotting-1.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Green
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Green
                     Valley Township Plots</a>
                   <a href="plotting-2.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Royal
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Royal
                     Meadows Farmhouse Plots</a>
                   <a href="plotting-3.html"
-                    style="font-size: 0.8rem; color: #b3b6b7; text-decoration: none; padding: 2px 0;"
-                    onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='#b3b6b7';">&bull; Metro
+                    style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Metro
                     Boulevard Commercial Plots</a>
                 </div>
               </div>
@@ -2531,8 +2557,7 @@
       </div>
       <div class="who-right">
         <div class="who-visual-card">
-          <img src="assets/about-building.jpg" alt="One Roof Properties Architecture">
-          <span class="who-visual-caption">Artistic Impression</span>
+          <img src="assets/about_about.webp" alt="One Roof Properties Team &amp; Client Trust">
         </div>
       </div>
     </div>
@@ -2560,12 +2585,12 @@
 
       <div class="vm-stage">
         <div class="vm-img-card" id="vmImg1" title="Our Vision"
-          style="left: 23.5%; top: 12%; width: 31%; height: 76%; border-radius: 26px; z-index: 3;">
+          style="left: 23.5%; top: 18%; width: 31%; height: 70%; border-radius: 26px; z-index: 3;">
           <img src="assets/about-vision.jpg" alt="Our Vision – Making Property Dreams a Reality" loading="eager"
             decoding="async">
         </div>
         <div class="vm-img-card" id="vmImg2" title="Our Mission"
-          style="left: 59.5%; top: 72%; width: 9.2%; height: 18.5%; border-radius: 14px; z-index: 4;">
+          style="left: 59.5%; top: 70%; width: 9.2%; height: 17.5%; border-radius: 14px; z-index: 4;">
           <img src="assets/about-mission.jpg" alt="Our Mission – Simplifying Every Step" loading="eager"
             decoding="async">
         </div>
@@ -2598,7 +2623,7 @@
 
       <div class="cv-stage-frame" id="cvStageFrame">
         <div class="cv-slide is-interactive" id="cvSlide0" style="z-index: 1;">
-          <div class="cv-slide-img-wrap" id="cvImgWrap0"><img src="assets/realestate24.webp"
+          <div class="cv-slide-img-wrap" id="cvImgWrap0"><img src="assets/our-val/Trust &amp; Transparency.webp"
               alt="Trust &amp; Transparency — One Roof Properties" loading="eager" decoding="async"></div>
           <div class="cv-floating-card" id="cvCard0">
             <div class="cv-card-top"><span class="cv-card-tag">Our Core Values</span><span class="cv-card-num">01</span>
@@ -2610,7 +2635,7 @@
         </div>
 
         <div class="cv-slide" id="cvSlide1" style="z-index: 2;">
-          <div class="cv-slide-img-wrap" id="cvImgWrap1"><img src="assets/counter-day.jpg"
+          <div class="cv-slide-img-wrap" id="cvImgWrap1"><img src="assets/our-val/Customer-First Approach.png"
               alt="Customer-First Approach — One Roof Properties" loading="eager" decoding="async"></div>
           <div class="cv-floating-card card-left" id="cvCard1">
             <div class="cv-card-top"><span class="cv-card-tag">Our Core Values</span><span class="cv-card-num">02</span>
@@ -2622,7 +2647,7 @@
         </div>
 
         <div class="cv-slide" id="cvSlide2" style="z-index: 3;">
-          <div class="cv-slide-img-wrap" id="cvImgWrap2"><img src="assets/cta-interior-2.jpg"
+          <div class="cv-slide-img-wrap" id="cvImgWrap2"><img src="assets/our-val/Quality &amp; Value (1).webp"
               alt="Quality &amp; Value — One Roof Properties" loading="eager" decoding="async"></div>
           <div class="cv-floating-card" id="cvCard2">
             <div class="cv-card-top"><span class="cv-card-tag">Our Core Values</span><span class="cv-card-num">03</span>
@@ -2634,7 +2659,7 @@
         </div>
 
         <div class="cv-slide" id="cvSlide3" style="z-index: 4;">
-          <div class="cv-slide-img-wrap" id="cvImgWrap3"><img src="assets/counter-night.jpg"
+          <div class="cv-slide-img-wrap" id="cvImgWrap3"><img src="assets/our-val/Lasting Relationships.png"
               alt="Lasting Relationships — One Roof Properties" loading="eager" decoding="async"></div>
           <div class="cv-floating-card card-left" id="cvCard3">
             <div class="cv-card-top"><span class="cv-card-tag">Our Core Values</span><span class="cv-card-num">04</span>
@@ -3508,16 +3533,19 @@
       if (!mainHeader) return;
       const heroSec = document.getElementById('aboutHeroSection') || document.getElementById('whoWeAreSection');
       const threshold = heroSec ? Math.max(80, heroSec.offsetHeight - 90) : (window.innerHeight - 90);
-      const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list > li > a');
       const mobileBtnEl = document.getElementById('mobileBtn');
       const drawer = document.getElementById('mobileDrawer');
       const isMobile = window.innerWidth <= 900;
       const isDrawerOpen = drawer && drawer.classList.contains('is-open');
 
+      const logoImg = document.getElementById('navbarLogoImg');
+
       if (isDrawerOpen) {
         mainHeader.style.position = 'fixed';
         mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
         mainHeader.style.borderColor = 'rgba(179, 182, 183, 0.18)';
+        if (logoImg) logoImg.style.filter = 'none';
         if (mobileBtnEl) {
           mobileBtnEl.style.color = '#ffffff';
           mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
@@ -3540,6 +3568,9 @@
             a.style.color = '#1f343f';
           }
         });
+        if (logoImg) {
+          logoImg.style.filter = 'none';
+        }
         if (mobileBtnEl) {
           mobileBtnEl.style.color = '#1f343f';
           mobileBtnEl.style.borderColor = 'rgba(70, 86, 101, 0.25)';
@@ -3559,6 +3590,9 @@
             a.style.color = '#ffffff';
           }
         });
+        if (logoImg) {
+          logoImg.style.filter = 'none';
+        }
         if (mobileBtnEl) {
           mobileBtnEl.style.color = '#ffffff';
           mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
@@ -3659,15 +3693,15 @@
         const p = easeInOutCubic(mapped);
 
         img1.style.left = lerp(23.5, 11.5, p).toFixed(2) + '%';
-        img1.style.top = lerp(12, 12, p).toFixed(2) + '%';
+        img1.style.top = lerp(18, 18, p).toFixed(2) + '%';
         img1.style.width = lerp(31, 9.2, p).toFixed(2) + '%';
-        img1.style.height = lerp(76, 19.5, p).toFixed(2) + '%';
+        img1.style.height = lerp(70, 19, p).toFixed(2) + '%';
         img1.style.borderRadius = lerp(26, 16, p).toFixed(1) + 'px';
 
         img2.style.left = lerp(59.5, 23.5, p).toFixed(2) + '%';
-        img2.style.top = lerp(72, 12, p).toFixed(2) + '%';
+        img2.style.top = lerp(70, 18, p).toFixed(2) + '%';
         img2.style.width = lerp(9.2, 31, p).toFixed(2) + '%';
-        img2.style.height = lerp(18.5, 76, p).toFixed(2) + '%';
+        img2.style.height = lerp(17.5, 70, p).toFixed(2) + '%';
         img2.style.borderRadius = lerp(14, 26, p).toFixed(1) + 'px';
 
         text1.style.transform = `translateY(${lerp(-50, -185, p).toFixed(1)}%)`;

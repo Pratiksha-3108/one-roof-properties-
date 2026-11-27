@@ -493,6 +493,10 @@
       overflow: hidden;
       color: #465665;
       box-shadow: 4px 0 24px rgba(70, 86, 101, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
     .springs-reveal-scrollable {
@@ -624,11 +628,19 @@
       background-repeat: no-repeat;
     }
 
-    /* Low blackish effect with subtle opacity */
+    /* Rich cinematic gradient overlay for 100% crystal-clear typography visibility */
     .springs-hero-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.28);
+      background:
+        linear-gradient(
+          105deg,
+          rgba(10, 20, 28, 0.78) 0%,
+          rgba(12, 24, 34, 0.58) 42%,
+          rgba(15, 23, 42, 0.32) 72%,
+          rgba(0, 0, 0, 0.22) 100%
+        ),
+        radial-gradient(ellipse at 25% 50%, rgba(8, 16, 24, 0.65) 0%, transparent 72%);
       z-index: 2;
       pointer-events: none;
     }
@@ -648,31 +660,39 @@
     }
 
     .springs-hero-content {
-      max-width: 680px;
+      max-width: 720px;
+      padding: clamp(26px, 3.8vw, 42px) clamp(24px, 3.4vw, 40px);
+      border-radius: 20px;
+      background: radial-gradient(ellipse at top left, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.22) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      box-sizing: border-box;
     }
 
     .springs-hero-headline {
       font-family: 'Nanum Myeongjo', 'Playfair Display', Georgia, serif;
       font-size: clamp(3.2rem, 5.6vw, 5.4rem);
-      font-weight: 400;
+      font-weight: 700;
       color: #ffffff !important;
       line-height: 1.08;
       letter-spacing: -0.5px;
-      margin: 0 0 24px 0;
-      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 2px 10px rgba(0, 0, 0, 0.5);
+      margin: 0 0 22px 0;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.98), 0 1px 3px #000000;
     }
 
     .springs-hero-subtext {
       font-family: 'Jost', sans-serif;
-      font-size: clamp(0.8rem, 0.96vw, 0.92rem);
-      font-weight: 500;
-      letter-spacing: 2.4px;
+      font-size: clamp(0.84rem, 1.02vw, 0.98rem);
+      font-weight: 600;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: #ffffff !important;
-      line-height: 1.9;
-      max-width: 480px;
+      line-height: 1.85;
+      max-width: 580px;
       margin: 0;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7), 0 1px 6px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95), 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
     @media (max-width: 960px) {
@@ -685,18 +705,33 @@
         top: 0;
         height: auto;
         min-height: auto;
+        display: flex;
+        flex-direction: column;
       }
 
       .springs-hero-clip-layer {
         position: relative;
         height: 75vh;
         clip-path: none !important;
+        order: 1;
+      }
+
+      .springs-hero-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 75vh;
+        order: 2;
       }
 
       .springs-hero-reveal-left {
         position: relative;
         width: 100%;
         height: auto;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        order: 3;
       }
 
       .springs-hero-second-right {
@@ -5752,6 +5787,10 @@
     // =====================================================================
     // 0. SPRINGS-STYLE HERO-TO-ABOUT PINNED SCROLL TRANSITION
     // =====================================================================
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     function syncHeroTransitionWithScroll() {
       const trackEl = document.getElementById('heroTrack');
       const stickyEl = document.getElementById('heroStickyFrame');
@@ -5759,27 +5798,28 @@
       const textContainerEl = document.getElementById('heroTextContainer');
       const secondRightEl = document.getElementById('heroSecondRight');
       const revealScrollableEl = document.getElementById('heroRevealScrollable');
+      const revealLeftEl = document.getElementById('heroRevealLeft');
 
       if (!trackEl || !stickyEl || !clipLayerEl) return;
 
       const rect = trackEl.getBoundingClientRect();
-      const headerOffset = 76;
-      const stickyHeight = stickyEl.offsetHeight || (window.innerHeight - headerOffset);
+      const stickyHeight = stickyEl.offsetHeight || window.innerHeight;
       const totalTravel = rect.height - stickyHeight;
 
       if (totalTravel <= 0) return;
 
-      const scrolled = headerOffset - rect.top;
+      // Scrolled calculation: starts strictly at 0 when at top of page (rect.top <= 0)
+      const scrolled = Math.max(0, -rect.top);
       const progress = Math.max(0, Math.min(1, scrolled / totalTravel));
 
-      // 1. Hero text & scroll button fade out cleanly before the image shrinks
+      // 1. Hero text fades out cleanly before image shrinks (progress 0.02 -> 0.16)
       if (textContainerEl) {
-        if (progress <= 0) {
+        if (progress <= 0.02) {
           textContainerEl.style.opacity = '1';
           textContainerEl.style.transform = 'translateY(0px)';
           textContainerEl.style.pointerEvents = 'auto';
-        } else if (progress < 0.12) {
-          const p = progress / 0.12;
+        } else if (progress < 0.16) {
+          const p = (progress - 0.02) / (0.16 - 0.02);
           textContainerEl.style.opacity = (1 - p).toFixed(3);
           textContainerEl.style.transform = `translateY(-${(p * 35).toFixed(1)}px)`;
           textContainerEl.style.pointerEvents = 'auto';
@@ -5791,16 +5831,30 @@
       }
 
       // 2. Hero image shrinks from left to right:
-      // polygon(clipLeft% 0%, 100% 0%, 100% 100%, clipLeft% 100%)
-      // progress 0.06 -> 0.42: clipLeft goes from 0% to 50%
+      // Keep completely full cover (clipLeft = 0) and hide About Us until progress > 0.08
       let clipLeft = 0;
-      if (progress <= 0.06) {
+      if (progress <= 0.08) {
         clipLeft = 0;
-      } else if (progress < 0.42) {
-        const p = (progress - 0.06) / (0.42 - 0.06);
+        if (revealLeftEl) {
+          revealLeftEl.style.opacity = '0';
+          revealLeftEl.style.visibility = 'hidden';
+          revealLeftEl.style.pointerEvents = 'none';
+        }
+      } else if (progress < 0.45) {
+        const p = (progress - 0.08) / (0.45 - 0.08);
         clipLeft = p * 50;
+        if (revealLeftEl) {
+          revealLeftEl.style.opacity = Math.min(1, p * 1.5).toFixed(3);
+          revealLeftEl.style.visibility = 'visible';
+          revealLeftEl.style.pointerEvents = 'auto';
+        }
       } else {
         clipLeft = 50;
+        if (revealLeftEl) {
+          revealLeftEl.style.opacity = '1';
+          revealLeftEl.style.visibility = 'visible';
+          revealLeftEl.style.pointerEvents = 'auto';
+        }
       }
       clipLayerEl.style.clipPath = `polygon(${clipLeft.toFixed(2)}% 0%, 100% 0%, 100% 100%, ${clipLeft.toFixed(2)}% 100%)`;
 
@@ -5810,8 +5864,10 @@
         const secondImgEl = secondRightEl.querySelector('img');
         if (progress <= 0.18) {
           secondRightEl.style.clipPath = 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)';
+          secondRightEl.style.visibility = 'hidden';
           if (secondImgEl) secondImgEl.style.transform = 'scale(1.08) translateY(20px)';
         } else if (progress < 0.65) {
+          secondRightEl.style.visibility = 'visible';
           const p = (progress - 0.18) / (0.65 - 0.18);
           const topPercent = (1 - p) * 100;
           secondRightEl.style.clipPath = `polygon(0% ${topPercent.toFixed(2)}%, 100% ${topPercent.toFixed(2)}%, 100% 100%, 0% 100%)`;
@@ -5821,22 +5877,23 @@
             secondImgEl.style.transform = `scale(${s}) translateY(${ty}px)`;
           }
         } else {
+          secondRightEl.style.visibility = 'visible';
           secondRightEl.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
           if (secondImgEl) secondImgEl.style.transform = 'scale(1) translateY(0px)';
         }
       }
 
       // 4. Left About Content glides up from down below:
-      // progress 0.18 -> 0.65
+      // progress 0.14 -> 0.65
       if (revealScrollableEl) {
-        if (progress <= 0.18) {
+        if (progress <= 0.14) {
           revealScrollableEl.style.transform = 'translateY(60px)';
-          revealScrollableEl.style.opacity = '0.2';
+          revealScrollableEl.style.opacity = '0';
         } else if (progress < 0.65) {
-          const p = (progress - 0.18) / (0.65 - 0.18);
+          const p = (progress - 0.14) / (0.65 - 0.14);
           const y = (1 - p) * 60;
           revealScrollableEl.style.transform = `translateY(${y.toFixed(1)}px)`;
-          revealScrollableEl.style.opacity = Math.min(1, 0.2 + p * 0.8).toFixed(3);
+          revealScrollableEl.style.opacity = Math.min(1, p * 1.2).toFixed(3);
         } else {
           revealScrollableEl.style.transform = 'translateY(0px)';
           revealScrollableEl.style.opacity = '1';

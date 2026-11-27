@@ -428,17 +428,18 @@
     }
 
     /* ======================================================== */
-    /* HERO SECTION (MATCHES SERVICES & PRIVACY POLICY)         */
+    /* HERO SECTION (MATCHES SERVICES, ABOUT & BLOG EDITORIAL)  */
     /* ======================================================== */
     .legal-hero {
       position: relative;
       width: 100%;
-      height: clamp(440px, 60vh, 620px);
-      min-height: 440px;
+      height: clamp(480px, 66vh, 680px);
+      min-height: 480px;
       display: flex;
       align-items: flex-end;
+      justify-content: flex-start;
       overflow: hidden;
-      background: #070e0a;
+      background: #070e17;
     }
 
     .legal-hero-bg {
@@ -450,23 +451,11 @@
       z-index: 1;
     }
 
-    .legal-hero::before {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 220px;
-      content: '';
-      background: linear-gradient(180deg, rgba(7, 14, 10, 0.58) 0%, rgba(7, 14, 10, 0.22) 55%, transparent 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
     .legal-hero::after {
+      content: '';
       position: absolute;
       inset: 0;
-      content: '';
-      background: linear-gradient(180deg, transparent 0%, transparent 52%, rgba(7, 14, 10, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(7, 14, 10, 0.6) 0%, rgba(7, 14, 10, 0.15) 45%, rgba(7, 14, 10, 0.3) 70%, rgba(7, 14, 10, 0.8) 100%);
       pointer-events: none;
       z-index: 2;
     }
@@ -483,6 +472,8 @@
       max-width: 1820px;
       margin: 0 auto;
       padding: 0 max(24px, 4.5vw) clamp(36px, 5.5vw, 68px);
+      text-align: left;
+      box-sizing: border-box;
     }
 
     .hero-breadcrumb {
@@ -490,43 +481,35 @@
       font-size: 0.82rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #cbd5e1;
-      margin-bottom: 12px;
+      color: #64748b;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .hero-breadcrumb a {
-      color: #e5c378;
+      color: #c5a059;
       transition: color 0.2s ease;
     }
 
     .hero-breadcrumb a:hover {
-      color: #ffffff;
+      color: #1f343f;
     }
 
     .hero-breadcrumb span {
-      opacity: 0.6;
+      opacity: 0.7;
     }
 
     .legal-hero-title {
-      font-family: var(--head-font);
-      font-size: clamp(2.8rem, 5.6vw, 5.6rem);
-      font-weight: 500;
-      line-height: 98%;
-      letter-spacing: -0.015em;
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+      font-weight: 400;
       color: #ffffff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-      margin: 0 0 12px;
-    }
-
-    .legal-hero-subtitle {
-      font-size: clamp(1rem, 1.2vw, 1.15rem);
-      color: #e2e8f0;
-      max-width: 860px;
-      line-height: 1.6;
-      font-weight: 300;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      margin: 0;
     }
 
     /* ======================================================== */
@@ -1409,15 +1392,7 @@
   <section class="legal-hero" id="legalHero">
     <div class="legal-hero-bg"></div>
     <div class="legal-hero-content">
-      <div class="hero-breadcrumb">
-        <a href="index.html">Home</a>
-        <span>/</span>
-        <span style="color: #ffffff;">Legal &amp; Regulatory Framework</span>
-      </div>
-      <h1 class="legal-hero-title">Legal Information &amp; Regulatory Framework</h1>
-      <p class="legal-hero-subtitle">
-        Authoritative statutory guidelines, PMRDA layout clearances, MahaRERA compliance protocols, 30-year forensic title audits, and FEMA/RBI governance for clear-title property ownership in Pune.
-      </p>
+      <h1 class="legal-hero-title">Legal Information</h1>
     </div>
   </section>
 
@@ -1426,6 +1401,17 @@
   <!-- ======================================================== -->
   <main class="content-container">
     <div class="legal-prose-card">
+      <div class="hero-breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span style="color: #1f343f; font-weight: 600;">Legal &amp; Regulatory Framework</span>
+      </div>
+      <h2 style="font-family: var(--head-font); font-size: clamp(1.8rem, 2.6vw, 2.4rem); font-weight: 600; color: #1f343f; margin: 0 0 12px; line-height: 1.25;">
+        Legal Information &amp; Regulatory Framework
+      </h2>
+      <p style="font-size: 1.05rem; line-height: 1.7; color: #4b5e6d; margin: 0 0 24px;">
+        Authoritative statutory guidelines, PMRDA layout clearances, MahaRERA compliance protocols, 30-year forensic title audits, and FEMA/RBI governance for clear-title property ownership in Pune.
+      </p>
       <div class="last-updated-tag">
         <i class="fa-solid fa-calendar-check"></i>
         <span>MahaRERA Reg: A52100039485 &bull; PMRDA Compliant</span>

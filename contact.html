@@ -22,39 +22,59 @@
     img { max-width: 100%; height: auto; display: block; }
 
     /* ======================================================== */
-    /* TOP HEADER BAR (MATCHING WEBSITE NAVIGATION)             */
+    /* TOP NAVIGATION BAR (TRANSPARENT ON HERO, BG ON SCROLL)    */
     /* ======================================================== */
-    .contact-header {
-      position: sticky;
+    .header {
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 1000;
-      padding: 18px 0;
-      background: rgba(250, 248, 238, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(70, 86, 101, 0.12);
-      transition: all 0.3s ease;
+      z-index: 1500;
+      padding: 34px 0 0;
+      background: transparent;
+      box-shadow: none;
+      border-bottom: none;
+      transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
-    .contact-header .holder {
-      max-width: 1440px;
+    .holder {
+      padding: 0 max(24px, 4.5vw);
+      max-width: 1820px;
       margin: 0 auto;
-      padding: 0 36px;
+      width: 100%;
     }
 
     .header-block {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      min-height: 58px;
       gap: 24px;
+    }
+
+    .header-logo {
+      position: relative;
+      text-align: center;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-logo img {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: none !important;
     }
 
     .header-nav-list {
       display: flex;
-      align-items: center;
-      gap: 32px;
+      gap: clamp(18px, 2.2vw, 36px);
       list-style: none;
+      align-items: center;
       margin: 0;
       padding: 0;
     }
@@ -65,62 +85,281 @@
       justify-content: flex-end;
     }
 
-    .header-nav-list > li > a {
-      color: #465665;
+    .header-nav-list li {
       font-family: 'Jost', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 2px;
+      font-size: clamp(13px, 0.88vw, 15px);
+      font-weight: 400;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      text-decoration: none;
-      transition: color 0.25s ease;
     }
 
-    .header-nav-list > li > a:hover,
-    .header-nav-list > li > a.active {
-      color: #b45309;
-    }
-
-    .header-brand-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    .header-brand-center img {
-      height: 46px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    .header-phone {
-      color: #465665;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-decoration: none;
-      border: 1px solid rgba(70, 86, 101, 0.38);
-      padding: 9px 18px;
-      border-radius: 999px;
-      margin-left: 28px;
-      transition: all 0.25s ease;
-    }
-
-    .header-phone:hover {
-      background: #465665;
+    .header-nav-list a {
       color: #ffffff;
-      border-color: #465665;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
-    @media (max-width: 1024px) {
-      .header-nav-list, .header-phone {
-        display: none;
+    .header-nav-list a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .header-nav-list a:hover::before {
+      transform: scaleX(1);
+    }
+
+    .nav-mobile-btn,
+    #mobileBtn {
+      display: none !important;
+    }
+
+    .mobile-drawer {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .header-nav-list,
+      .header-nav-right {
+        display: none !important;
       }
+
+      .header {
+        position: fixed !important;
+        padding: 14px 0 !important;
+        background: rgba(31, 52, 63, 0.96) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+        border-bottom: 1px solid rgba(179, 182, 183, 0.18) !important;
+      }
+
       .header-block {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        min-height: 44px !important;
+      }
+
+      .header-logo {
+        order: 1 !important;
+        margin: 0 !important;
+      }
+
+      .header-logo img {
+        height: 40px !important;
+      }
+
+      .nav-mobile-btn,
+      #mobileBtn {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(179, 182, 183, 0.25) !important;
+        color: #ffffff !important;
+        font-size: 1.45rem !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .mobile-drawer {
+        position: fixed !important;
+        top: 72px !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100vh - 72px) !important;
+        background: rgba(26, 42, 51, 0.98) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        z-index: 10000 !important;
+        display: none;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-bottom: 2px solid #c5a059 !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+
+      .mobile-drawer.is-open {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      .mobile-drawer-content {
+        padding: 24px 20px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-height: 100%;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(179, 182, 183, 0.14);
+        color: #ffffff;
+        font-family: 'Jost', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-nav-link:hover,
+      .mobile-nav-link.active {
+        background: rgba(197, 160, 89, 0.15);
+        border-color: rgba(197, 160, 89, 0.4);
+        color: #ffffff;
+      }
+
+      .mobile-arrow,
+      .mobile-caret {
+        font-size: 0.78rem;
+        color: #b3b6b7;
+        transition: transform 0.25s ease;
+      }
+
+      .mobile-dropdown-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-sub-menu {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px 14px;
+        background: rgba(17, 30, 38, 0.65);
+        border: 1px solid rgba(179, 182, 183, 0.14);
+        border-radius: 10px;
+      }
+
+      .mobile-sub-menu.is-visible {
+        display: flex !important;
+      }
+
+      .mobile-sub-section {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-sub-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.86rem;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+        border-radius: 6px;
+        transition: background 0.2s ease;
+      }
+
+      .mobile-sub-header i {
+        color: #b3b6b7;
+      }
+
+      .mobile-nested-list {
+        list-style: none;
+        padding: 2px 0 4px 18px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nested-list li a {
+        display: block;
+        padding: 6px 8px;
+        font-size: 0.8rem;
+        color: #b3b6b7;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .mobile-nested-list li a:hover {
+        color: #ffffff;
+      }
+
+      .mobile-drawer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 16px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(179, 182, 183, 0.18);
+      }
+
+      .mobile-drawer-call {
+        display: flex;
+        align-items: center;
         justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(179, 182, 183, 0.24);
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .mobile-drawer-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 24px;
+        border-radius: 999px;
+        background: #c5a059;
+        border: 1px solid #c5a059;
+        color: #1f343f;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: background 0.3s ease;
       }
     }
 
@@ -936,9 +1175,9 @@
 <body>
 
   <!-- ======================================================== -->
-  <!-- TOP NAVIGATION BAR (MATCHING WEBSITE HEADER)             -->
+  <!-- TOP NAVIGATION BAR (TRANSPARENT ON HERO, BG ON SCROLL)    -->
   <!-- ======================================================== -->
-  <header class="contact-header" id="mainHeader">
+  <header class="header" id="mainHeader">
     <div class="holder">
       <div class="header-block">
         <!-- Left Nav Items: Home | About | Properties -->
@@ -946,38 +1185,41 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
 
-          <!-- Properties Dropdown -->
+          <!-- Properties Dropdown with Caret Icon -->
           <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
             <a href="properties.html" style="display: flex; align-items: center; gap: 6px;">
-              Properties <i class="fa-solid fa-chevron-down prop-caret" style="font-size: 0.65rem; color: #b45309; transition: transform 0.25s ease;"></i>
+              Properties <i class="fa-solid fa-chevron-down prop-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
             </a>
 
-            <div class="prop-dropdown" style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: #FAF8EE; border: 1px solid rgba(70,86,101,0.18); border-radius: 12px; box-shadow: 0 16px 36px rgba(70,86,101,0.14); padding: 14px; z-index: 1200; text-transform: none;">
-              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(70,86,101,0.1);">
-                <a href="properties.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #465665; font-weight: 600;">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem;">
-                    <i class="fa-solid fa-building-user" style="color: #465665;"></i> Residential Properties
+            <!-- Dropdown Card (Residential & Plotting) -->
+            <div class="prop-dropdown" style="display: none; position: absolute; top: 100%; left: 0; min-width: 320px; background: rgba(31, 52, 63, 0.98); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.28); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 14px; z-index: 1200; text-transform: none;">
+              <!-- Residential Section -->
+              <div style="padding-bottom: 10px; border-bottom: 1px solid rgba(179, 182, 183, 0.22);">
+                <a href="properties.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-building-user" style="color: #60a5fa;"></i> Residential Properties
                   </span>
-                  <span style="font-size: 0.72rem; color: #7b8791;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #60a5fa; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="residential-1.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; The Grand Emerald (3-4 BHK)</a>
-                  <a href="residential-2.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; Palm Crest Villas (4 BHK)</a>
-                  <a href="residential-3.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; Skyline Imperial (5 BHK)</a>
+                  <a href="residential-1.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyview Residency (3-4 BHK)</a>
+                  <a href="residential-2.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Palm Crest Villas (4 BHK)</a>
+                  <a href="residential-3.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyline Imperial (5 BHK)</a>
                 </div>
               </div>
 
+              <!-- Plotting Section -->
               <div style="padding-top: 10px;">
-                <a href="plotting.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #465665; font-weight: 600;">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem;">
-                    <i class="fa-solid fa-map-location-dot" style="color: #b45309;"></i> Plotting Developments
+                <a href="plotting.html" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                    <i class="fa-solid fa-map-location-dot" style="color: #c5a059;"></i> Plotting Developments
                   </span>
-                  <span style="font-size: 0.72rem; color: #b45309;">(3) &rarr;</span>
+                  <span style="font-size: 0.72rem; color: #c5a059; font-weight: 600;">(3) &rarr;</span>
                 </a>
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
-                  <a href="plotting-1.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; Green Valley Township Plots</a>
-                  <a href="plotting-2.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; Royal Meadows Farmhouse Plots</a>
-                  <a href="plotting-3.html" style="font-size: 0.8rem; color: #7b8791; padding: 2px 0;">&bull; Metro Boulevard Commercial Plots</a>
+                  <a href="plotting-1.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Green Valley Township Plots</a>
+                  <a href="plotting-2.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Royal Meadows Farmhouse Plots</a>
+                  <a href="plotting-3.html" style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;" onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Metro Boulevard Commercial Plots</a>
                 </div>
               </div>
             </div>
@@ -985,60 +1227,164 @@
         </ul>
 
         <!-- Center Uploaded One Roof Properties Logo -->
-        <a href="index.html" class="header-brand-center">
-          <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties">
-        </a>
+        <div class="header-logo">
+          <a href="index.html">
+            <img src="assets/one_roof_page-0001.png?v=original" id="navbarLogoImg" alt="One Roof Properties">
+          </a>
+        </div>
 
         <!-- Right Nav Items: Services | Blog | NRI Support | Contact Us -->
         <div class="header-nav-right">
           <ul class="header-nav-list">
             <li><a href="services.html">Services</a></li>
             <li><a href="blog.html">Blog</a></li>
-                        <!-- NRI Support Dropdown with Caret Icon -->
+
+            <!-- NRI Support Dropdown with Caret Icon -->
             <li class="dropdown-parent" style="position: relative;" onmouseenter="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(180deg)';" onmouseleave="const m=this.querySelector('.nri-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.nri-caret'); if(c) c.style.transform='rotate(0deg)';">
               <a href="javascript:void(0)" onclick="const m=this.parentElement.querySelector('.nri-dropdown'); if(m){ m.style.display = (m.style.display==='block' ? 'none' : 'block'); } const c=this.querySelector('.nri-caret'); if(c){ c.style.transform = (m && m.style.display==='block' ? 'rotate(180deg)' : 'rotate(0deg)'); }" style="display: flex; align-items: center; gap: 6px;">
                 NRI Support <i class="fa-solid fa-chevron-down nri-caret" style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
               </a>
 
               <!-- Dropdown Card (Legal Information & Loan Help) -->
-              <div class="nri-dropdown" style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(10, 18, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
+              <div class="nri-dropdown" style="display: none; position: absolute; top: 100%; right: 0; min-width: 290px; background: rgba(31, 52, 63, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(179, 182, 183, 0.22); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.5); padding: 12px; z-index: 1200; text-transform: none;">
                 <!-- Legal Information -->
                 <a href="legal-information.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #5e571b; font-size: 1.05rem; flex-shrink: 0;">
+                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-scale-balanced"></i>
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
                   </div>
                 </a>
 
                 <!-- Separator -->
-                <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 6px 0;"></div>
+                <div style="height: 1px; background: rgba(179, 182, 183, 0.16); margin: 6px 0;"></div>
 
                 <!-- Loan Help -->
                 <a href="loan-help.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #ffffff; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.background='transparent';">
-                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(96, 165, 250, 0.15); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 1.05rem; flex-shrink: 0;">
+                  <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(70, 86, 101, 0.45); display: flex; align-items: center; justify-content: center; color: #b3b6b7; font-size: 1.05rem; flex-shrink: 0;">
                     <i class="fa-solid fa-hand-holding-dollar"></i>
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
+                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
             </li>
-            <li><a href="contact.html" class="active">Contact Us</a></li>
+
+            <li><a href="contact.html" style="color: #b3b6b7; font-weight: 500;">Contact Us</a></li>
           </ul>
         </div>
+
+        <!-- Mobile Toggle Button (Three Lines) -->
+        <button id="mobileBtn" class="nav-mobile-btn" aria-label="Toggle navigation menu" type="button">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- ======================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                -->
+  <!-- ======================================================== -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-content">
+      <nav class="mobile-drawer-nav">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="index.html" class="mobile-nav-link">
+              <span>Home</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="mobile-nav-link">
+              <span>About Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobilePropToggle">
+              <span>Properties</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobilePropSub">
+              <div class="mobile-sub-section">
+                <a href="properties.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-building-user"></i> Residential Properties (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="residential-1.html">&bull; Skyview Residency (3-4 BHK)</a></li>
+                  <li><a href="residential-2.html">&bull; Palm Crest Villas (4 BHK)</a></li>
+                  <li><a href="residential-3.html">&bull; Skyline Imperial (5 BHK)</a></li>
+                </ul>
+              </div>
+              <div class="mobile-sub-section">
+                <a href="plotting.html" class="mobile-sub-header">
+                  <span><i class="fa-solid fa-map-location-dot"></i> Plotting Developments (3)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <ul class="mobile-nested-list">
+                  <li><a href="plotting-1.html">&bull; Green Valley Township Plots</a></li>
+                  <li><a href="plotting-2.html">&bull; Royal Meadows Farmhouse Plots</a></li>
+                  <li><a href="plotting-3.html">&bull; Metro Boulevard Commercial Plots</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a href="services.html" class="mobile-nav-link">
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li class="mobile-dropdown-group">
+            <button type="button" class="mobile-nav-link mobile-dropdown-toggle" id="mobileNriToggle">
+              <span>NRI Support</span>
+              <i class="fa-solid fa-chevron-down mobile-caret"></i>
+            </button>
+            <div class="mobile-sub-menu" id="mobileNriSub">
+              <ul class="mobile-nested-list">
+                <li><a href="legal-information.html"><i class="fa-solid fa-scale-balanced"></i> Legal Information</a></li>
+                <li><a href="loan-help.html"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Help</a></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="blog.html" class="mobile-nav-link">
+              <span>Editorial &amp; Blogs</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="mobile-nav-link active">
+              <span>Contact Us</span>
+              <i class="fa-solid fa-chevron-right mobile-arrow"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Drawer Footer Actions -->
+      <div class="mobile-drawer-actions">
+        <a href="tel:9494168733" class="mobile-drawer-call">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91 949-416-8733</span>
+        </a>
+        <a href="contact.html" class="mobile-drawer-cta">
+          <span>Inquire Online</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
   <!-- 1. CONTACT HERO SECTION (EDITORIAL ONE-WORD BOTTOM LEFT) -->
   <!-- ======================================================== -->
-  <section class="contact-hero">
+  <section class="contact-hero" id="contactHeroSection">
     <div class="contact-hero-bg">
       <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=80" alt="Contact One Roof Properties">
     </div>
@@ -1921,6 +2267,154 @@
       window.addEventListener('resize', updateOnScroll);
       updateOnScroll();
     })();
+  </script>
+
+  <script>
+    // ========================================================
+    // STICKY NAVBAR ON SCROLL & MOBILE DRAWER CONTROLLER
+    // ========================================================
+    const mainHeader = document.getElementById('mainHeader');
+    function updateNavbarBackground() {
+      if (!mainHeader) return;
+      const heroSec = document.getElementById('contactHeroSection');
+      const threshold = heroSec ? Math.max(80, heroSec.offsetHeight - 90) : (window.innerHeight - 90);
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list > li > a');
+      const mobileBtnEl = document.getElementById('mobileBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      const isMobile = window.innerWidth <= 900;
+      const isDrawerOpen = drawer && drawer.classList.contains('is-open');
+
+      if (isDrawerOpen) {
+        mainHeader.style.position = 'fixed';
+        mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+        mainHeader.style.borderColor = 'rgba(179, 182, 183, 0.18)';
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
+        return;
+      }
+
+      if (window.scrollY >= threshold) {
+        mainHeader.style.position = 'fixed';
+        mainHeader.style.background = 'rgba(250, 248, 238, 0.97)';
+        mainHeader.style.backdropFilter = 'blur(14px)';
+        mainHeader.style.webkitBackdropFilter = 'blur(14px)';
+        mainHeader.style.padding = '14px 0';
+        mainHeader.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+        mainHeader.style.borderBottom = '1px solid rgba(70, 86, 101, 0.16)';
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === 'contact.html') {
+            a.style.color = '#5e571b';
+          } else {
+            a.style.color = '#1f343f';
+          }
+        });
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#1f343f';
+          mobileBtnEl.style.borderColor = 'rgba(70, 86, 101, 0.25)';
+        }
+      } else {
+        mainHeader.style.position = isMobile ? 'fixed' : 'absolute';
+        mainHeader.style.background = isMobile ? 'rgba(31, 52, 63, 0.96)' : 'transparent';
+        mainHeader.style.backdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.webkitBackdropFilter = isMobile ? 'blur(14px)' : 'none';
+        mainHeader.style.padding = isMobile ? '14px 0' : '34px 0 0';
+        mainHeader.style.boxShadow = isMobile ? '0 4px 20px rgba(0, 0, 0, 0.25)' : 'none';
+        mainHeader.style.borderBottom = isMobile ? '1px solid rgba(179, 182, 183, 0.18)' : 'none';
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === 'contact.html') {
+            a.style.color = '#b3b6b7';
+          } else {
+            a.style.color = '#ffffff';
+          }
+        });
+        if (mobileBtnEl) {
+          mobileBtnEl.style.color = '#ffffff';
+          mobileBtnEl.style.borderColor = 'rgba(179, 182, 183, 0.25)';
+        }
+      }
+    }
+    window.addEventListener('scroll', updateNavbarBackground, { passive: true });
+    window.addEventListener('resize', updateNavbarBackground);
+    updateNavbarBackground();
+
+    // Master Mobile Drawer & Navigation Controller
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobilePropToggle = document.getElementById('mobilePropToggle');
+    const mobilePropSub = document.getElementById('mobilePropSub');
+    const mobileNriToggle = document.getElementById('mobileNriToggle');
+    const mobileNriSub = document.getElementById('mobileNriSub');
+
+    if (mobileBtn && mobileDrawer) {
+      function toggleMobileMenu() {
+        const isOpen = mobileDrawer.classList.contains('is-open');
+        if (isOpen) {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        } else {
+          mobileDrawer.classList.add('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          if (mainHeader) {
+            mainHeader.style.background = 'rgba(26, 42, 51, 0.98)';
+            mobileBtn.style.color = '#ffffff';
+          }
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        });
+      });
+
+      if (mobilePropToggle && mobilePropSub) {
+        mobilePropToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobilePropSub.classList.toggle('is-visible');
+          const caret = mobilePropToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      if (mobileNriToggle && mobileNriSub) {
+        mobileNriToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isVis = mobileNriSub.classList.toggle('is-visible');
+          const caret = mobileNriToggle.querySelector('.mobile-caret');
+          if (caret) caret.style.transform = isVis ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (mobileDrawer.classList.contains('is-open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          updateNavbarBackground();
+        }
+      });
+    }
   </script>
 
 

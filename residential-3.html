@@ -437,6 +437,79 @@
       background-repeat: no-repeat;
     }
 
+    /* ======================================================== */
+    /* 01 — PROJECT HERO (MATCHING PLOTTING DETAIL PAGES)       */
+    /* ======================================================== */
+    .hero-project-sec {
+      position: relative;
+      height: 72vh;
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 60px;
+      background: #0f1a20;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .hero-project-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      opacity: 0.9;
+      filter: contrast(1.05) saturate(1.06);
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .hero-project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 20, 26, 0.52) 0%, rgba(10, 20, 26, 0.12) 45%, rgba(10, 20, 26, 0.74) 100%);
+      pointer-events: none;
+    }
+
+    .hero-center-box {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-main-title {
+      font-family: 'Nanum Myeongjo', 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subline-pipes {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(0.82rem, 1vw, 0.94rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(8px, 1.4vw, 16px);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subline-pipes span.sep {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
     /* Rich cinematic gradient overlay for 100% crystal-clear typography visibility */
     .springs-hero-overlay {
       position: absolute;
@@ -3859,79 +3932,63 @@
       </div>
     </div>
   </header>
-  <!-- ===================================================================== -->
-  <!-- 1. SPRINGS-STYLE EXPANDED STICKY HERO & ABOUT SEQUENCE                 -->
-  <!-- ===================================================================== -->
-  <section class="springs-hero-track" id="heroTrack">
-    <div class="springs-hero-sticky" id="heroStickyFrame">
+  <!-- ======================================================== -->
+  <!-- 01 — PROJECT HERO BANNER (MATCHING DETAIL PAGES)         -->
+  <!-- ======================================================== -->
+  <section class="hero-project-sec" id="heroProject">
+    <img src="assets/cta-interior-2.jpg" alt="Skyline Imperial Penthouse Architecture" class="hero-project-bg">
+    <div class="hero-project-overlay"></div>
 
-      <!-- LEFT SIDE: Deep Forest Emerald Reveal Panel (#132B25) -->
-      <div class="springs-hero-reveal-left" id="heroRevealLeft">
-        <div class="springs-reveal-scrollable" id="heroRevealScrollable">
-          <span class="springs-reveal-eyebrow">ABOUT SKYLINE IMPERIAL</span>
-          <h2 class="springs-reveal-title">
-            Perched above<br>
-            the clouds where<br>
-            horizons are endless
+    <div class="hero-center-box">
+      <h1 class="hero-main-title">Skyline Imperial</h1>
+      <div class="hero-subline-pipes">
+        <span>5 &amp; 6 BHK Ultra-Penthouses</span>
+        <span class="sep">|</span>
+        <span>Sky Mansions &amp; Duplex Residences</span>
+        <span class="sep">|</span>
+        <span>Kharadi, Pune</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 01 — PROJECT OVERVIEW                                    -->
+  <!-- ======================================================== -->
+  <section class="residential-overview-sec" id="overviewSection" style="background: #FAF8EE; padding: clamp(60px, 7vw, 90px) 0;">
+    <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 max(20px, 4vw);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center;">
+        <div>
+          <span style="font-family: 'Jost', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #b45309; display: inline-block; margin-bottom: 12px;">01 &mdash; Project Overview</span>
+          <h2 style="font-family: 'Nanum Myeongjo', Georgia, serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: #1f343f; line-height: 1.2; margin-bottom: 20px;">
+            Perched above the clouds where horizons are endless
           </h2>
-
-          <p class="springs-reveal-narrative">
+          <p style="font-size: 1.02rem; line-height: 1.75; color: #465665; margin-bottom: 16px;">
             Perched atop the 50th floor, Skyline Imperial commands infinite horizons across golf fairway sunsets and twinkling city lights. Built across two levels, each penthouse features a cantilevered heated glass swimming pool hanging over the skyline edge, a sommelier tasting cellar, and private staff suites.
           </p>
-
-          <p class="springs-reveal-narrative springs-reveal-subparagraph">
+          <p style="font-size: 0.96rem; line-height: 1.75; color: #7b8791; margin-bottom: 28px;">
             Enjoy biometric facial recognition elevators, circadian biological lighting controls, dedicated helipad landing rights on the crown tower, and round-the-clock bespoke international concierge and butler services.
           </p>
-
-          <div class="springs-reveal-specs">
-            <div class="springs-spec-item">
-              <span class="springs-spec-label">Configuration</span>
-              <span class="springs-spec-val">5 BHK Ultra-Penthouses</span>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(70, 86, 101, 0.15); padding-top: 20px;">
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Configuration</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">5 BHK Ultra-Penthouses</div>
             </div>
-            <div class="springs-spec-item">
-              <span class="springs-spec-label">Location</span>
-              <span class="springs-spec-val">Kharadi, Pune</span>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Location</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">Kharadi, Pune</div>
             </div>
-            <div class="springs-spec-item">
-              <span class="springs-spec-label">Possession</span>
-              <span class="springs-spec-val">December 2026 / Ready Q4</span>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Possession</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">December 2026 / Ready Q4</div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- RIGHT SIDE: Second Tower Perspective -->
-      <div class="springs-hero-second-right" id="heroSecondRight">
-        <img src="assets/opening-3.webp" alt="Skyline Imperial Penthouse Tower Architecture" class="springs-second-img">
-      </div>
-
-      <!-- MAIN HERO LAYER (Clips from 100% to 50% left-to-right on scroll) -->
-      <div class="springs-hero-clip-layer" id="heroClipLayer">
-        <!-- Hero Building Image -->
-        <div class="springs-hero-bg" style="background-image: url('assets/cta-interior-2.jpg');"></div>
-        <!-- Low blackish overlay -->
-        <div class="springs-hero-overlay"></div>
-      </div>
-
-      <!-- Initial Hero Typography (Outside clip layer so clip-path NEVER cuts or slices letters!) -->
-      <div class="springs-hero-container" id="heroTextContainer">
-        <div class="container">
-          <div class="springs-hero-content">
-            <h1 class="springs-hero-headline" style="color: #ffffff;">Skyline Imperial</h1>
-            <p class="springs-hero-subtext" style="color: #ffffff;">Ultra-Luxury 5 & 6 BHK Duplex Penthouses and Sky Mansions in Kharadi, Pune.</p>
+        <div>
+          <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.12);">
+            <img src="assets/opening-3.webp" alt="Skyline Imperial Architecture" style="width: 100%; height: 100%; max-height: 480px; object-fit: cover; display: block;">
           </div>
         </div>
       </div>
-
-      <!-- SCROLL TO EXPLORE Pill (from Springs Estate) -->
-      <div class="springs-scroll-to-explore" id="heroScrollBtn"
-        onclick="window.scrollBy({ top: window.innerHeight * 1.5, behavior: 'smooth' });">
-        <span>SCROLL TO EXPLORE</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M12 5v14M19 12l-7 7-7-7" />
-        </svg>
-      </div>
-
     </div>
   </section>
 

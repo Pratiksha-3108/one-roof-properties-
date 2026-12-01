@@ -302,20 +302,24 @@
       box-shadow: 0 10px 28px rgba(197, 160, 89, 0.4) !important;
     }
 
-    /* Hero "Book A Consultation" Button: Inverted Colors (Gold Before Hover, Deep Navy on Hover) */
+    /* Hero "Book A Consultation" Button: Inverted Colors (Gold Before Hover, Deep Navy on Hover, No Border) */
     .button-inquiry {
       background: #c5a059 !important;
       color: #ffffff !important;
-      border: 1.5px solid #c5a059 !important;
+      border: none !important;
+      outline: none !important;
       box-shadow: 0 4px 16px rgba(197, 160, 89, 0.35) !important;
     }
     .button-inquiry::before {
+      inset: -2px !important;
       background: var(--brand-navy-deep) !important;
     }
     .button-inquiry:hover {
+      background: var(--brand-navy-deep) !important;
       color: #ffffff !important;
-      border-color: var(--brand-navy-deep) !important;
-      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.5) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.45) !important;
     }
 
     /* Universal Icon Badge styling (for buttons with round icon badge) */
@@ -555,7 +559,7 @@
       justify-content: center;
       padding: 12px 28px;
       min-height: 48px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: none;
       color: #ffffff;
       background: transparent;
       border-radius: 999px;
@@ -572,38 +576,43 @@
       transition: all 0.3s ease;
     }
     .button-inquiry:hover {
-      background: #ffffff;
-      color: #070e0a;
-      border-color: #ffffff;
-      box-shadow: 0 6px 22px rgba(255,255,255,0.25);
+      background: var(--brand-navy-deep);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.45);
       transform: translateY(-2px);
     }
 
-    /* Slick Slider Chevrons (< >) at Bottom Center */
+    /* Slick Slider Chevrons (< >) — Left & Right Above Hero Text */
     .slick-arrow {
       position: absolute;
-      bottom: 45px;
-      left: 50%;
+      top: 48%;
+      bottom: auto;
       z-index: 25;
       display: block;
-      width: 14px;
-      height: 22px;
+      width: 18px;
+      height: 28px;
       cursor: pointer;
       background: url('assets/arrow.svg') 50% 50% no-repeat;
       background-size: contain;
       border: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       padding: 0;
     }
     .slick-prev {
-      margin-left: -40px;
-      transform: scale(-1, 1);
+      left: clamp(20px, 3.2vw, 44px);
+      right: auto;
+      margin-left: 0;
+      transform: translateY(-50%) scale(-1, 1);
     }
     .slick-next {
-      margin-left: 20px;
+      right: clamp(20px, 3.2vw, 44px);
+      left: auto;
+      margin-left: 0;
+      transform: translateY(-50%);
     }
     .slick-arrow:hover {
-      opacity: 0.6;
+      opacity: 0.7;
     }
 
     /* ======================================================== */
@@ -621,7 +630,7 @@
       z-index: 999999;
       cursor: pointer;
       overflow: hidden;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.25s ease;
     }
 
     /* Twilight Estate Background peek through the keyhole cutout */
@@ -643,7 +652,7 @@
       background-repeat: no-repeat;
       background-size: cover;
       transform-origin: 50% 50%;
-      transition: transform 2s cubic-bezier(0.65, 0, 0.35, 1);
+      transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1);
       will-change: transform;
       z-index: 2;
     }
@@ -690,7 +699,7 @@
       color: #f1f5f9;
       line-height: 1.5;
       text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-      transition: transform 0.5s cubic-bezier(0.12, 0, 0.39, 0), opacity 0.4s ease;
+      transition: transform 0.35s cubic-bezier(0.12, 0, 0.39, 0), opacity 0.28s ease;
       will-change: transform, opacity;
     }
 
@@ -708,7 +717,7 @@
       background-position: 50% 50%;
       background-repeat: no-repeat;
       background-size: contain;
-      transition: transform 0.5s cubic-bezier(0.12, 0, 0.39, 0), opacity 0.4s ease;
+      transition: transform 0.35s cubic-bezier(0.12, 0, 0.39, 0), opacity 0.28s ease;
       will-change: transform, opacity;
       filter: drop-shadow(0 0 10px rgba(220,203,179,0.5));
     }
@@ -720,102 +729,171 @@
     }
 
     /* ======================================================== */
-    /* EXPANDING ARCHITECTURAL CIRCULAR ABOUT SECTION           */
+    /* ABOUT US SECTION — LEFT CONTENT + RIGHT TOP-TO-BOTTOM    */
+    /* CURTAIN IMAGE REVEAL (WITHIN SECTION)                    */
     /* ======================================================== */
     #aboutExpandSection {
       position: relative;
-      height: 230vh;
-      background: #FAF8EE;
+      background: var(--bg-cream);
+      padding: clamp(76px, 8.5vw, 118px) 0 clamp(40px, 5vw, 68px);
       margin: 0;
-      padding: 0;
-    }
-
-    .about-sticky-wrapper {
-      position: sticky;
-      top: 0;
-      width: 100vw;
-      height: 100vh;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at 18% 50%, #F3EFE2 0%, #FAF8EE 70%, #F5F2E6 100%);
     }
 
-    .about-text-content {
-      position: relative;
-      z-index: 10;
-      width: 46vw;
-      max-width: 620px;
-      padding-left: max(24px, 6vw);
-      padding-right: 24px;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      will-change: opacity, transform;
+    .about-split-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: clamp(36px, 5.5vw, 80px);
+      align-items: center;
+    }
+
+    /* Left Column: Clean Editorial Content + 1 Button */
+    .about-content-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
     }
 
     .about-breadcrumb {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.85rem;
+      font-family: var(--body-font);
+      font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 2.5px;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--brand-gold);
-      margin-bottom: 20px;
-      display: flex;
+      margin-bottom: 14px;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: var(--body-font);
-      letter-spacing: 0.28em;
-      font-size: 0.8125rem;
-    }
-    .about-breadcrumb span {
-      color: var(--brand-navy);
+      gap: 8px;
     }
 
     .about-h2 {
       font-family: var(--head-font);
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
       font-weight: 500;
       line-height: 1.15;
       color: var(--brand-navy-deep);
-      margin-bottom: 22px;
+      margin: 0 0 20px;
       letter-spacing: -0.015em;
     }
 
     .about-p {
       font-family: var(--body-font);
-      font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
       font-weight: 400;
-      line-height: 1.7;
+      line-height: 1.72;
       color: var(--brand-navy);
-      max-width: 520px;
-      margin-bottom: 28px;
+      max-width: 540px;
+      margin: 0 0 16px;
     }
 
-    /* RIGHT EXPANDING PROPER CIRCULAR IMAGE CONTAINER */
-    .about-image-expand-box {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 55vw;
-      height: 55vw; /* aspect-square: ensures a 100% mathematically true circle */
-      border-radius: 50%;
+    .about-btn-wrap {
+      margin-top: 14px;
+    }
+
+    /* Right Column: Smooth & Slow Bottom-to-Top Opening Curtain Image */
+    .about-curtain-frame {
+      position: relative;
+      width: 100%;
+      height: clamp(410px, 56vh, 540px);
+      border-radius: 24px;
       overflow: hidden;
-      z-index: 5;
-      box-shadow: -20px 0 55px rgba(70, 86, 101, 0.18);
-      transform: translate(100px, 200px);
-      transform-origin: right bottom;
-      will-change: width, height, border-radius, transform;
+      background: #F4EFE3;
+      border: 1px solid rgba(70, 86, 101, 0.12);
+      box-shadow: 0 22px 54px rgba(31, 52, 63, 0.11);
     }
 
-    .about-image-expand-box img {
+    .about-curtain-reveal {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(100% 0% 0% 0%);
+      -webkit-clip-path: inset(100% 0% 0% 0%);
+      transition: clip-path 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+                  -webkit-clip-path 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      will-change: clip-path;
+      overflow: hidden;
+    }
+
+    #aboutExpandSection.is-inview .about-curtain-reveal {
+      clip-path: inset(0% 0% 0% 0%);
+      -webkit-clip-path: inset(0% 0% 0% 0%);
+    }
+
+    .about-curtain-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: center;
+      display: block;
+      transform: translateY(36px) scale(1.1);
+      will-change: transform;
+      transition: transform 2.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
     }
-        .about-mobile-tag {
-      display: none !important;
+
+    #aboutExpandSection.is-inview .about-curtain-img {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Gold Hairline Rising Smoothly from Below as Image Opens */
+    .about-curtain-edge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.9) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      will-change: top, opacity;
+    }
+
+    #aboutExpandSection.is-inview .about-curtain-edge {
+      animation: aboutCurtainRise 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    @keyframes aboutCurtainRise {
+      0% { top: 100%; opacity: 0; }
+      12% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { top: 0%; opacity: 0; }
+    }
+
+    /* Smooth Staggered Fading & Glide Animations for Left Content */
+    .about-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0s);
+      will-change: opacity, transform;
+    }
+
+    #aboutExpandSection.is-inview .about-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .about-curtain-reveal {
+        clip-path: inset(0% 0% 0% 0%) !important;
+        -webkit-clip-path: inset(0% 0% 0% 0%) !important;
+      }
+      .about-curtain-img {
+        transform: scale(1) !important;
+      }
     }
 
 
@@ -1105,106 +1183,29 @@
         grid-row: auto !important;
       }
       .slick-arrow {
-        bottom: 24px !important;
+        top: 42% !important;
+        bottom: auto !important;
+      }
+      .slick-prev {
+        left: 16px !important;
+      }
+      .slick-next {
+        right: 16px !important;
       }
 
-      /* 4. About Us Section Mobile View (Clean, Premium, High-End Layout) */
+      /* 4. About Us Section Mobile View */
       #aboutExpandSection {
-        height: auto !important;
-        min-height: auto !important;
-        padding: 50px 0 60px 0 !important;
+        padding: 56px 0 36px 0 !important;
         background: #FAF8EE !important;
-        margin: 0 !important;
       }
-      .about-sticky-wrapper {
-        position: relative !important;
-        top: auto !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: auto !important;
-        overflow: visible !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
+      .about-split-container {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
         padding: 0 20px !important;
-        background: transparent !important;
       }
-      .about-text-content {
-        position: relative !important;
-        z-index: 2 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .about-breadcrumb {
-        font-size: 0.78rem !important;
-        letter-spacing: 0.22em !important;
-        margin-bottom: 14px !important;
-      }
-      .about-h2 {
-        font-size: clamp(1.75rem, 6.4vw, 2.2rem) !important;
-        line-height: 1.22 !important;
-        margin-bottom: 16px !important;
-        letter-spacing: -0.015em !important;
-      }
-      .about-p {
-        font-size: 0.94rem !important;
-        line-height: 1.68 !important;
-        margin-bottom: 24px !important;
-        text-align: left !important;
-        color: #465665 !important;
-      }
-      .about-accent-line {
-        display: none !important;
-      }
-      .about-image-expand-box {
-        position: relative !important;
-        right: auto !important;
-        bottom: auto !important;
-        width: 100% !important;
-        height: 290px !important;
-        max-height: 320px !important;
-        border-radius: 24px !important;
-        overflow: hidden !important;
-        margin-top: 28px !important;
-        transform: none !important;
-        box-shadow: 0 16px 36px rgba(31, 52, 63, 0.12) !important;
-        border: 1px solid rgba(197, 160, 89, 0.28) !important;
-      }
-      .about-image-expand-box img {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: center 30% !important;
-      }
-      .about-mobile-tag {
-        display: inline-flex !important;
-        align-items: center;
-        gap: 8px;
-        position: absolute;
-        bottom: 16px;
-        left: 16px;
-        background: rgba(31, 52, 63, 0.88);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        color: #FAF8EE;
-        font-family: var(--body-font);
-        font-size: 0.78rem;
-        font-weight: 500;
-        letter-spacing: 0.5px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(197, 160, 89, 0.35);
-        box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-        z-index: 2;
-      }
-      .about-mobile-tag i {
-        color: var(--brand-gold);
-        font-size: 0.75rem;
+      .about-curtain-frame {
+        height: 340px !important;
+        border-radius: 20px !important;
       }
 
       /* 5. Mobile Adjustments for Editorial Blog & Radial */
@@ -1521,8 +1522,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 70px 0 0 0;
+      justify-content: flex-start;
+      padding: 96px 0 22px 0;
       box-sizing: border-box;
     }
 
@@ -1532,19 +1533,20 @@
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 24px;
+      flex: 0 0 auto;
     }
 
     .blog-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 20px;
+      gap: 24px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .blog-header-text {
-      max-width: 660px;
+      max-width: 100%;
     }
 
     .blog-section-tag {
@@ -1555,24 +1557,24 @@
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--brand-gold);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
     .blog-section-title {
       font-family: var(--head-font);
-      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      font-size: clamp(2rem, 3.2vw, 3.1rem);
       font-weight: 500;
       color: var(--brand-navy-deep);
-      line-height: 1.15;
-      margin: 0 0 12px;
+      line-height: 1.12;
+      margin: 0 0 6px;
       letter-spacing: -0.015em;
     }
 
     .blog-section-subtitle {
       font-family: var(--body-font);
-      font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+      font-size: clamp(0.92rem, 1.02vw, 1.02rem);
       color: var(--brand-navy);
-      line-height: 1.7;
+      line-height: 1.45;
       margin: 0;
     }
 
@@ -1639,14 +1641,15 @@
       display: flex;
       gap: 32px;
       overflow-x: auto;
+      overflow-y: hidden;
       scroll-behavior: smooth;
       scrollbar-width: none;
       -ms-overflow-style: none;
       max-width: 1232px;
       width: calc(100% - 48px);
       margin: 0 auto;
-      padding: 6px 0 8px;
-      flex: 1 1 auto;
+      padding: 4px 0 6px;
+      flex: 1 1 0;
       min-height: 0;
       cursor: grab;
       user-select: none;
@@ -1665,6 +1668,7 @@
     .blog-card-item {
       flex: 0 0 min(370px, 82vw);
       height: 100%;
+      min-height: 0;
       text-decoration: none;
       color: inherit;
       display: flex;
@@ -1675,8 +1679,8 @@
 
     .blog-card-media {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 90px;
+      flex: 1 1 0;
+      min-height: 180px;
       border-radius: 26px;
       overflow: hidden;
       background: #e2e8f0;
@@ -1733,11 +1737,11 @@
       font-weight: 600;
       color: var(--brand-navy-deep);
       line-height: 1.25;
-      margin: 14px 0 8px;
+      margin: 14px 0 6px;
       flex: 0 0 auto;
       transition: color 0.25s ease;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1750,12 +1754,45 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.92rem;
       color: #7b8791;
-      line-height: 1.6;
+      line-height: 1.55;
       margin: 0;
+      flex: 0 0 auto;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    .blog-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: flex-start;
+      flex: 0 0 auto;
+      margin-top: 8px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--brand-navy-deep);
+      font-family: var(--body-font);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      transition: color 0.25s ease;
+    }
+
+    .blog-read-more i {
+      font-size: 0.78rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blog-card-item:hover .blog-read-more {
+      color: var(--brand-gold);
+    }
+
+    .blog-card-item:hover .blog-read-more i {
+      transform: translateX(4px);
     }
 
     /* ======================================================== */
@@ -2330,10 +2367,17 @@
     .faq-question-text {
       font-family: var(--head-font);
       font-size: clamp(1.15rem, 1.35vw, 1.28rem);
-      font-weight: 600;
+      font-weight: 400 !important;
       line-height: 1.35;
       color: var(--brand-navy-deep);
       letter-spacing: -0.2px;
+      transition: font-weight 0.2s ease, text-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item:hover .faq-question-text,
+    .faq-item.active .faq-question-text {
+      font-weight: 700 !important;
+      text-shadow: 0 0 0.35px currentColor;
     }
 
     .faq-icon-circle {
@@ -3500,7 +3544,6 @@
       <div class="holder">
         <div class="banner-block vis" id="bannerBlock">
           <h1 class="banner-h1"><span class="bh-l1">One Roof Properties</span><span class="bh-l2">Trusted Advisory</span></h1>
-          <div class="subheading">Discover Exceptional Property Opportunities &bull; Residential Homes &bull; Plots &bull; Smart Investments</div>
           <a href="contact.html" class="button-inquiry"><span>Book A Consultation</span></a>
         </div>
       </div>
@@ -3512,39 +3555,43 @@
   </section>
 
   <!-- ======================================================== -->
-  <!-- EXPANDING CIRCULAR ARCHITECTURAL ABOUT SECTION           -->
+  <!-- ABOUT US — LEFT CONTENT + RIGHT TOP-TO-BOTTOM REVEAL     -->
   <!-- ======================================================== -->
   <section id="aboutExpandSection">
-    <div class="about-sticky-wrapper" id="aboutStickyWrapper">
-      
-      <!-- Left Content (Hero Section Typography) -->
-      <div class="about-text-content" id="aboutTextContent">
-        <div class="about-breadcrumb">
-          Home <span>/</span> About Us
+    <div class="about-split-container">
+
+      <!-- Left Column: Editorial Content + 1 Button -->
+      <div class="about-content-col">
+        <div class="about-breadcrumb about-reveal" style="--reveal-delay: 0.05s;">
+          About Us
         </div>
-        <h2 class="about-h2">
-          Where architecture is performance driven and communities thrive Under One Roof
+
+        <h2 class="about-h2 about-reveal" style="--reveal-delay: 0.14s;">
+          Your Trusted Channel Partner for Homes &amp; Plots
         </h2>
-        <p class="about-p">
-          But it's not just about the buildings and the skylines, our environments are Designed to connect with who you are, to enhance the everyday, and to create a true sense of belonging.
+
+        <p class="about-p about-reveal" style="--reveal-delay: 0.24s;">
+          One Roof Properties is Pune's dedicated real estate channel partner — connecting homebuyers and investors with MahaRERA-verified luxury residences and clear-title PMRDA-sanctioned NA plots from leading developers, all under one trusted roof.
         </p>
-        <div style="display: flex; align-items: center; gap: 24px; margin-top: 24px;">
+
+        <p class="about-p about-reveal" style="--reveal-delay: 0.32s;">
+          From shortlisting the right residential home or land parcel to legal verification, financing guidance, and transparent closure, we bring clarity and confidence to every milestone.
+        </p>
+
+        <div class="about-btn-wrap about-reveal" style="--reveal-delay: 0.42s;">
           <a href="about.html" class="about-story-btn">
             <span>Explore Our Story</span>
             <span class="cta-btn-arrow">&rarr;</span>
           </a>
         </div>
-        <!-- Vertical Slate Accent Line -->
-        <div class="about-accent-line" style="width: 1px; height: 90px; background: rgba(70, 86, 101, 0.28); margin-top: 32px;"></div>
       </div>
 
-      <!-- Right Expanding Circular Image Container -->
-      <div class="about-image-expand-box" id="aboutImageExpandBox">
-        <img src="assets/one-roof-office-about.jpg" alt="One Roof Properties Corporate Office" loading="eager" decoding="async">
-        <div class="about-mobile-tag">
-          <i class="fa-solid fa-location-dot"></i>
-          <span>Corporate Headquarters &bull; Baner, Pune</span>
+      <!-- Right Column: Architectural Image Opening Top-to-Bottom -->
+      <div class="about-curtain-frame" id="aboutCurtainFrame">
+        <div class="about-curtain-reveal" id="aboutCurtainReveal">
+          <img src="assets/counter-day.jpg" alt="One Roof Properties Curated Luxury Architecture" class="about-curtain-img" id="aboutCurtainImg" loading="eager" decoding="async">
         </div>
+        <span class="about-curtain-edge" id="aboutCurtainEdge" aria-hidden="true"></span>
       </div>
 
     </div>
@@ -3607,7 +3654,7 @@
 
           <!-- Residential Card 1: The Grand Emerald (Expanded initially) -->
           <a href="residential-1.html" class="sp-acc-card is-expanded" data-index="0">
-            <img src="assets/realestate23.webp" alt="The Grand Emerald - Luxury Apartments" class="sp-acc-bg" loading="lazy">
+            <img src="assets/springs-hero-building.webp" alt="The Grand Emerald - Luxury Apartments" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <!-- Collapsed Vertical Title -->
@@ -3681,22 +3728,22 @@
         <!-- PLOTTING PROJECTS ACCORDION -->
         <div class="sp-accordion-group" id="spGroupPlotting" role="region" aria-label="Plotting Projects">
 
-          <!-- Plotting Card 1: Green Valley Plots (Expanded initially for plotting) -->
+          <!-- Plotting Card 1: Green Valley Township Plots (Expanded initially for plotting) -->
           <a href="plotting-1.html" class="sp-acc-card is-expanded" data-index="0">
-            <img src="assets/realestate25.webp" alt="Green Valley Township Plots" class="sp-acc-bg" loading="lazy">
+            <img src="assets/plotting/plotting-1.png" alt="Green Valley Township Plots" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <div class="sp-acc-collapsed-content">
-              <h3 class="sp-acc-vertical-title">Green Valley Plots</h3>
+              <h3 class="sp-acc-vertical-title">Green Valley Township</h3>
             </div>
 
             <div class="sp-acc-expanded-content">
               <span class="sp-acc-location">
                 <i class="fa-solid fa-location-dot"></i>
-                Hinjewadi Ph-3, Pune &bull; Gated NA Plots
+                North Expressway Corridor, Pune &bull; PMRDA NA Plots
               </span>
-              <h3 class="sp-acc-name">Green Valley Plots</h3>
-              <p class="sp-acc-detail">PMRDA-sanctioned clear-title villa plots with 40-foot paved avenues, underground electrical grid, manicured botanical gardens, and ready demarcation.</p>
+              <h3 class="sp-acc-name">Green Valley Township</h3>
+              <p class="sp-acc-detail">PMRDA-sanctioned &amp; MahaRERA-approved freehold villa plots (150–500 sq. yds.) with 40-foot paved avenues, underground electrical grid, landscaped parks, and ready demarcation.</p>
               <div class="sp-acc-cta-btn">
                 <span>Explore Project</span>
                 <span class="sp-acc-cta-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -3704,9 +3751,9 @@
             </div>
           </a>
 
-          <!-- Plotting Card 2: Royal Meadows -->
+          <!-- Plotting Card 2: Royal Meadows Farmhouse Plots -->
           <a href="plotting-2.html" class="sp-acc-card" data-index="1">
-            <img src="assets/project-3.jpg" alt="Royal Meadows Farmhouse Plots" class="sp-acc-bg" loading="lazy">
+            <img src="assets/plotting/plot-9.png" alt="Royal Meadows Farmhouse Plots" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <div class="sp-acc-collapsed-content">
@@ -3716,10 +3763,10 @@
             <div class="sp-acc-expanded-content">
               <span class="sp-acc-location">
                 <i class="fa-solid fa-location-dot"></i>
-                Lonavala Touch &bull; Luxury Farmhouses
+                Mulshi &ndash; Lonavala Foothills &bull; Collector NA Plots
               </span>
               <h3 class="sp-acc-name">Royal Meadows</h3>
-              <p class="sp-acc-detail">Generational agricultural and farmhouse parcels with scenic valley vistas, natural water bodies, and club membership for bespoke weekend living.</p>
+              <p class="sp-acc-detail">Collector NA sanctioned demarcated farmhouse plots (1,000–2,500 sq. yds.) with clear 7/12 titles, boundary wall enclosures, blacktop internal roads, and scenic valley vistas.</p>
               <div class="sp-acc-cta-btn">
                 <span>Explore Project</span>
                 <span class="sp-acc-cta-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -3727,9 +3774,9 @@
             </div>
           </a>
 
-          <!-- Plotting Card 3: Metro Boulevard -->
+          <!-- Plotting Card 3: Metro Boulevard Commercial Plots -->
           <a href="plotting-3.html" class="sp-acc-card" data-index="2">
-            <img src="assets/realestate24.webp" alt="Metro Boulevard Commercial Plots" class="sp-acc-bg" loading="lazy">
+            <img src="assets/plotting/plot-12.png" alt="Metro Boulevard Highway Commercial Plots" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <div class="sp-acc-collapsed-content">
@@ -3739,10 +3786,10 @@
             <div class="sp-acc-expanded-content">
               <span class="sp-acc-location">
                 <i class="fa-solid fa-location-dot"></i>
-                Talegaon Corridor &bull; Commercial SCO Plots
+                Mumbai&ndash;Pune Expressway &bull; Commercial SCO Plots
               </span>
               <h3 class="sp-acc-name">Metro Boulevard</h3>
-              <p class="sp-acc-detail">Prime expressway-facing commercial plots pre-approved for retail plazas, business hubs, and high-yield SCO aggregations with immediate highway frontage.</p>
+              <p class="sp-acc-detail">PMRDA commercial sanctioned highway-facing SCO plots (300–1,200 sq. yds.) pre-approved for retail plazas, business hubs, and high-yield commercial developments with direct expressway frontage.</p>
               <div class="sp-acc-cta-btn">
                 <span>Explore Project</span>
                 <span class="sp-acc-cta-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -3972,6 +4019,7 @@
         </div>
         <h3 class="blog-card-heading">Buying a Sanctioned Residential Plot in Pune: Essential NA Checklist</h3>
         <p class="blog-card-desc">Essential verification for residential land: PMRDA layout sanctions, Collector NA orders, 30-year 7/12 extract title clarity, and demarcated boundary fencing.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Blog 1 -->
@@ -3981,6 +4029,7 @@
         </div>
         <h3 class="blog-card-heading">The Growing Appeal of Luxury Homes in Pune</h3>
         <p class="blog-card-desc">Demand for luxury homes in Pune is rising because buyers want more space, privacy and planned green surroundings with world-class connectivity.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Plotting Blog 2: Land vs Apartment Appreciation -->
@@ -3990,6 +4039,7 @@
         </div>
         <h3 class="blog-card-heading">Why Freehold Land &amp; Plots Outpace Apartments in Capital Appreciation</h3>
         <p class="blog-card-desc">Analyzing long-term land wealth: zero building depreciation, complete freehold ownership, bespoke villa construction freedom, and high-growth infrastructure corridors.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Blog 2 -->
@@ -3999,6 +4049,7 @@
         </div>
         <h3 class="blog-card-heading">Why Pune is Emerging as Maharashtra's Next Luxury Frontier</h3>
         <p class="blog-card-desc">Pune is emerging as Maharashtra's next luxury destination because of three verifiable shifts: expansive planned corridors, and institutional grade developers.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Plotting Blog 3: Commercial & SCO Plots -->
@@ -4008,6 +4059,7 @@
         </div>
         <h3 class="blog-card-heading">Commercial SCO &amp; Highway Frontage Plots: High-Yield Investments</h3>
         <p class="blog-card-desc">Strategic insights into shop-cum-office (SCO) plots and expressway-facing commercial parcels offering high FSI, dual-road frontage, and superior rental yields.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Blog 3 -->
@@ -4017,6 +4069,7 @@
         </div>
         <h3 class="blog-card-heading">Buying a Luxury Home in Pune: The Complete Guide</h3>
         <p class="blog-card-desc">To buy a luxury home in Pune with confidence, check five things before you pay a token amount: MahaRERA registration, clear land titles, delivery milestones, and master plan zoning.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Plotting Blog 4: Farmhouses & Country Estates -->
@@ -4026,6 +4079,7 @@
         </div>
         <h3 class="blog-card-heading">The Rise of Gated Farmhouse Communities &amp; Bespoke Country Estates</h3>
         <p class="blog-card-desc">Explore why families and investors are choosing serene Sahyadri foothill plots with organic orchards, paved avenues, underground electricity, and 24/7 security.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Plotting Blog 5: PMRDA Sanctioned Plots -->
@@ -4035,6 +4089,7 @@
         </div>
         <h3 class="blog-card-heading">PMRDA Sanctioned Plots: Master Plan Zoning &amp; Building Bye-Laws</h3>
         <p class="blog-card-desc">A deep dive into PMRDA regional master plans, open-space reservations, civic road widening norms, and building permissions for plotted villa developments.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Blog 4 -->
@@ -4044,6 +4099,7 @@
         </div>
         <h3 class="blog-card-heading">Sustainable Luxury Living: How Green Architecture Shapes Modern Homes</h3>
         <p class="blog-card-desc">A sustainable luxury residence is designed, built and operated to cut energy and water use, improve indoor air quality, and bring nature into everyday living through biophilic harmony.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Blog 5 -->
@@ -4053,6 +4109,7 @@
         </div>
         <h3 class="blog-card-heading">Pune Property Investment: Capital Growth Dynamics</h3>
         <p class="blog-card-desc">Pune is a long-horizon, infrastructure-led property market in 2026. Explore key growth corridors, multi-modal links, and premier investment pockets driving appreciation.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Media Item 1 -->
@@ -4062,6 +4119,7 @@
         </div>
         <h3 class="blog-card-heading">The Economic Times: One Roof Sets New Benchmark in Real Estate</h3>
         <p class="blog-card-desc">Leading national business daily covers how One Roof Properties delivers verified developments and institutional quality across premier corridors.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Media Item 2 -->
@@ -4071,6 +4129,7 @@
         </div>
         <h3 class="blog-card-heading">Financial Express: Maharashtra Infrastructure Surge Drives Luxury Living</h3>
         <p class="blog-card-desc">Insightful analysis on how expressway corridors and international airport connectivity are driving sustained demand for gated estates.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <!-- Media Item 3 -->
@@ -4080,6 +4139,7 @@
         </div>
         <h3 class="blog-card-heading">Architectural Digest: Biophilic Architecture and Enduring Luxury</h3>
         <p class="blog-card-desc">A deep dive into how sustainable craftsmanship, double-height volumes, and nature-integrated spaces define contemporary luxury living.</p>
+        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
     </div>
    </div>
@@ -4784,22 +4844,20 @@
       loader.style.pointerEvents = 'all';
       if (bannerBlock) bannerBlock.classList.remove('vis');
 
-      // After 1.4s, trigger .animate:
-      // - Tagline & gold key slide down and fade out
-      // - Keyhole background zooms straight from 50% 50% center with ZERO drift
+      // Balanced smooth keyhole opening: trigger .animate after 0.55s
       keyholeTimer1 = setTimeout(() => {
         loader.classList.add('animate');
 
-        // After 2.0s zoom completes, cleanly hide loader and reveal hero
+        // After 1.05s zoom completes, cleanly hide loader and reveal hero
         keyholeTimer2 = setTimeout(() => {
           document.body.classList.remove('is-loader');
           loader.style.opacity = '0';
           if (bannerBlock) bannerBlock.classList.add('vis');
           setTimeout(() => {
             loader.classList.add('hide');
-          }, 350);
-        }, 2000);
-      }, 1400);
+          }, 250);
+        }, 1050);
+      }, 550);
     }
 
     function skipKeyholeAnimation() {
@@ -5002,58 +5060,34 @@
     }
 
     // ========================================================
-    // 5. EXPANDING CIRCULAR ARCHITECTURAL ABOUT SECTION
+    // 5. ABOUT US SECTION — SMOOTH & SLOW BOTTOM-TO-TOP REVEAL
     // ========================================================
-    const aboutSection = document.getElementById('aboutExpandSection');
-    const aboutImageBox = document.getElementById('aboutImageExpandBox');
-    const aboutTextContent = document.getElementById('aboutTextContent');
+    (function initAboutRevealAnimation() {
+      const aboutSec = document.getElementById('aboutExpandSection');
+      if (!aboutSec) return;
+
+      if ('IntersectionObserver' in window) {
+        const aboutObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              aboutSec.classList.add('is-inview');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+              // Reset cleanly only when scrolled fully back above the section
+              aboutSec.classList.remove('is-inview');
+            }
+          });
+        }, {
+          threshold: 0.2,
+          rootMargin: '0px 0px -40px 0px'
+        });
+        aboutObserver.observe(aboutSec);
+      } else {
+        aboutSec.classList.add('is-inview');
+      }
+    })();
 
     function updateAboutExpandOnScroll() {
-      if (!aboutSection || !aboutImageBox || !aboutTextContent) return;
-
-      const rect = aboutSection.getBoundingClientRect();
-      const scrollDist = aboutSection.offsetHeight - window.innerHeight;
-
-      if (scrollDist <= 0) return;
-
-      let progress = -rect.top / scrollDist;
-      progress = Math.max(0, Math.min(1, progress));
-
-      const ease = progress < 0.5 
-        ? 2 * progress * progress 
-        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-      const isMobile = window.innerWidth <= 900;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      if (isMobile) {
-        aboutImageBox.style.width = '';
-        aboutImageBox.style.height = '';
-        aboutImageBox.style.borderRadius = '';
-        aboutImageBox.style.transform = '';
-        aboutTextContent.style.opacity = '';
-        aboutTextContent.style.transform = '';
-        return;
-      } else {
-        // Desktop: Square box (55vw x 55vw) ensures 100% mathematically true circle at rest
-        const startW = vw * 0.55;
-        const startH = vw * 0.55;
-
-        const currentW = startW + ((vw - startW) * ease);
-        const currentH = startH + ((vh - startH) * ease);
-        const currentRadius = 50 * (1 - ease);
-        const currentX = 100 * (1 - ease);
-        const currentY = 200 * (1 - ease);
-
-        aboutImageBox.style.width = `${currentW}px`;
-        aboutImageBox.style.height = `${currentH}px`;
-        aboutImageBox.style.borderRadius = `${currentRadius}%`;
-        aboutImageBox.style.transform = `translate(${currentX}px, ${currentY}px)`;
-
-        aboutTextContent.style.opacity = `${Math.max(0, 1 - (ease * 1.8))}`;
-        aboutTextContent.style.transform = `translateY(-${ease * 100}px)`;
-      }
+      // Reveal is driven smoothly by CSS bottom-to-top transition via IntersectionObserver
     }
 
 

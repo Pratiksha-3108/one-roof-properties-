@@ -945,254 +945,257 @@
     }
 
     /* ===================================================================== */
-    /* PROJECT FEATURES & HIGHLIGHTS SECTION (VJ-STYLE LUXURY CARDS)         */
+    /* PROJECT HIGHLIGHTS — PINNED HORIZONTAL STACKING NUMBERS (1 TO 5)      */
     /* ===================================================================== */
     .highlights-sec {
       position: relative;
-      overflow: hidden;
-      padding: clamp(80px, 8vw, 125px) 0;
-      margin-top: clamp(40px, 5.5vw, 80px);
-      margin-bottom: clamp(40px, 5.5vw, 80px);
-      background-color: transparent;
-      isolation: isolate;
-      border-top: 1px solid rgba(197, 160, 89, 0.25);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+      height: 480vh;
+      background-color: #FAF8EE;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-top: 1px solid rgba(70, 86, 101, 0.12);
     }
 
-    /* Parallax Background Layer (Direct Natural Image, No Dark Overlay) */
-    .highlights-parallax-layer {
-      position: absolute;
-      top: -18%;
-      left: 0;
+    .hl-stack-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 560px;
       width: 100%;
-      height: 136%;
-      z-index: 0;
-      pointer-events: none;
+      background: #FAF8EE;
       overflow: hidden;
-    }
-
-    .highlights-parallax-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      filter: none;
-      transform: translate3d(0, 0, 0) scale(1.08);
-      will-change: transform;
-      transition: transform 0.12s cubic-bezier(0.2, 0, 0.2, 1);
-    }
-
-    .highlights-parallax-overlay {
-      display: none;
-    }
-
-    .highlights-container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 3.5vw, 40px);
-      position: relative;
-      z-index: 2;
-    }
-
-    .highlights-header {
-      text-align: center;
-      max-width: 860px;
-      margin: 0 auto clamp(40px, 4.8vw, 60px);
-    }
-
-    .highlights-headline {
-      font-family: 'Nanum Myeongjo', 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0 0 16px;
-      background: linear-gradient(135deg, #f5d898 0%, #d4ab59 45%, #9e792e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 14px rgba(212, 171, 89, 0.28));
-      display: inline-block;
-    }
-
-    .highlights-lead {
-      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
-      font-size: clamp(1rem, 1.18vw, 1.18rem);
-      font-weight: 400;
-      line-height: 1.65;
-      color: #ffffff;
-      opacity: 0.94;
-      margin: 0 auto;
-      text-align: center;
-      letter-spacing: 0.01em;
-      max-width: 720px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-    }
-
-    /* 6-Column Grid: 3 cards top row, 2 cards bottom row centered */
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: clamp(22px, 2.6vw, 32px);
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    /* Card Layout Positioning */
-    .highlight-card:nth-child(1),
-    .highlight-card:nth-child(2),
-    .highlight-card:nth-child(3) {
-      grid-column: span 2;
-    }
-
-    .highlight-card:nth-child(4) {
-      grid-column: 2 / span 2;
-    }
-
-    .highlight-card:nth-child(5) {
-      grid-column: 4 / span 2;
-    }
-
-    /* Card Styling */
-    .highlight-card {
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 22px;
-      padding: clamp(28px, 3vw, 36px) clamp(24px, 2.5vw, 30px);
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.4s ease;
-      will-change: transform, opacity;
+      justify-content: space-between;
+      padding: clamp(86px, 11vh, 114px) 0 clamp(24px, 4vh, 42px);
+      box-sizing: border-box;
     }
 
-    .highlight-card:hover {
-      transform: translateY(-8px) scale(1.01) !important;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(197, 160, 89, 0.18);
-    }
-
-    /* Golden Number Badge */
-    .highlight-num-badge {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #e5c478 0%, #c5a059 50%, #9e7a2e 100%);
-      box-shadow: 0 6px 16px rgba(197, 160, 89, 0.35);
+    .hl-stack-top {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto clamp(16px, 2.8vh, 30px);
+      padding: 0 clamp(20px, 4vw, 40px);
+      box-sizing: border-box;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hl-stack-eyebrow {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #5e571b;
+      margin-bottom: 10px;
+    }
+
+    .hl-stack-heading {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.12;
       color: #1f343f;
-      margin-bottom: 20px;
-      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease;
-    }
-
-    .highlight-card:hover .highlight-num-badge {
-      transform: scale(1.08) rotate(-4deg);
-      box-shadow: 0 8px 22px rgba(197, 160, 89, 0.55);
-    }
-
-    .highlight-title {
-      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
-      font-size: clamp(1.12rem, 1.25vw, 1.32rem);
-      font-weight: 700;
-      color: #1e3545;
-      line-height: 1.4;
-      margin: 0 0 10px;
-      letter-spacing: -0.01em;
-    }
-
-    .highlight-desc {
-      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
-      font-size: clamp(0.92rem, 0.98vw, 0.98rem);
-      line-height: 1.62;
-      color: #4a5c6a;
+      letter-spacing: -0.015em;
       margin: 0;
     }
 
-    /* Scroll Animations: Staggered entrance from left, center, right */
-    .highlight-card.hl-from-left {
-      transform: translate3d(-80px, 0, 0);
-      opacity: 0;
+    .hl-stack-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #465665;
     }
 
-    .highlight-card.hl-from-center {
-      transform: translate3d(0, 50px, 0);
-      opacity: 0;
+    .hl-step-cur {
+      color: #5e571b;
+      font-weight: 700;
     }
 
-    .highlight-card.hl-from-right {
-      transform: translate3d(80px, 0, 0);
-      opacity: 0;
+    .hl-progress-track {
+      width: 110px;
+      height: 2px;
+      background: rgba(70, 86, 101, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
     }
 
-    /* Visible State */
-    .highlight-card.is-visible {
-      transform: translate3d(0, 0, 0);
+    .hl-progress-fill {
+      display: block;
+      height: 100%;
+      width: 20%;
+      background: #5e571b;
+      transition: width 0.25s ease-out;
+    }
+
+    .hl-deck-outer {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+      box-sizing: border-box;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hl-deck-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: #FAF8EE;
+      border-top: 1px solid rgba(70, 86, 101, 0.14);
+      border-bottom: 1px solid rgba(70, 86, 101, 0.14);
+      overflow: hidden;
+    }
+
+    .hl-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #FAF8EE;
+      border-left: 1px solid rgba(70, 86, 101, 0.18);
+      box-shadow: -14px 0 36px rgba(31, 52, 63, 0.045);
+      display: flex;
+      align-items: center;
+      padding: clamp(24px, 4vh, 48px) clamp(24px, 4vw, 56px) clamp(24px, 4vh, 48px) clamp(20px, 2.8vw, 40px);
+      box-sizing: border-box;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .hl-panel[data-step="0"] {
+      border-left: none;
+      box-shadow: none;
+    }
+
+    .hl-panel-inner {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(20px, 3.8vw, 52px);
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Giant Oversized Number Matching Reference */
+    .hl-big-num {
+      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
+      font-size: clamp(9.5rem, 23vw, 20.5rem);
+      font-weight: 600;
+      line-height: 0.78;
+      letter-spacing: -0.055em;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .hl-panel[data-step="0"] .hl-big-num { color: #474214; }
+    .hl-panel[data-step="1"] .hl-big-num { color: #5e571b; }
+    .hl-panel[data-step="2"] .hl-big-num { color: #796f25; }
+    .hl-panel[data-step="3"] .hl-big-num { color: #968534; }
+    .hl-panel[data-step="4"] .hl-big-num { color: #b59a47; }
+
+    /* Simple, Compact Copy Block */
+    .hl-copy-box {
+      max-width: 360px;
+      padding-bottom: clamp(6px, 1.2vh, 14px);
+    }
+
+    .hl-panel-title {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+      font-weight: 600;
+      color: #1f343f;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+    }
+
+    .hl-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hl-ch {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0s);
+      will-change: opacity, transform;
+    }
+
+    .hl-panel.is-revealed .hl-ch {
       opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Staggered Delays for Smooth Flow */
-    .highlight-card:nth-child(1).is-visible { transition-delay: 0.08s; }
-    .highlight-card:nth-child(2).is-visible { transition-delay: 0.22s; }
-    .highlight-card:nth-child(3).is-visible { transition-delay: 0.36s; }
-    .highlight-card:nth-child(4).is-visible { transition-delay: 0.48s; }
-    .highlight-card:nth-child(5).is-visible { transition-delay: 0.60s; }
-
-    /* Responsive Breakdown */
-    @media (max-width: 1024px) {
-      .highlights-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-      .highlight-card:nth-child(1),
-      .highlight-card:nth-child(2),
-      .highlight-card:nth-child(3),
-      .highlight-card:nth-child(4) {
-        grid-column: span 1;
-      }
-      .highlight-card:nth-child(5) {
-        grid-column: 1 / -1;
-        max-width: 580px;
-        margin: 0 auto;
-        width: 100%;
-      }
+    .hl-panel-desc {
+      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
+      font-size: clamp(0.88rem, 1vw, 0.96rem);
+      font-weight: 400;
+      color: #465665;
+      line-height: 1.6;
+      margin: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s ease 0.24s,
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
     }
 
-    @media (max-width: 680px) {
+    .hl-panel.is-revealed .hl-panel-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
       .highlights-sec {
-        padding: 65px 0;
-        margin-top: 36px;
-        margin-bottom: 36px;
+        height: 440vh;
       }
-      .highlights-grid {
-        grid-template-columns: 1fr;
+      .hl-stack-sticky {
+        padding: 84px 0 22px;
+      }
+      .hl-panel {
+        align-items: center;
+        padding: 20px 18px 20px 14px;
+      }
+      .hl-panel-inner {
+        flex-direction: column;
+        align-items: flex-start;
         gap: 18px;
       }
-      .highlight-card:nth-child(1),
-      .highlight-card:nth-child(2),
-      .highlight-card:nth-child(3),
-      .highlight-card:nth-child(4),
-      .highlight-card:nth-child(5) {
-        grid-column: 1 / -1;
-        max-width: 100%;
+      .hl-big-num {
+        font-size: clamp(6.8rem, 26vw, 10rem);
       }
-      .highlight-card {
-        padding: 24px 20px;
+      .hl-copy-box {
+        max-width: 260px;
+        padding-bottom: 0;
       }
-      .highlight-card.hl-from-left {
-        transform: translate3d(-40px, 0, 0);
+      .hl-progress-track {
+        width: 72px;
       }
-      .highlight-card.hl-from-right {
-        transform: translate3d(40px, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hl-ch,
+      .hl-panel-desc {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
     }
 
@@ -1543,9 +1546,7 @@
       margin-bottom: clamp(28px, 3.5vw, 42px);
     }
     .fp-header-left .fp-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      display: inline-block;
       font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
       font-size: 0.8125rem;
       font-weight: 600;
@@ -1556,10 +1557,7 @@
       text-align: left;
     }
     .fp-header-left .fp-dash {
-      width: 26px;
-      height: 2px;
-      background: #5e571b;
-      display: inline-block;
+      display: none !important;
     }
     .fp-header-left .fp-eyebrow b {
       color: #5e571b;
@@ -2290,537 +2288,264 @@
     }
 
     /* ===================================================================== */
-    /* SECTION 8: 3D LOCATION & CONNECTIVITY SHOWCASE (URBAN SKYLINE STYLE)  */
+    /* SECTION 8: CONNECTIVITY AND MAP (ACCORDION + INTERACTIVE MAP)         */
     /* ===================================================================== */
-    .conn-3d-sec {
-      background-color: #faf8ee;
-      background-image: 
-        radial-gradient(circle at 50% 15%, rgba(217, 119, 6, 0.09) 0%, transparent 65%),
-        url("assets/connectivity-topo-bg.svg");
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      padding: clamp(60px, 7vw, 100px) 0;
+    .conn-map-sec {
+      background-color: var(--bg-cream, #FAF8EE);
+      padding: clamp(64px, 7.5vw, 100px) 0;
       position: relative;
-      overflow: hidden;
-      border-top: 1px solid rgba(217, 119, 6, 0.16);
-      border-bottom: 1px solid rgba(217, 119, 6, 0.16);
+      border-top: 1px solid rgba(70, 86, 101, 0.12);
     }
-    .conn-3d-container {
-      max-width: 1360px;
+    .conn-map-container {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 clamp(16px, 3.5vw, 36px);
+      padding: 0 clamp(20px, 4vw, 40px);
       box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
-
-    /* Centered Minimalist Eyebrow & Headline */
-    .conn-header-center {
-      text-align: center;
-      margin-bottom: clamp(28px, 3.5vw, 40px);
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .conn-map-header {
+      text-align: left;
+      margin-bottom: clamp(28px, 3.6vw, 42px);
+      max-width: 680px;
     }
-    .conn-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: var(--gold-accent);
-      margin-bottom: 12px;
-    }
-    .conn-eyebrow-line {
-      width: 24px;
-      height: 2px;
-      background: var(--gold-accent);
+    .conn-map-eyebrow {
       display: inline-block;
-    }
-    .conn-headline {
-      font-family: var(--font-heading);
-      font-size: clamp(2.1rem, 3.4vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.22;
-      color: #1f343f;
+      font-family: 'Plus Jakarta Sans', 'Jost', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #5e571b;
       margin-bottom: 12px;
-      letter-spacing: -0.5px;
     }
-    .conn-gold-italic {
-      color: var(--gold-accent);
-      font-style: italic;
-      font-weight: 400;
-    }
-    .conn-lead {
-      font-family: var(--font-body);
-      font-size: clamp(0.95rem, 1.05vw, 1.05rem);
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 660px;
+    .conn-map-headline {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #1f343f;
+      letter-spacing: -0.015em;
       margin: 0;
     }
-
-    /* HERO 3D VIEWPORT STAGE (Matching Urban Skyline Layout) */
-    .conn-visual-stage {
-      position: relative;
-      border-radius: 28px;
-      overflow: hidden;
-      background: radial-gradient(ellipse at 50% 25%, #ffffff 0%, #edf3fa 55%, #d9e5f2 100%);
-      border: 1.5px solid rgba(217, 119, 6, 0.22);
-      box-shadow: 0 24px 70px rgba(31, 52, 63, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-      height: clamp(480px, 58vh, 620px);
-      width: 100%;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
-      margin-bottom: clamp(20px, 2.5vw, 30px);
-    }
-    #conn3dCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-      outline: none;
-    }
-    #conn3dCanvas:active {
-      cursor: grabbing;
-    }
-
-    /* Top Controls HUD Overlay */
-    .conn-3d-hud {
-      position: absolute;
-      top: 18px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      z-index: 12;
-    }
-    .conn-3d-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(31, 52, 63, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #FAF8EE;
-      font-family: var(--font-body);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      pointer-events: auto;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-    }
-    .conn-3d-badge i {
-      color: var(--gold-accent);
-    }
-    .conn-3d-ctrl-btns {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 4px 6px;
-      border-radius: 999px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(70, 86, 101, 0.12);
-      pointer-events: auto;
-    }
-    .conn-3d-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #1f343f;
-      color: #FAF8EE;
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      outline: none;
-    }
-    .conn-3d-pill-btn:hover {
-      background: var(--gold-accent);
-      color: #ffffff;
-      transform: scale(1.04);
-    }
-    .conn-3d-pill-btn i {
-      color: var(--gold-accent);
-      transition: color 0.2s ease;
-    }
-    .conn-3d-pill-btn:hover i {
-      color: #ffffff;
-    }
-    .conn-3d-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: #1f343f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .conn-3d-btn:hover {
-      background: #1f343f;
-      color: #FAF8EE;
-      transform: scale(1.08);
-    }
-    .conn-3d-btn.active {
-      background: var(--gold-accent);
-      color: #ffffff;
-    }
-
-    /* Bottom-Right "Drag to explore" Pill (Identical to Urban Skyline) */
-    .conn-3d-drag-hint {
-      position: absolute;
-      bottom: 18px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #334155;
-      pointer-events: none;
-      z-index: 12;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(70, 86, 101, 0.1);
-    }
-    .conn-3d-drag-hint i {
-      color: var(--gold-accent);
-      font-size: 0.88rem;
-    }
-
-    /* 3D PROJECTED PINS & TOOLTIPS LAYER */
-    .conn-pins-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 10;
-    }
-
-    /* Main Project Tower Pill (Dark Navy Capsule with Stem) */
-    .conn-map-tooltip.conn-tooltip-main {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1f343f;
-      color: #FAF8EE;
-      padding: 7px 18px 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold-accent);
-      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.35);
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 700;
-      pointer-events: auto;
-      cursor: pointer;
-      white-space: nowrap;
-      z-index: 25;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .conn-tooltip-main:hover {
-      transform: scale(1.08) translateY(-4px) !important;
-    }
-    .conn-tooltip-main .conn-pin-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--gold-accent);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-    }
-    .conn-tooltip-stem {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 8px solid #1f343f;
-    }
-
-    /* Landmark Map Pin: Circular Amber Pin (Urban Skyline Style) */
-    .conn-map-pin {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: auto;
-      cursor: pointer;
-      z-index: 18;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-    }
-    .conn-pin-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.45);
-      border: 2px solid #ffffff;
-      position: relative;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    }
-    .conn-map-pin:hover .conn-pin-circle {
-      transform: scale(1.18);
-      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.65);
-    }
-    /* Subtle Pin Stem */
-    .conn-pin-stem {
-      width: 2px;
-      height: 10px;
-      background: #d97706;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Dynamic Tooltip Pop-Up with Bouncy Spring Animation */
-    @keyframes pinPopBounce {
-      0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
-      60% { transform: translateX(-50%) scale(1.08); opacity: 1; }
-      100% { transform: translateX(-50%) scale(1); opacity: 1; }
-    }
-    .conn-pin-pop {
-      position: absolute;
-      bottom: calc(100% + 6px);
-      left: 50%;
-      transform: translateX(-50%) scale(0.85);
-      opacity: 0;
-      pointer-events: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1f343f;
-      color: #FAF8EE;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 119, 6, 0.5);
-      box-shadow: 0 8px 24px rgba(31, 52, 63, 0.35);
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .conn-pop-time {
-      background: #d97706;
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .conn-map-pin:hover .conn-pin-pop,
-    .conn-map-pin.pin-active .conn-pin-pop {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-      pointer-events: auto;
-      animation: pinPopBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .conn-map-pin.pin-active .conn-pin-circle {
-      transform: scale(1.24);
-      box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.38), 0 8px 22px rgba(217, 119, 6, 0.7);
-    }
-    .conn-map-pin.pin-active {
-      z-index: 30;
-    }
-
-    /* TWO-ROW LANDMARK NAVIGATION PILLS (Identical to Urban Skyline UI) */
-    .conn-pills-container {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: clamp(24px, 3vw, 36px);
-    }
-    .conn-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px 12px;
-      max-width: 1280px;
-    }
-    .conn-nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: #ffffff;
-      border: 1.5px solid rgba(70, 86, 101, 0.14);
-      border-radius: 999px;
-      padding: 8px 18px 8px 16px;
-      font-family: var(--font-body);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #1f343f;
-      box-shadow: 0 2px 8px rgba(70, 86, 101, 0.04);
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      outline: none;
-    }
-    .conn-nav-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-accent);
-      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.15);
-    }
-    .conn-nav-pill i {
-      color: var(--gold-accent);
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-    .conn-pill-time {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-      transition: all 0.2s ease;
-    }
-
-    /* Active Pill State: Dark Navy with Amber Time Badge (from Urban Skyline UI) */
-    .conn-nav-pill.active {
-      background: #1f343f;
-      color: #FAF8EE;
-      border-color: #1f343f;
-      box-shadow: 0 8px 24px rgba(31, 52, 63, 0.28);
-      transform: translateY(-2px);
-    }
-    .conn-nav-pill.active i {
-      color: var(--gold-accent);
-    }
-    .conn-nav-pill.active .conn-pill-time {
-      background: var(--gold-accent);
-      color: #ffffff;
-    }
-
-    /* Bottom Transit Bar (Sleek Regional Connectivity Card) */
-    .conn-transit-bar {
-      width: 100%;
-      max-width: 1200px;
-      background: #ffffff;
-      border: 1px solid rgba(70, 86, 101, 0.12);
-      border-radius: 999px;
-      padding: 16px 36px;
+    .conn-map-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(70, 86, 101, 0.05);
-      box-sizing: border-box;
+      grid-template-columns: minmax(340px, 0.88fr) 1.12fr;
+      gap: clamp(22px, 3vw, 36px);
+      align-items: stretch;
     }
-    .conn-transit-item {
+
+    /* Left Column: Stacked Accordion Cards */
+    .conn-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .conn-acc-card {
+      background: #ffffff;
+      border: 1px solid rgba(70, 86, 101, 0.15);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(31, 52, 63, 0.04);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .conn-acc-card.is-open {
+      border-color: rgba(94, 87, 27, 0.3);
+      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.06);
+    }
+    .conn-acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      outline: none;
+    }
+    .conn-acc-title-wrap {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-    .conn-transit-item:not(:last-child) {
-      border-right: 1px solid rgba(70, 86, 101, 0.12);
-      padding-right: 18px;
-    }
-    .conn-transit-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(217, 119, 6, 0.1);
-      color: var(--gold-accent);
-      display: flex;
+    .conn-acc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(94, 87, 27, 0.09);
+      color: #5e571b;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .conn-acc-card.is-open .conn-acc-icon {
+      background: rgba(94, 87, 27, 0.14);
+      color: #5e571b;
+    }
+    .conn-acc-title {
+      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: #1f343f;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .conn-acc-chevron {
+      color: #465665;
+      font-size: 0.76rem;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
       flex-shrink: 0;
     }
-    .conn-transit-info strong {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
+    .conn-acc-card.is-open .conn-acc-chevron {
+      transform: rotate(180deg);
+      color: #5e571b;
+    }
+    .conn-acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .conn-acc-card.is-open .conn-acc-body {
+      grid-template-rows: 1fr;
+    }
+    .conn-acc-body-inner {
+      overflow: hidden;
+    }
+    .conn-acc-rows {
+      padding: 14px 20px 18px;
+      border-top: 1px solid rgba(70, 86, 101, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .conn-acc-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .conn-row-name {
+      font-family: var(--font-body, 'Plus Jakarta Sans', 'Jost', sans-serif);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #465665;
+      line-height: 1.45;
+    }
+    .conn-row-dots {
+      flex: 1;
+      border-bottom: 1.5px dotted rgba(70, 86, 101, 0.26);
+      min-width: 24px;
+      transform: translateY(-3px);
+    }
+    .conn-row-dist {
+      font-family: var(--font-body, 'Plus Jakarta Sans', 'Jost', sans-serif);
+      font-size: 0.86rem;
       font-weight: 700;
       color: #1f343f;
-    }
-    .conn-transit-info span {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 1px;
+      white-space: nowrap;
     }
 
-    @media (max-width: 1024px) {
-      .conn-transit-bar {
-        border-radius: 20px;
-        grid-template-columns: 1fr 1fr;
-        padding: 20px 24px;
+    /* Right Column: Interactive Map Card + Floating Overlay */
+    .conn-map-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(70, 86, 101, 0.16);
+      box-shadow: 0 12px 32px rgba(31, 52, 63, 0.08);
+      background: #e8e4d8;
+    }
+    .conn-map-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border: 0;
+      display: block;
+    }
+    .conn-map-float-card {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 5;
+      background: #ffffff;
+      border: 1px solid rgba(70, 86, 101, 0.14);
+      border-radius: 10px;
+      padding: 14px 18px 16px;
+      box-shadow: 0 10px 28px rgba(31, 52, 63, 0.14);
+      max-width: 265px;
+    }
+    .conn-map-card-title {
+      font-family: var(--font-body, 'Plus Jakarta Sans', 'Jost', sans-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1f343f;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .conn-map-card-addr {
+      font-family: var(--font-body, 'Plus Jakarta Sans', 'Jost', sans-serif);
+      font-size: 0.76rem;
+      color: #64748b;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .conn-map-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #1f343f;
+      color: #FAF8EE;
+      font-family: var(--font-body, 'Plus Jakarta Sans', 'Jost', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.22s ease, transform 0.2s ease;
+    }
+    .conn-map-open-btn:hover {
+      background: #5e571b;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 960px) {
+      .conn-map-grid {
+        grid-template-columns: 1fr;
       }
-      .conn-transit-item:nth-child(2) {
-        border-right: none;
+      .conn-map-card,
+      .conn-map-card iframe {
+        min-height: 400px;
       }
     }
-    @media (max-width: 640px) {
-      .conn-visual-stage {
-        height: 420px;
-        border-radius: 20px;
+    @media (max-width: 540px) {
+      .conn-acc-trigger {
+        padding: 14px 16px;
       }
-      .conn-pills-row {
-        gap: 8px;
+      .conn-acc-rows {
+        padding: 12px 16px 16px;
       }
-      .conn-nav-pill {
-        padding: 6px 14px;
-        font-size: 0.8rem;
+      .conn-row-name {
+        font-size: 0.84rem;
       }
-      .conn-transit-bar {
-        grid-template-columns: 1fr;
-        padding: 18px;
+      .conn-row-dist {
+        font-size: 0.82rem;
       }
-      .conn-transit-item:not(:last-child) {
-        border-right: none;
-        border-bottom: 1px solid rgba(70, 86, 101, 0.1);
-        padding-bottom: 12px;
-        padding-right: 0;
+      .conn-map-card,
+      .conn-map-card iframe {
+        min-height: 340px;
+      }
+      .conn-map-float-card {
+        top: 12px;
+        left: 12px;
+        padding: 12px 14px;
+        max-width: calc(100% - 24px);
       }
     }
 
@@ -3774,6 +3499,113 @@
         transition-duration: 0.01s !important;
       }
     }
+
+    /* ===================================================================== */
+    /* UNIFIED WEBSITE COLOR SYSTEM (MATCHING INDEX.HTML OFFICIAL PALETTE)   */
+    /* Background: #FAF8EE | Titles: #1f343f | Subtitles: #5e571b | Body: #465665 */
+    /* ===================================================================== */
+    :root {
+      --brand-bg: #FAF8EE;
+      --brand-title: #1f343f;
+      --brand-subtitle: #5e571b;
+      --brand-content: #465665;
+    }
+
+    /* 1. Uniform Website Background Color Across All Sections */
+    body,
+    .residential-overview-sec,
+    .highlights-sec,
+    .coverflow-section,
+    .amen-track,
+    .amen-sticky,
+    .fp-sec,
+    .conn-map-sec,
+    .enquiry-sec {
+      background: #FAF8EE !important;
+      background-color: #FAF8EE !important;
+      background-image: none !important;
+    }
+
+    .highlights-sec {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      border-top: 1px solid rgba(70, 86, 101, 0.12) !important;
+      border-bottom: none !important;
+    }
+
+    .highlights-parallax-layer,
+    .coverflow-section::before,
+    .amen-sticky::before {
+      display: none !important;
+    }
+
+    .highlight-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(70, 86, 101, 0.14) !important;
+      box-shadow: 0 8px 24px rgba(31, 52, 63, 0.06) !important;
+    }
+
+    .highlight-card:hover {
+      box-shadow: 0 16px 36px rgba(31, 52, 63, 0.1) !important;
+    }
+
+    .highlight-num-badge {
+      background: rgba(94, 87, 27, 0.1) !important;
+      color: #5e571b !important;
+      box-shadow: none !important;
+    }
+
+    /* 2. All Section & Card Titles in Same Color (#1f343f) */
+    .residential-overview-sec h2,
+    .highlights-headline,
+    .highlight-title,
+    .coverflow-title,
+    .amen-title,
+    .fp-header-left .fp-headline,
+    .fp-header-left .fp-headline em,
+    .conn-map-headline,
+    .conn-acc-title,
+    .conn-map-card-title,
+    .conn-row-dist,
+    .enquiry-title {
+      color: #1f343f !important;
+      -webkit-text-fill-color: #1f343f !important;
+      background: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    /* 3. All Subtitles / Eyebrows in Same Color (#5e571b) */
+    .residential-overview-sec .overview-eyebrow,
+    .highlights-eyebrow,
+    .coverflow-tag,
+    .amen-top-meta,
+    .amen-top-meta .amen-brand-tag,
+    .amen-top-meta .amen-brand-tag span,
+    .fp-header-left .fp-eyebrow,
+    .conn-map-eyebrow,
+    .enquiry-eyebrow {
+      color: #5e571b !important;
+    }
+
+    /* 4. All Content / Body Descriptions in Same Color (#465665) */
+    .residential-overview-sec p,
+    .residential-overview-sec .overview-stat-label,
+    .highlights-lead,
+    .highlight-desc,
+    .coverflow-desc,
+    .amen-caption,
+    .fp-header-left .fp-lead,
+    .conn-row-name,
+    .conn-map-card-addr,
+    .enquiry-sub {
+      color: #465665 !important;
+      text-shadow: none !important;
+    }
+
+    .highlights-lead {
+      opacity: 1 !important;
+    }
   </style>
   <!-- Three.js Library for 3D Building Turning Animation -->
   <script src="assets/three.min.js"></script>
@@ -3958,27 +3790,27 @@
     <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 max(20px, 4vw);">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center;">
         <div>
-          <span style="font-family: 'Jost', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #b45309; display: inline-block; margin-bottom: 12px;">01 &mdash; Project Overview</span>
-          <h2 style="font-family: 'Nanum Myeongjo', Georgia, serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: #1f343f; line-height: 1.2; margin-bottom: 20px;">
+          <span class="overview-eyebrow" style="font-family: 'Plus Jakarta Sans', 'Jost', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #5e571b; display: inline-block; margin-bottom: 12px;">Project Overview</span>
+          <h2 style="font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif; font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 600; color: #1f343f; line-height: 1.15; margin-bottom: 20px;">
             Step into your private sanctuary of timeless freedom
           </h2>
           <p style="font-size: 1.02rem; line-height: 1.75; color: #465665; margin-bottom: 16px;">
             A private sanctuary set within an exclusive 25-acre secured gated estate in Baner, Pune. Each triplex villa is crafted with double-height cathedral living salons, imported travertine stone façades, an en-suite plunge pool on the sun patio, and a private hydraulic elevator connecting all floors.
           </p>
-          <p style="font-size: 0.96rem; line-height: 1.75; color: #7b8791; margin-bottom: 28px;">
+          <p style="font-size: 0.96rem; line-height: 1.75; color: #465665; margin-bottom: 28px;">
             Surrounded by dense botanical landscaping, each homeowner enjoys complete privacy with zero common walls while retaining immediate access to the 5-star concierge clubhouse, tennis pavilion, and temperature-controlled swimming pool.
           </p>
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(70, 86, 101, 0.15); padding-top: 20px;">
             <div>
-              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Configuration</div>
+              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Configuration</div>
               <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">4 BHK Luxury Villas</div>
             </div>
             <div>
-              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Location</div>
+              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Location</div>
               <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">Baner, Pune</div>
             </div>
             <div>
-              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #7b8791; font-weight: 600;">Possession</div>
+              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Possession</div>
               <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">March 2026 / Ready</div>
             </div>
           </div>
@@ -3993,71 +3825,78 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 2. PROJECT FEATURES & ARCHITECTURAL HIGHLIGHTS (VJ-STYLE)              -->
+  <!-- 2. PROJECT HIGHLIGHTS — PINNED HORIZONTAL STACKING NUMBERS (1 TO 5)   -->
   <!-- ===================================================================== -->
   <section class="highlights-sec" id="highlightsSection">
-    <!-- Parallax Scrolling Background Layer -->
-    <div class="highlights-parallax-layer">
-      <img src="assets/amenity-clubhouse.jpg" alt="Palm Crest Villas Highlights Architecture" class="highlights-parallax-img" id="highlightsParallaxImg" loading="lazy">
-    </div>
+    <div class="hl-stack-sticky" id="hlStackSticky">
 
-    <div class="highlights-container">
-
-      <div class="highlights-header">
-        <h2 class="highlights-headline">HIGHLIGHTS</h2>
-        <p class="highlights-lead">
-          Showcasing The Key Pillars &amp; Architectural Features of Palm Crest Villas
-        </p>
+      <div class="hl-stack-top">
+        <div>
+          <span class="hl-stack-eyebrow">Project Highlights</span>
+          <h2 class="hl-stack-heading">Key Highlights</h2>
+        </div>
+        <div class="hl-stack-progress" aria-live="polite">
+          <span><span class="hl-step-cur" id="hlStepCur">01</span> / 05</span>
+          <span class="hl-progress-track"><span class="hl-progress-fill" id="hlStepBar"></span></span>
+        </div>
       </div>
 
-      <div class="highlights-grid">
+      <div class="hl-deck-outer">
+        <div class="hl-deck-stage" id="hlDeckStage">
 
-        <!-- Card 1 (Slides smoothly from Left) -->
-        <div class="highlight-card hl-from-left">
-          <div class="highlight-num-badge">1</div>
-          <h3 class="highlight-title">Design-led, Mediterranean Courtyard Architecture</h3>
-          <p class="highlight-desc">
-            Sprawling 4 BHK standalone villas featuring double-height living halls, internal private landscaped courtyards, and natural bioclimatic cooling.
-          </p>
+          <article class="hl-panel" data-step="0">
+            <div class="hl-panel-inner">
+              <div class="hl-big-num">1</div>
+              <div class="hl-copy-box">
+                <h3 class="hl-panel-title" data-text="Courtyard Villas">Courtyard Villas</h3>
+                <p class="hl-panel-desc">4 BHK standalone homes with double-height living and private lawns.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hl-panel" data-step="1">
+            <div class="hl-panel-inner">
+              <div class="hl-big-num">2</div>
+              <div class="hl-copy-box">
+                <h3 class="hl-panel-title" data-text="Freehold Land Equity">Freehold Land Equity</h3>
+                <p class="hl-panel-desc">Rare villa land share in prime Baner with lasting capital growth.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hl-panel" data-step="2">
+            <div class="hl-panel-inner">
+              <div class="hl-big-num">3</div>
+              <div class="hl-copy-box">
+                <h3 class="hl-panel-title" data-text="Private Plunge Pool">Private Plunge Pool</h3>
+                <p class="hl-panel-desc">Heated patio plunge pool and sunken garden terrace for quiet evenings.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hl-panel" data-step="3">
+            <div class="hl-panel-inner">
+              <div class="hl-big-num">4</div>
+              <div class="hl-copy-box">
+                <h3 class="hl-panel-title" data-text="Private Villa Elevator">Private Villa Elevator</h3>
+                <p class="hl-panel-desc">In-home hydraulic lift connecting all levels with 3-car portico.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hl-panel" data-step="4">
+            <div class="hl-panel-inner">
+              <div class="hl-big-num">5</div>
+              <div class="hl-copy-box">
+                <h3 class="hl-panel-title" data-text="25-Acre Gated Estate">25-Acre Gated Estate</h3>
+                <p class="hl-panel-desc">24/7 perimeter security, grand clubhouse, and MahaRERA compliance.</p>
+              </div>
+            </div>
+          </article>
+
         </div>
-
-        <!-- Card 2 (Slides smoothly from Center) -->
-        <div class="highlight-card hl-from-center">
-          <div class="highlight-num-badge">2</div>
-          <h3 class="highlight-title">Higher Land Share With High Capital Appreciation</h3>
-          <p class="highlight-desc">
-            Rare freehold villa ownership in prime Baner, providing benchmark institutional land equity, independent plot boundaries, and high long-term appreciation.
-          </p>
-        </div>
-
-        <!-- Card 3 (Slides smoothly from Right) -->
-        <div class="highlight-card hl-from-right">
-          <div class="highlight-num-badge">3</div>
-          <h3 class="highlight-title">Private Plunge Pool &amp; Sunken Garden Terraces</h3>
-          <p class="highlight-desc">
-            Exclusive temperature-controlled plunge pool, sun deck loungers, and private timber barbecue patio nestled in dense landscaped flora.
-          </p>
-        </div>
-
-        <!-- Card 4 (Slides smoothly from Left) -->
-        <div class="highlight-card hl-from-left">
-          <div class="highlight-num-badge">4</div>
-          <h3 class="highlight-title">Bespoke Hydraulic Elevators &amp; Multi-Car Portico</h3>
-          <p class="highlight-desc">
-            Individual private hydraulic elevator connecting all villa tiers, accompanied by private covered parking ports accommodating 3 luxury SUVs.
-          </p>
-        </div>
-
-        <!-- Card 5 (Slides smoothly from Right) -->
-        <div class="highlight-card hl-from-right">
-          <div class="highlight-num-badge">5</div>
-          <h3 class="highlight-title">Secured 25-Acre Gated Estate &amp; MahaRERA Escrow</h3>
-          <p class="highlight-desc">
-            Perimeter infrared security, 24/7 private concierge, 45,000 sq. ft. club resort, 30-year forensic title report, and statutory MahaRERA escrow safeguards.
-          </p>
-        </div>
-
       </div>
+
     </div>
   </section>
 
@@ -4187,7 +4026,7 @@
 
       <!-- Left-Aligned Header (Title & Subtitle) -->
       <div class="fp-header-left">
-        <div class="fp-eyebrow"><span class="fp-dash"></span> <b>07</b> &mdash; Master &amp; Floor Plan</div>
+        <div class="fp-eyebrow">Master &amp; Floor Plan</div>
         <h2 class="fp-headline">Layouts Designed for <em>Luxury Living</em></h2>
         <p class="fp-lead">
           Explore thoughtfully planned layouts where refined design, effortless functionality and timeless luxury come together to shape every square foot with purpose.
@@ -4352,218 +4191,188 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 8. 3D LOCATION & CONNECTIVITY SHOWCASE (URBAN SKYLINE STYLE)          -->
+  <!-- 8. CONNECTIVITY AND MAP (ACCORDION + INTERACTIVE MAP)                 -->
   <!-- ===================================================================== -->
-  <section class="conn-3d-sec" id="connectivitySection">
-    <div class="conn-3d-container">
-      
-      <!-- Section Header (Centered Minimalist Style) -->
-      <div class="conn-header-center">
-        <div class="conn-eyebrow">
-          <span class="conn-eyebrow-line"></span> Location &amp; Connectivity <span class="conn-eyebrow-line"></span>
-        </div>
-        <h2 class="conn-headline">
-          Everything Connected.<br>Everything <span class="conn-gold-italic">Within Reach.</span>
-        </h2>
-        <p class="conn-lead">
-          Enjoy seamless connectivity to Balewadi High Street, Hinjewadi IT Park, premier schools, and the Mumbai-Pune Expressway.
-        </p>
+  <section class="conn-map-sec" id="connectivitySection">
+    <div class="conn-map-container">
+
+      <!-- Left-Aligned Editorial Header -->
+      <div class="conn-map-header">
+        <span class="conn-map-eyebrow">Connectivity and Map</span>
+        <h2 class="conn-map-headline">At the Heart of<br>Baner &amp; Balewadi</h2>
       </div>
 
-      <!-- Full-Width 3D Visual Map Hero Stage -->
-      <div class="conn-visual-stage" id="conn3dStage">
-        <canvas id="conn3dCanvas"></canvas>
+      <!-- Two-Column Split: Accordion Cards (Left) + Map with Floating Card (Right) -->
+      <div class="conn-map-grid">
 
+        <!-- Left Column: Accordion Cards -->
+        <div class="conn-acc-list">
 
-
-        <!-- HTML Layer for 3D Projected Floating Pins & Dynamic Tooltips -->
-        <div class="conn-pins-layer" id="connPinsLayer">
-          <!-- Main Project Tower Badge (Identical to Urban Skyline Ravet Badge) -->
-          <div class="conn-map-tooltip conn-tooltip-main" id="pin-project" data-target="project">
-            <div class="conn-pin-badge"><i class="fa-solid fa-building"></i></div>
-            <span class="conn-tooltip-title">Palm Crest Villas</span>
-            <div class="conn-tooltip-stem"></div>
-          </div>
-
-          <!-- Surrounding Landmarks (Circular Amber Pins with Hover/Active Tooltips) -->
-          <div class="conn-map-pin" id="pin-sbpatil" data-target="sbpatil">
-            <div class="conn-pin-circle"><i class="fa-solid fa-school"></i></div>
-            <div class="conn-pin-pop">
-              <span>S B Patil Public School</span>
-              <span class="conn-pop-time">3 Mins</span>
+          <!-- 1. Key Landmarks (Expanded by default) -->
+          <div class="conn-acc-card is-open">
+            <button type="button" class="conn-acc-trigger" aria-expanded="true" onclick="toggleConnAcc(this)">
+              <span class="conn-acc-title-wrap">
+                <span class="conn-acc-icon"><i class="fa-solid fa-road"></i></span>
+                <span class="conn-acc-title">Key Landmarks</span>
+              </span>
+              <i class="fa-solid fa-chevron-down conn-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="conn-acc-body">
+              <div class="conn-acc-body-inner">
+                <div class="conn-acc-rows">
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Mumbai&ndash;Pune Express Highway</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">4.5 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Balewadi High Street</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">1.5 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Proposed Baner Metro Station</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">2.2 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Rajiv Gandhi IT Park, Hinjewadi</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">7.5 km</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="conn-pin-stem"></div>
           </div>
 
-          <div class="conn-map-pin" id="pin-citypride" data-target="citypride">
-            <div class="conn-pin-circle"><i class="fa-solid fa-graduation-cap"></i></div>
-            <div class="conn-pin-pop">
-              <span>City Pride School</span>
-              <span class="conn-pop-time">3 Mins</span>
+          <!-- 2. School (Expanded by default) -->
+          <div class="conn-acc-card is-open">
+            <button type="button" class="conn-acc-trigger" aria-expanded="true" onclick="toggleConnAcc(this)">
+              <span class="conn-acc-title-wrap">
+                <span class="conn-acc-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="conn-acc-title">School</span>
+              </span>
+              <i class="fa-solid fa-chevron-down conn-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="conn-acc-body">
+              <div class="conn-acc-body-inner">
+                <div class="conn-acc-rows">
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">The Orchid School, Baner</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">2.0 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Vibgyor High School, Balewadi</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">2.8 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Podar International School</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">4.0 km</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="conn-pin-stem"></div>
           </div>
 
-          <div class="conn-map-pin" id="pin-expressway" data-target="expressway">
-            <div class="conn-pin-circle"><i class="fa-solid fa-route"></i></div>
-            <div class="conn-pin-pop">
-              <span>Express Highway</span>
-              <span class="conn-pop-time">3 Mins</span>
+          <!-- 3. Hospital (Collapsed by default) -->
+          <div class="conn-acc-card">
+            <button type="button" class="conn-acc-trigger" aria-expanded="false" onclick="toggleConnAcc(this)">
+              <span class="conn-acc-title-wrap">
+                <span class="conn-acc-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                <span class="conn-acc-title">Hospital</span>
+              </span>
+              <i class="fa-solid fa-chevron-down conn-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="conn-acc-body">
+              <div class="conn-acc-body-inner">
+                <div class="conn-acc-rows">
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Jupiter Hospital, Baner</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">3.0 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Manipal Hospital, Baner</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">2.4 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Aditya Birla Memorial Hospital</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">8.5 km</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="conn-pin-stem"></div>
           </div>
 
-          <div class="conn-map-pin" id="pin-mukaichowk" data-target="mukaichowk">
-            <div class="conn-pin-circle"><i class="fa-solid fa-diamond-turn-right"></i></div>
-            <div class="conn-pin-pop">
-              <span>Mukai Chowk</span>
-              <span class="conn-pop-time">3 Mins</span>
+          <!-- 4. Mall (Collapsed by default) -->
+          <div class="conn-acc-card">
+            <button type="button" class="conn-acc-trigger" aria-expanded="false" onclick="toggleConnAcc(this)">
+              <span class="conn-acc-title-wrap">
+                <span class="conn-acc-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+                <span class="conn-acc-title">Mall</span>
+              </span>
+              <i class="fa-solid fa-chevron-down conn-acc-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="conn-acc-body">
+              <div class="conn-acc-body-inner">
+                <div class="conn-acc-rows">
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Westend Mall, Aundh</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">5.5 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">Phoenix Mall of the Millennium</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">6.8 km</span>
+                  </div>
+                  <div class="conn-acc-row">
+                    <span class="conn-row-name">D-Mart, Baner</span>
+                    <span class="conn-row-dots" aria-hidden="true"></span>
+                    <span class="conn-row-dist">2.1 km</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="conn-pin-stem"></div>
           </div>
 
-          <div class="conn-map-pin" id="pin-dypatil" data-target="dypatil">
-            <div class="conn-pin-circle"><i class="fa-solid fa-building-columns"></i></div>
-            <div class="conn-pin-pop">
-              <span>D Y Patil University</span>
-              <span class="conn-pop-time">5 Mins</span>
-            </div>
-            <div class="conn-pin-stem"></div>
-          </div>
-
-          <div class="conn-map-pin" id="pin-dmart" data-target="dmart">
-            <div class="conn-pin-circle"><i class="fa-solid fa-cart-shopping"></i></div>
-            <div class="conn-pin-pop">
-              <span>D-Mart / Reliance Mart</span>
-              <span class="conn-pop-time">5 Mins</span>
-            </div>
-            <div class="conn-pin-stem"></div>
-          </div>
-
-          <div class="conn-map-pin" id="pin-hospital" data-target="hospital">
-            <div class="conn-pin-circle"><i class="fa-solid fa-hospital"></i></div>
-            <div class="conn-pin-pop">
-              <span>Aditya Birla Hospital</span>
-              <span class="conn-pop-time">10 Mins</span>
-            </div>
-            <div class="conn-pin-stem"></div>
-          </div>
-
-          <div class="conn-map-pin" id="pin-hinjewadi" data-target="hinjewadi">
-            <div class="conn-pin-circle"><i class="fa-solid fa-laptop-code"></i></div>
-            <div class="conn-pin-pop">
-              <span>Hinjewadi IT Park</span>
-              <span class="conn-pop-time">15 Mins</span>
-            </div>
-            <div class="conn-pin-stem"></div>
-          </div>
-
-          <div class="conn-map-pin" id="pin-park" data-target="park">
-            <div class="conn-pin-circle"><i class="fa-solid fa-tree"></i></div>
-            <div class="conn-pin-pop">
-              <span>Bhakti-Shakti Park</span>
-              <span class="conn-pop-time">10 Mins</span>
-            </div>
-            <div class="conn-pin-stem"></div>
-          </div>
         </div>
 
+        <!-- Right Column: Interactive Map with Floating Address Overlay -->
+        <div class="conn-map-card">
+          <div class="conn-map-float-card">
+            <div class="conn-map-card-title">Palm Crest Villas</div>
+            <div class="conn-map-card-addr">Baner&ndash;Balewadi Corridor, Baner, Pune</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Baner,+Pune,+Maharashtra" target="_blank" rel="noopener noreferrer" class="conn-map-open-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              Open in Maps
+            </a>
+          </div>
+          <iframe
+            src="https://www.google.com/maps?q=Baner,+Pune,+Maharashtra&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            title="Palm Crest Villas Connectivity Map"></iframe>
+        </div>
 
       </div>
-
-      <!-- Quick-Access Landmark Pills (Two Clean Centered Rows Matching Urban Skyline UI) -->
-      <div class="conn-pills-container">
-        <!-- Row 1: 6 Pills -->
-        <div class="conn-pills-row">
-          <button class="conn-nav-pill active" data-target="sbpatil" type="button">
-            <i class="fa-solid fa-school"></i>
-            <span class="conn-pill-label">Balewadi High Street</span>
-            <span class="conn-pill-time">4 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="citypride" type="button">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span class="conn-pill-label">The Orchid School</span>
-            <span class="conn-pill-time">6 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="expressway" type="button">
-            <i class="fa-solid fa-route"></i>
-            <span class="conn-pill-label">Express Highway</span>
-            <span class="conn-pill-time">3 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="mukaichowk" type="button">
-            <i class="fa-solid fa-diamond-turn-right"></i>
-            <span class="conn-pill-label">Jupiter Hospital</span>
-            <span class="conn-pill-time">8 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="dypatil" type="button">
-            <i class="fa-solid fa-building-columns"></i>
-            <span class="conn-pill-label">Westend Mall Aundh</span>
-            <span class="conn-pill-time">10 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="dmart" type="button">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span class="conn-pill-label">D-Mart / Reliance Mart</span>
-            <span class="conn-pill-time">5 Mins</span>
-          </button>
-        </div>
-
-        <!-- Row 2: 3 Pills -->
-        <div class="conn-pills-row conn-pills-row-sub">
-          <button class="conn-nav-pill" data-target="hospital" type="button">
-            <i class="fa-solid fa-hospital"></i>
-            <span class="conn-pill-label">Aditya Birla Hospital</span>
-            <span class="conn-pill-time">10 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="hinjewadi" type="button">
-            <i class="fa-solid fa-laptop-code"></i>
-            <span class="conn-pill-label">Hinjewadi IT Corridor</span>
-            <span class="conn-pill-time">12 Mins</span>
-          </button>
-          <button class="conn-nav-pill" data-target="park" type="button">
-            <i class="fa-solid fa-tree"></i>
-            <span class="conn-pill-label">Bhakti-Shakti Park</span>
-            <span class="conn-pill-time">10 Mins</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom Regional Transit Bar -->
-      <div class="conn-transit-bar">
-        <div class="conn-transit-item">
-          <div class="conn-transit-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div class="conn-transit-info">
-            <strong>Balewadi High Street</strong>
-            <span>1.5 km (4 Mins)</span>
-          </div>
-        </div>
-
-        <div class="conn-transit-item">
-          <div class="conn-transit-icon"><i class="fa-solid fa-plane-departure"></i></div>
-          <div class="conn-transit-info">
-            <strong>Pune Airport</strong>
-            <span>18 km (35 Mins)</span>
-          </div>
-        </div>
-
-        <div class="conn-transit-item">
-          <div class="conn-transit-icon"><i class="fa-solid fa-train"></i></div>
-          <div class="conn-transit-info">
-            <strong>Pune University Circle</strong>
-            <span>8 km (15 Mins)</span>
-          </div>
-        </div>
-
-        <div class="conn-transit-item">
-          <div class="conn-transit-icon"><i class="fa-solid fa-road"></i></div>
-          <div class="conn-transit-info">
-            <strong>Mumbai-Pune Expressway</strong>
-            <span>5 km (7 Mins)</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
+  <script>
+    function toggleConnAcc(btn) {
+      var card = btn.closest('.conn-acc-card');
+      if (!card) return;
+      var willOpen = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+  </script>
 
   <!-- ===================================================================== -->
   <!-- 09 — ENQUIRY & CONTACT SECTION (MATCHING REFERENCE UI)                 -->
@@ -4591,30 +4400,30 @@
     }
 
     .enquiry-eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 4px;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #6b7a86;
+      color: #5e571b;
       margin-bottom: 14px;
       font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
     }
 
     .enquiry-title {
       font-family: var(--font-heading, 'Nanum Myeongjo', Georgia, serif);
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      font-weight: 500;
-      line-height: 1.2;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
       color: #1f343f;
       margin: 0 0 16px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .enquiry-sub {
       font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: clamp(0.9rem, 1.1vw, 1rem);
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
       line-height: 1.7;
-      color: #6b7a86;
+      color: #465665;
       margin: 0;
       max-width: 560px;
     }
@@ -6510,57 +6319,105 @@
     })();
   </script>
 
-  <!-- Highlights Section Parallax & Scroll Entrance Script -->
+  <!-- Highlights Section Pinned Horizontal Stacking + Letter-by-Letter Scroll Reveal -->
   <script>
-    (function() {
-      // 1. Intersection Observer for Smooth Card Entrances (Left & Right)
-      const hlCards = document.querySelectorAll('#highlightsSection .highlight-card');
-      if ('IntersectionObserver' in window && hlCards.length > 0) {
-        const hlObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+    (function initHighlightsStack() {
+      const section = document.getElementById('highlightsSection');
+      const stage = document.getElementById('hlDeckStage');
+      const stepCurEl = document.getElementById('hlStepCur');
+      const stepBarEl = document.getElementById('hlStepBar');
+      if (!section || !stage) return;
+
+      const panels = Array.from(stage.querySelectorAll('.hl-panel'));
+      const total = panels.length;
+      if (!total) return;
+
+      // Split each highlight title into staggered letters (preserving word boundaries)
+      panels.forEach(panel => {
+        const titleEl = panel.querySelector('.hl-panel-title');
+        if (!titleEl) return;
+        const text = titleEl.getAttribute('data-text') || titleEl.textContent.trim();
+        titleEl.setAttribute('aria-label', text);
+        let idx = 0;
+        titleEl.innerHTML = text.split(' ').map(word => {
+          const chars = Array.from(word).map(ch => {
+            const delay = (idx++ * 0.024).toFixed(3);
+            return `<span class="hl-ch" aria-hidden="true" style="--d:${delay}s">${ch}</span>`;
+          }).join('');
+          return `<span class="hl-word">${chars}</span>`;
+        }).join(' ');
+      });
+
+      const START_HOLD = 0.06;
+      const END_HOLD = 0.90;
+      const STEP_SPAN = (END_HOLD - START_HOLD) / Math.max(1, total - 1);
+
+      function getSpinePx(stageW) {
+        if (window.innerWidth <= 768) {
+          return Math.max(32, Math.min(44, stageW * 0.105));
+        }
+        return Math.max(58, Math.min(84, stageW * 0.068));
+      }
+
+      // Click any peeking spine to scroll smoothly directly to that highlight
+      panels.forEach((panel, i) => {
+        panel.addEventListener('click', () => {
+          const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+          const targetP = i === 0 ? 0.03 : Math.min(0.95, START_HOLD + i * STEP_SPAN + 0.01);
+          const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: sectionTop + targetP * travel, behavior: 'smooth' });
+        });
+      });
+
+      let ticking = false;
+      function syncStack() {
+        const rect = section.getBoundingClientRect();
+        const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+        const p = Math.max(0, Math.min(1, -rect.top / travel));
+        const stageW = stage.clientWidth || window.innerWidth;
+        const spinePx = getSpinePx(stageW);
+
+        let activeStep = 0;
+
+        panels.forEach((panel, i) => {
+          if (i === 0) {
+            panel.style.transform = 'translate3d(0px, 0, 0)';
+            if (rect.top < window.innerHeight * 0.85) {
+              panel.classList.add('is-revealed');
             }
-          });
-        }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
+            return;
+          }
+
+          const segStart = START_HOLD + (i - 1) * STEP_SPAN;
+          const segEnd = segStart + STEP_SPAN;
+          const rawT = Math.max(0, Math.min(1, (p - segStart) / (segEnd - segStart)));
+          const eased = 1 - Math.pow(1 - rawT, 3);
+          const restX = i * spinePx;
+          const curX = stageW + (restX - stageW) * eased;
+
+          panel.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+
+          if (rawT >= 0.45) {
+            panel.classList.add('is-revealed');
+            activeStep = i;
+          } else if (rawT < 0.2) {
+            panel.classList.remove('is-revealed');
+          }
         });
 
-        hlCards.forEach(card => hlObserver.observe(card));
-      } else {
-        hlCards.forEach(c => c.classList.add('is-visible'));
+        if (stepCurEl) stepCurEl.textContent = '0' + (activeStep + 1);
+        if (stepBarEl) stepBarEl.style.width = (((activeStep + 1) / total) * 100) + '%';
+        ticking = false;
       }
 
-      // 2. Smooth Parallax Scrolling for Background Image over this Specific Section
-      const hlSec = document.getElementById('highlightsSection');
-      const hlBg = document.getElementById('highlightsParallaxImg');
-      if (hlSec && hlBg) {
-        let ticking = false;
-        function updateHlParallax() {
-          const rect = hlSec.getBoundingClientRect();
-          const winHeight = window.innerHeight;
-          // Calculate when section is entering or inside the viewport
-          if (rect.top <= winHeight && rect.bottom >= 0) {
-            const progress = (winHeight - rect.top) / (winHeight + rect.height);
-            // Translate background image up/down smoothly (-50px to +50px)
-            const moveY = (progress - 0.5) * 100;
-            hlBg.style.transform = `translate3d(0, ${moveY.toFixed(1)}px, 0) scale(1.08)`;
-          }
-          ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncStack);
         }
-
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            window.requestAnimationFrame(updateHlParallax);
-            ticking = true;
-          }
-        }, { passive: true });
-
-        // Trigger on load
-        updateHlParallax();
-      }
+      }, { passive: true });
+      window.addEventListener('resize', syncStack, { passive: true });
+      syncStack();
     })();
 
     // Project Enquiry Form Handler

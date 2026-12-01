@@ -1510,20 +1510,19 @@
     #blogEditorialSection {
       background-color: #FAF8EE;
       position: relative;
-      height: 200vh; /* recalculated by JS */
+      height: auto;
       margin: 0;
-      padding: 0;
+      padding: 84px 0 40px;
     }
 
     .blog-pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
+      position: relative;
+      height: auto;
+      overflow: visible;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: 96px 0 22px 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
@@ -1648,9 +1647,8 @@
       max-width: 1232px;
       width: calc(100% - 48px);
       margin: 0 auto;
-      padding: 4px 0 6px;
-      flex: 1 1 0;
-      min-height: 0;
+      padding: 8px 0 12px;
+      flex: none;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
@@ -1667,8 +1665,7 @@
 
     .blog-card-item {
       flex: 0 0 min(370px, 82vw);
-      height: 100%;
-      min-height: 0;
+      height: auto;
       text-decoration: none;
       color: inherit;
       display: flex;
@@ -1679,8 +1676,9 @@
 
     .blog-card-media {
       position: relative;
-      flex: 1 1 0;
-      min-height: 180px;
+      width: 100%;
+      height: clamp(250px, 38vh, 330px);
+      flex: none;
       border-radius: 26px;
       overflow: hidden;
       background: #e2e8f0;
@@ -5280,22 +5278,61 @@
         }
       }, true);
     })();
-    /* Pinned scroll: vertical scroll drives horizontal card movement */
-    function updateBlogPinScroll() {
-      const sec = document.getElementById('blogEditorialSection');
+    /* Hover-scoped horizontal wheel slider:
+       - Inside the blog cards carousel (#blogCarouselTrack): wheel scrolls cards horizontally
+       - Outside the carousel (left/right page margins or header area): normal page scroll goes straight to next/previous section */
+    (function initBlogHoverWheelSlider() {
       const track = document.getElementById('blogCarouselTrack');
-      if (!sec || !track) return;
-      const maxX = Math.max(0, track.scrollWidth - track.clientWidth);
-      sec.style.height = (window.innerHeight + maxX) + 'px';
-      const rect = sec.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, maxX)));
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = maxX * progress;
-    }
-    window.addEventListener('scroll', updateBlogPinScroll, { passive: true });
-    window.addEventListener('resize', updateBlogPinScroll, { passive: true });
-    window.addEventListener('load', updateBlogPinScroll);
-    updateBlogPinScroll();
+      if (!track) return;
+
+      let targetScrollLeft = track.scrollLeft;
+      let rafId = null;
+
+      function stepHorizontalScroll() {
+        const diff = targetScrollLeft - track.scrollLeft;
+        if (Math.abs(diff) < 0.6) {
+          track.scrollLeft = targetScrollLeft;
+          rafId = null;
+          return;
+        }
+        track.scrollLeft += diff * 0.16;
+        rafId = requestAnimationFrame(stepHorizontalScroll);
+      }
+
+      track.addEventListener('wheel', (e) => {
+        const maxX = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxX <= 0) return;
+
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (delta === 0) return;
+
+        const atStart = track.scrollLeft <= 1;
+        const atEnd = track.scrollLeft >= maxX - 1;
+
+        // Release smoothly to normal vertical scroll at carousel edges
+        if ((delta < 0 && atStart) || (delta > 0 && atEnd)) {
+          return;
+        }
+
+        e.preventDefault();
+        if (rafId === null) {
+          targetScrollLeft = track.scrollLeft;
+        }
+        targetScrollLeft = Math.max(0, Math.min(maxX, targetScrollLeft + delta * 1.4));
+        track.style.scrollBehavior = 'auto';
+        if (rafId === null) {
+          rafId = requestAnimationFrame(stepHorizontalScroll);
+        }
+      }, { passive: false });
+
+      track.addEventListener('mousedown', () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        targetScrollLeft = track.scrollLeft;
+      });
+    })();
 
     /* CTA Building Rise-From-Bottom Scroll Animation */
     (function initCtaBuildingAnimation() {

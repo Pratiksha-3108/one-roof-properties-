@@ -3602,6 +3602,162 @@
         font-size: 0.76rem;
       }
     }
+
+    /* ======================================================== */
+    /* UNIFIED EYEBROWS & TYPOGRAPHY ACROSS ALL PLOTTING PAGES  */
+    /* ======================================================== */
+    .about,
+    .highlights-sec,
+    .sizes-sec,
+    .gx,
+    .location-sec,
+    .legal-sec,
+    .faq-sec,
+    .enquiry-sec {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    .sec-num-eyebrow,
+    .about__eyebrow,
+    .gx-eyebrow,
+    .sec-eyebrow-center,
+    .spec-exact-eyebrow,
+    .enquiry-eyebrow,
+    .connect-modal-eyebrow {
+      font-family: var(--body-font) !important;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.28em !important;
+      text-transform: uppercase !important;
+      color: #5e571b !important;
+      margin: 0 0 12px 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+      display: inline-block !important;
+      line-height: 1.4 !important;
+    }
+
+    .sec-num-eyebrow::before,
+    .sec-num-eyebrow::after,
+    .about__eyebrow::before,
+    .about__eyebrow::after,
+    .gx-eyebrow::before,
+    .gx-eyebrow::after,
+    .sec-eyebrow-center::before,
+    .sec-eyebrow-center::after,
+    .spec-exact-eyebrow::before,
+    .spec-exact-eyebrow::after,
+    .enquiry-eyebrow::before,
+    .enquiry-eyebrow::after,
+    .connect-modal-eyebrow::before,
+    .connect-modal-eyebrow::after,
+    .sec-num-eyebrow .dash,
+    .sec-num-eyebrow .num-highlight,
+    .gx-eyebrow .dash,
+    .gx-intro > i {
+      display: none !important;
+      content: none !important;
+    }
+
+    .sec-headline,
+    .about__headline,
+    .gx-intro h2,
+    .sec-headline-center,
+    .enquiry-title {
+      font-family: var(--head-font) !important;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.015em !important;
+      color: #1f343f !important;
+      margin: 0 0 14px 0 !important;
+    }
+
+    .sec-lead,
+    .about__text p,
+    .gx-intro p,
+    .sec-lead-center,
+    .enquiry-sub,
+    .spec-exact-desc,
+    .faq-acc-body p {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.95rem, 1.05vw, 1.05rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.7 !important;
+      color: #465665 !important;
+    }
+
+    .highlight-card:not(:hover) .highlight-title,
+    .spec-exact-hl h3,
+    .faq-acc-trigger {
+      font-family: var(--head-font) !important;
+      color: #1f343f !important;
+    }
+
+    .highlight-card:hover .highlight-title,
+    .highlight-card:hover .highlight-desc {
+      color: #ffffff !important;
+    }
+
+    /* High-contrast light typography inside dark Project Gallery (.gx) section */
+    .gx .gx-eyebrow {
+      color: #d4b26f !important;
+    }
+
+    .gx .gx-intro h2 {
+      color: #FAF8EE !important;
+    }
+
+    .gx .gx-intro p {
+      color: rgba(250, 248, 238, 0.8) !important;
+    }
+
+    /* Left-align all section headers, eyebrows, titles & subtitles consistently */
+    .sec-header,
+    .sec-header-center,
+    .enquiry-head,
+    .about__title,
+    .gx-intro {
+      text-align: left !important;
+      align-items: flex-start !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+    }
+
+    .sec-num-eyebrow,
+    .about__eyebrow,
+    .gx-eyebrow,
+    .sec-eyebrow-center,
+    .spec-exact-eyebrow,
+    .enquiry-eyebrow,
+    .sec-headline,
+    .about__headline,
+    .gx-intro h2,
+    .sec-headline-center,
+    .enquiry-title,
+    .sec-lead,
+    .about__text p,
+    .gx-intro p,
+    .sec-lead-center,
+    .enquiry-sub {
+      text-align: left !important;
+      text-justify: auto !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+    }
+
+    @media (max-width: 768px) {
+      .sec-headline,
+      .about__headline,
+      .gx-intro h2,
+      .sec-headline-center,
+      .enquiry-title {
+        font-size: clamp(1.85rem, 5.5vw, 2.3rem) !important;
+        line-height: 1.2 !important;
+      }
+    }
   </style>
 </head>
 
@@ -3686,7 +3842,7 @@
         <!-- Center Official One Roof Properties Logo -->
         <div class="header-logo">
           <a href="index.html">
-            <img src="assets/one_roof_page-0001.png?v=original" id="navbarLogoImg" alt="One Roof Properties">
+            <img src="assets/Logo%20File_Black%20%26%20White-02.png" id="navbarLogoImg" alt="One Roof Properties">
           </a>
         </div>
 
@@ -3719,7 +3875,6 @@
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
                   </div>
                 </a>
 
@@ -3735,7 +3890,6 @@
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
@@ -3837,9 +3991,9 @@
 
       <!-- Drawer Footer Actions -->
       <div class="mobile-drawer-actions">
-        <a href="tel:9494168733" class="mobile-drawer-call">
+        <a href="tel:8551977575" class="mobile-drawer-call">
           <i class="fa-solid fa-phone"></i>
-          <span>+91 949-416-8733</span>
+          <span>+91 855-197-7575</span>
         </a>
         <a href="contact.html" class="mobile-drawer-cta">
           <span>Inquire Online</span>
@@ -3885,11 +4039,11 @@
             <!-- Column 1: headline (top) + small card (bottom, grows up) -->
             <div class="about__col">
               <div class="about__title">
-                <span class="about__eyebrow">01 &mdash; Project Overview</span>
+                <span class="about__eyebrow">Project Overview</span>
                 <h2 class="about__headline">Discover Your Next Address</h2>
               </div>
               <figure class="card card--left">
-                <img src="assets/plotting/plotting-11.jfif" alt="Demarcated freehold township plots">
+                <img src="assets/plotting/plot-9.png" alt="Demarcated freehold township plots">
               </figure>
             </div>
 
@@ -4032,9 +4186,7 @@
       <div class="sec-container">
 
         <div class="sec-header plot-reveal">
-          <div class="sec-num-eyebrow">
-            <span class="dash"></span> <span class="num-highlight">03</span> &mdash; Plot Layout &amp; Configurations
-          </div>
+          <div class="sec-num-eyebrow">Plot Layout &amp; Configurations</div>
           <h2 class="sec-headline">
             Explore Your Perfect Plot
           </h2>
@@ -4184,9 +4336,7 @@
         <div class="gx-track" id="gxTrack">
 
           <div class="gx-intro">
-            <div class="gx-eyebrow">
-              <span class="dash"></span> <span>04 &mdash; Project Gallery</span>
-            </div>
+            <div class="gx-eyebrow">Project Gallery</div>
             <h2>A Closer Look at the Project</h2>
             <p>
               Light-filled avenues, manicured botanical parks, and generational land. Scroll to move through Green
@@ -4268,7 +4418,6 @@
             <span id="gxTotal"></span>
           </div>
           <div class="gx-bar"><span id="gxBar"></span></div>
-          <div class="gx-hint">Scroll</div>
         </div>
 
       </div>
@@ -4292,9 +4441,7 @@
     <section class="location-sec" id="locationSection">
       <div class="sec-container">
         <div class="sec-header-center plot-reveal">
-          <div class="sec-eyebrow-center">
-            <span>Connectivity</span> <i class="fa-solid fa-compass" style="font-size: 0.85rem;"></i>
-          </div>
+          <div class="sec-eyebrow-center">Connectivity</div>
           <h2 class="sec-headline-center">
             Every Prime Destination,<br>Effortlessly Within Reach.
           </h2>
@@ -4531,9 +4678,7 @@
       <div class="sec-container">
 
         <div class="sec-header plot-reveal">
-          <div class="sec-num-eyebrow">
-            <span class="dash"></span> <span class="num-highlight">07</span> &mdash; FAQs
-          </div>
+          <div class="sec-num-eyebrow">FAQs</div>
           <h2 class="sec-headline">
             Everything You Need to Know
           </h2>
@@ -5011,129 +5156,102 @@
     }
   </style>
 
-  <footer class="orf-footer" aria-label="One Roof Properties Footer">
-    <!-- Scroll To Top Button -->
-    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <!-- 1. Main Footer Navigation Grid (Sowitech Style) -->
-    <div class="orf-footer-main">
-      <!-- Column 1: Brand, Logo Badge & Vision -->
-      <div class="orf-brand-col">
-        <a href="index.html" class="orf-logo-badge" aria-label="One Roof Properties Home">
-          <img src="assets/one-roof-logo-dark.png" alt="One Roof Properties Logo" class="orf-badge-logo">
+  <link rel="stylesheet" href="assets/cta-footer.css">
+  <div id="homeCtaFooterWrap" style="background-image: url('assets/plotting/plotting-1.png');">
+    <section class="home-cta-hero" aria-label="Call to Action">
+      <div class="home-cta-badge" aria-hidden="true">
+        <i class="fa-solid fa-map-location-dot"></i>
+      </div>
+      <h2 class="home-cta-title">
+        Own a Clear-Title Plot at Green Valley Township.
+      </h2>
+      <p class="home-cta-desc">
+        Inspect PMRDA layout sanctions, demarcated plot sizes, and live site development with our plotting specialists in Pune.
+      </p>
+      <div class="home-cta-actions">
+        <a href="contact.html" class="home-cta-btn-primary">
+          <span>Book Site Visit</span>
         </a>
-        <h3 class="orf-brand-quote">
-          “Curating Pune's Prime Sanctioned Plots &amp; Luxury Estates”
-        </h3>
-        <p class="orf-brand-desc">
-          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke luxury villas, and verified end-to-end property advisory under one trusted roof.
-        </p>
-        <div class="orf-trust-row">
-          <span class="orf-trust-pill"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485</span>
-          <span class="orf-trust-pill"><i class="fa-solid fa-check-circle"></i> PMRDA Specialist</span>
+        <a href="properties.html?type=plotting" class="home-cta-btn-secondary">
+          <span>All Plotting Projects</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-float-footer" aria-label="One Roof Properties Footer">
+      <button class="home-ff-scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <div class="home-ff-grid">
+        <div class="home-ff-brand">
+          <a href="index.html" class="home-ff-logo-link" aria-label="One Roof Properties Home">
+            <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties Logo" class="home-ff-logo">
+          </a>
+          <p class="home-ff-brand-desc">
+            Pune&rsquo;s trusted real estate channel partner for luxury residences, PMRDA-sanctioned plots, and end-to-end advisory.
+          </p>
+          <div class="home-ff-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://wa.me/918551977575" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Quick Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Useful Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="properties.html?type=residential">Residential Projects</a></li>
+            <li><a href="properties.html?type=plotting">Plotting Developments</a></li>
+            <li><a href="legal-information.html">Legal Information</a></li>
+            <li><a href="loan-help.html">Loan Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Contact</h4>
+          <div class="home-ff-contact-list">
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Email</span>
+              <a href="mailto:contact@oneroofproperties.com" class="home-ff-contact-val">contact@oneroofproperties.com</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Phone</span>
+              <a href="tel:+918551977575" class="home-ff-contact-val">+91 8551977575</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Pune Office</span>
+              <span class="home-ff-contact-addr">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Column 2: Quick Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">QUICK LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Useful Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">USEFUL LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="plotting.html">Sanctioned Plots</a></li>
-          <li><a href="properties.html">Luxury Residences</a></li>
-          <li><a href="loan-help.html">Loan Assistance</a></li>
-          <li><a href="legal-information.html">Legal Information</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Contact & Socials -->
-      <div class="orf-contact-col">
-        <div class="orf-social-row">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">EMAIL ADDRESS</span>
-          <a href="mailto:contact@oneroofproperties.com" class="orf-contact-value">contact@oneroofproperties.com</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PHONE NO.</span>
-          <a href="tel:+919494168733" class="orf-contact-value">+91 9494168733</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PUNE HEADQUARTERS</span>
-          <span class="orf-contact-text">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+      <div class="home-ff-bottom">
+        <div>&copy; 2026 One Roof Properties Pvt. Ltd. All rights reserved.</div>
+        <div class="home-ff-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
+        <div class="home-ff-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
       </div>
-    </div>
-
-    <!-- 2. Giant Horizontal Scrolling "ONE ROOF PROPERTIES" Banner (Sowitech Style) -->
-    <div class="orf-marquee-banner" aria-hidden="true">
-      <div class="orf-marquee-track">
-        <div class="orf-marquee-group">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-        <div class="orf-marquee-group" aria-hidden="true">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Bottom Copyright Bar -->
-    <div class="orf-bottom-bar">
-      <div class="orf-bottom-copy">&copy; 2026 One Roof Properties Pvt. Ltd. All Rights Reserved.</div>
-      <div class="orf-bottom-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
-      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank" rel="noopener noreferrer">Digitalize The Globe</a></div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- Modal Dialog (Nearby Destinations — Mounted at Body Level) -->
   <div class="connect-modal-backdrop" id="connectModalBackdrop" role="dialog" aria-modal="true"
@@ -5904,13 +6022,14 @@
     }
   </style>
 
-  <a href="tel:+919494168733" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
+  <a href="tel:+918551977575" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
     <i class="fa-solid fa-phone" style="font-size: 20px;"></i>
   </a>
-  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
+  <a href="https://wa.me/918551977575?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
     <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
   </a>
 
+  <script src="assets/hero-logo.js" defer></script>
 </body>
 
 </html>

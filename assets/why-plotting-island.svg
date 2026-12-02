@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <!-- Soft Ground Floating Shadow -->
+    <radialGradient id="floatShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f343f" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#1f343f" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#1f343f" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Lush Grass Top Plane Gradients -->
+    <linearGradient id="grassMain" x1="18%" y1="12%" x2="86%" y2="88%">
+      <stop offset="0%" stop-color="#8cb357" />
+      <stop offset="50%" stop-color="#6c9440" />
+      <stop offset="100%" stop-color="#4e742b" />
+    </linearGradient>
+
+    <linearGradient id="grassPlotLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#96bd60" />
+      <stop offset="100%" stop-color="#69913c" />
+    </linearGradient>
+
+    <linearGradient id="grassPlotMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84ab4f" />
+      <stop offset="100%" stop-color="#587e31" />
+    </linearGradient>
+
+    <!-- Paved Stone Avenue Gradients -->
+    <linearGradient id="roadLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2ede0" />
+      <stop offset="100%" stop-color="#ded6c3" />
+    </linearGradient>
+
+    <linearGradient id="roadCurb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d5ccb7" />
+      <stop offset="100%" stop-color="#bfb59e" />
+    </linearGradient>
+
+    <!-- Layered Earth / Soil Cutout Faces (Left Warm Sunlit, Right Deep Shaded) -->
+    <linearGradient id="soilLeftTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#593a22" />
+      <stop offset="32%" stop-color="#8a5932" />
+      <stop offset="68%" stop-color="#6e4322" />
+      <stop offset="100%" stop-color="#4b2c16" />
+    </linearGradient>
+
+    <linearGradient id="soilRightTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c2616" />
+      <stop offset="35%" stop-color="#5d3b21" />
+      <stop offset="70%" stop-color="#442915" />
+      <stop offset="100%" stop-color="#2c1a0d" />
+    </linearGradient>
+
+    <!-- Villa Material Gradients -->
+    <linearGradient id="villaGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#325061" />
+      <stop offset="50%" stop-color="#1f343f" />
+      <stop offset="100%" stop-color="#132129" />
+    </linearGradient>
+
+    <linearGradient id="villaWood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c99357" />
+      <stop offset="100%" stop-color="#9c6a36" />
+    </linearGradient>
+
+    <linearGradient id="villaWoodDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e6d39" />
+      <stop offset="100%" stop-color="#764e24" />
+    </linearGradient>
+
+    <linearGradient id="poolWater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6bc0ce" />
+      <stop offset="100%" stop-color="#3c8a9b" />
+    </linearGradient>
+
+    <!-- Gold Pin Gradient -->
+    <linearGradient id="goldPin" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#e3c37b" />
+      <stop offset="50%" stop-color="#c5a059" />
+      <stop offset="100%" stop-color="#8a6b2e" />
+    </linearGradient>
+
+    <!-- Tree Foliage Gradients -->
+    <radialGradient id="treeCanopy" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#9bc35e" />
+      <stop offset="55%" stop-color="#5d8732" />
+      <stop offset="100%" stop-color="#3a5c1d" />
+    </radialGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#1f343f" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <!-- 1. FLOATING ELLIPTICAL GROUND SHADOW -->
+  <ellipse cx="320" cy="378" rx="192" ry="34" fill="url(#floatShadow)" />
+
+  <!-- 2. FLOATING SCULPTURAL EARTH / SOIL SLAB (LEFT & RIGHT FACES) -->
+  <!-- Left-Facing Earth Cross-Section (West 100,184 -> South 320,294) -->
+  <path
+    d="M 100 184 L 320 294 L 320 358 C 288 344, 260 336, 232 318 C 204 301, 178 292, 148 273 C 122 257, 108 242, 100 226 Z"
+    fill="url(#soilLeftTop)"
+  />
+  <!-- Organic Soil Strata Highlights (Left Face) -->
+  <path
+    d="M 100 198 C 145 224, 195 245, 240 269 C 272 286, 298 296, 320 309 L 320 326 C 292 312, 265 301, 234 284 C 190 260, 142 238, 100 212 Z"
+    fill="#a8703f"
+    fill-opacity="0.45"
+  />
+  <path
+    d="M 100 216 C 148 244, 198 270, 250 298 C 276 312, 300 324, 320 335 L 320 347 C 294 335, 266 322, 238 306 C 190 280, 142 256, 100 224 Z"
+    fill="#3a2211"
+    fill-opacity="0.42"
+  />
+  <!-- Rich Topsoil Lip (Left Face) -->
+  <path
+    d="M 100 184 L 320 294 L 320 303 L 100 193 Z"
+    fill="#456625"
+  />
+
+  <!-- Right-Facing Earth Cross-Section (South 320,294 -> East 540,184) -->
+  <path
+    d="M 320 294 L 540 184 L 540 226 C 532 243, 514 258, 488 273 C 458 290, 434 302, 404 319 C 374 336, 348 345, 320 358 Z"
+    fill="url(#soilRightTop)"
+  />
+  <!-- Organic Soil Strata Highlights (Right Face) -->
+  <path
+    d="M 320 309 C 350 295, 382 280, 418 261 C 460 239, 502 220, 540 198 L 540 212 C 500 234, 460 255, 418 277 C 382 296, 350 311, 320 326 Z"
+    fill="#7e4f2a"
+    fill-opacity="0.4"
+  />
+  <path
+    d="M 320 335 C 356 317, 398 296, 440 273 C 478 252, 512 234, 540 216 L 540 225 C 512 243, 476 263, 436 285 C 396 307, 356 328, 320 347 Z"
+    fill="#231409"
+    fill-opacity="0.5"
+  />
+  <!-- Rich Topsoil Lip (Right Face) -->
+  <path
+    d="M 320 294 L 540 184 L 540 193 L 320 303 Z"
+    fill="#36541c"
+  />
+
+  <!-- 3. TOP ISOMETRIC LAND PARCEL BASE -->
+  <polygon points="320,74 540,184 320,294 100,184" fill="url(#grassMain)" />
+
+  <!-- Subtle Grass Texture / Mowing Stripes Across Land -->
+  <g opacity="0.14" stroke="#ffffff" stroke-width="6">
+    <line x1="254" y1="107" x2="474" y2="217" />
+    <line x1="210" y1="129" x2="430" y2="239" />
+    <line x1="166" y1="151" x2="386" y2="261" />
+  </g>
+
+  <!-- 4. PAVED STONE AVENUE CROSS-ROADS -->
+  <!-- Road Base Sidewalks (Slightly Wider Cream Curb) -->
+  <polygon points="408,118 452,140 232,250 188,228" fill="url(#roadCurb)" />
+  <polygon points="232,118 452,228 408,250 188,140" fill="url(#roadCurb)" />
+
+  <!-- Main Paved Concrete Road Surfaces -->
+  <polygon points="413,120.5 447,137.5 227,247.5 193,230.5" fill="url(#roadLight)" />
+  <polygon points="227,120.5 447,230.5 413,247.5 193,137.5" fill="url(#roadLight)" />
+
+  <!-- Road Center Dashed Architectural Line -->
+  <line x1="430" y1="129" x2="210" y2="239" stroke="#c5a059" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 6" />
+  <line x1="210" y1="129" x2="430" y2="239" stroke="#c5a059" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 6" />
+
+  <!-- Clean Central Roundabout / Plaza Accent at Intersection (320, 184) -->
+  <ellipse cx="320" cy="184" rx="16" ry="8" fill="#FAF8EE" stroke="#c5a059" stroke-opacity="0.65" stroke-width="1.2" />
+  <ellipse cx="320" cy="184" rx="8" ry="4" fill="#6b923f" />
+
+  <!-- 5. DEMARCATED NA PLOTS (4 QUADRANTS) -->
+  <!-- NORTH QUADRANT: 2 Demarcated NA Plots -->
+  <polygon points="320,82 397,120.5 320,159 243,120.5" fill="url(#grassPlotLight)" stroke="#FAF8EE" stroke-opacity="0.88" stroke-width="1.5" />
+  <line x1="281.5" y1="101.25" x2="358.5" y2="139.75" stroke="#FAF8EE" stroke-opacity="0.88" stroke-width="1.4" />
+
+  <!-- WEST QUADRANT: 2 Demarcated NA Plots -->
+  <polygon points="193,145.5 270,184 193,222.5 116,184" fill="url(#grassPlotLight)" stroke="#FAF8EE" stroke-opacity="0.88" stroke-width="1.5" />
+  <line x1="231.5" y1="164.75" x2="154.5" y2="203.25" stroke="#FAF8EE" stroke-opacity="0.88" stroke-width="1.4" />
+
+  <!-- SOUTH QUADRANT: 4 Demarcated Prime Corner NA Plots (2x2 Grid) -->
+  <polygon points="320,209 397,247.5 320,286 243,247.5" fill="url(#grassPlotMid)" stroke="#FAF8EE" stroke-opacity="0.92" stroke-width="1.6" />
+  <line x1="358.5" y1="228.25" x2="281.5" y2="266.75" stroke="#FAF8EE" stroke-opacity="0.9" stroke-width="1.4" />
+  <line x1="281.5" y1="228.25" x2="358.5" y2="266.75" stroke="#FAF8EE" stroke-opacity="0.9" stroke-width="1.4" />
+
+  <!-- Subtle Highlight on Prime South-Front Corner Plot -->
+  <polygon points="320,247.5 358.5,266.75 320,286 281.5,266.75" fill="#c5a059" fill-opacity="0.16" />
+
+  <!-- EAST QUADRANT: Developed Corner Plot with Modern Luxury Villa -->
+  <polygon points="447,145.5 524,184 447,222.5 370,184" fill="url(#grassPlotMid)" stroke="#FAF8EE" stroke-opacity="0.9" stroke-width="1.5" />
+
+  <!-- Compound Low Wall around Villa Plot (Back Edges) -->
+  <polygon points="447,145.5 524,184 524,179 447,140.5" fill="#e6dfd0" />
+  <polygon points="370,184 447,145.5 447,140.5 370,179" fill="#d4cbb8" />
+
+  <!-- Villa Concrete Courtyard Deck & Pool -->
+  <polygon points="438,162 490,188 452,207 400,181" fill="#efeae0" />
+  <!-- Plunge Pool -->
+  <polygon points="409,181 428,171.5 446,180.5 427,190" fill="url(#poolWater)" stroke="#ffffff" stroke-width="1.2" />
+  <line x1="417" y1="181" x2="432" y2="174" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
+
+  <!-- Modern 2-Story Isometric Villa on East Plot -->
+  <!-- Villa Ground Shadow -->
+  <polygon points="419,170 468,146 502,163 453,187" fill="#1f343f" fill-opacity="0.18" />
+
+  <!-- Ground Floor Left Face (Glass & Concrete) -->
+  <polygon points="424,166 462,185 462,167 424,148" fill="#f5f1e6" />
+  <polygon points="428,164 458,179 458,168 428,153" fill="url(#villaGlass)" />
+
+  <!-- Ground Floor Right Face -->
+  <polygon points="462,185 492,170 492,152 462,167" fill="#dcd5c5" />
+  <polygon points="466,181 488,170 488,158 466,169" fill="url(#villaGlass)" />
+
+  <!-- Mid Slab / Balcony Overhang -->
+  <polygon points="421,148 455,131 495,151 462,168" fill="#ffffff" />
+  <polygon points="421,148 462,168 462,171 421,151" fill="#e2dac8" />
+  <polygon points="462,168 495,151 495,154 462,171" fill="#c7beab" />
+
+  <!-- Upper Floor Left Face (Warm Teak Wood + Glass) -->
+  <polygon points="430,147 464,164 464,146 430,129" fill="url(#villaWood)" />
+  <polygon points="435,146 456,156.5 456,146.5 435,136" fill="url(#villaGlass)" />
+
+  <!-- Upper Floor Right Face (Shaded Wood) -->
+  <polygon points="464,164 489,151.5 489,133.5 464,146" fill="url(#villaWoodDark)" />
+  <polygon points="469,158 484,150.5 484,140.5 469,148" fill="url(#villaGlass)" />
+
+  <!-- Modern Flat Roof Slab -->
+  <polygon points="426,129 453,115.5 493,135.5 464,149" fill="#FAF8EE" stroke="#d5ccb7" stroke-width="0.9" />
+  <!-- Subtle Rooftop Solar / Terrace Accent -->
+  <polygon points="445,127 458,120.5 478,130.5 465,137" fill="#465665" fill-opacity="0.72" />
+
+  <!-- 6. CRISP WHITE PLOT BOUNDARY PILLARS (DEMARCATION STONES) -->
+  <g>
+    <!-- Helper Style: Miniature 3D Isometric Pillars with Gold Tops -->
+    <!-- Pillar 1: North-West Avenue Corner -->
+    <polygon points="241,119 245,121 245,112 241,110" fill="#ffffff" />
+    <polygon points="245,121 248,119.5 248,110.5 245,112" fill="#d5ccb7" />
+    <polygon points="241,110 244,108.5 248,110.5 245,112" fill="#c5a059" />
+
+    <!-- Pillar 2: North-East Avenue Corner -->
+    <polygon points="395,119 399,121 399,112 395,110" fill="#ffffff" />
+    <polygon points="399,121 402,119.5 402,110.5 399,112" fill="#d5ccb7" />
+    <polygon points="395,110 398,108.5 402,110.5 399,112" fill="#c5a059" />
+
+    <!-- Pillar 3: Center-North Corner -->
+    <polygon points="318,158 322,160 322,151 318,149" fill="#ffffff" />
+    <polygon points="322,160 325,158.5 325,149.5 322,151" fill="#d5ccb7" />
+    <polygon points="318,149 321,147.5 325,149.5 322,151" fill="#c5a059" />
+
+    <!-- Pillar 4: West-Front Corner -->
+    <polygon points="191,222 195,224 195,215 191,213" fill="#ffffff" />
+    <polygon points="195,224 198,222.5 198,213.5 195,215" fill="#d5ccb7" />
+    <polygon points="191,213 194,211.5 198,213.5 195,215" fill="#c5a059" />
+
+    <!-- Pillar 5: South-West Plot Corner -->
+    <polygon points="241,247 245,249 245,240 241,238" fill="#ffffff" />
+    <polygon points="245,249 248,247.5 248,238.5 245,240" fill="#d5ccb7" />
+    <polygon points="241,238 244,236.5 248,238.5 245,240" fill="#c5a059" />
+
+    <!-- Pillar 6: South-Center Corner -->
+    <polygon points="318,286 322,288 322,279 318,277" fill="#ffffff" />
+    <polygon points="322,288 325,286.5 325,277.5 322,279" fill="#d5ccb7" />
+    <polygon points="318,277 321,275.5 325,277.5 322,279" fill="#c5a059" />
+
+    <!-- Pillar 7: South-East Plot Corner -->
+    <polygon points="395,247 399,249 399,240 395,238" fill="#ffffff" />
+    <polygon points="399,249 402,247.5 402,238.5 399,240" fill="#d5ccb7" />
+    <polygon points="395,238 398,236.5 402,238.5 399,240" fill="#c5a059" />
+
+    <!-- Pillar 8: East Front Corner -->
+    <polygon points="445,222 449,224 449,215 445,213" fill="#ffffff" />
+    <polygon points="449,224 452,222.5 452,213.5 449,215" fill="#d5ccb7" />
+    <polygon points="445,213 448,211.5 452,213.5 449,215" fill="#c5a059" />
+  </g>
+
+  <!-- 7. MANICURED AVENUE TREES WITH CAST SHADOWS -->
+  <!-- Tree 1 (Upper Avenue Left) -->
+  <g>
+    <ellipse cx="277" cy="147" rx="10" ry="5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="272.5" y="135" width="3" height="12" rx="1" fill="#5e3d24" />
+    <circle cx="274" cy="128" r="10.5" fill="url(#treeCanopy)" />
+    <circle cx="269" cy="131" r="6.5" fill="#5b8430" />
+  </g>
+
+  <!-- Tree 2 (Upper Avenue Mid) -->
+  <g>
+    <ellipse cx="251" cy="160" rx="9" ry="4.5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="246.5" y="149" width="2.8" height="11" rx="1" fill="#5e3d24" />
+    <circle cx="248" cy="143" r="9.5" fill="url(#treeCanopy)" />
+    <circle cx="253" cy="146" r="5.5" fill="#4c7426" />
+  </g>
+
+  <!-- Tree 3 (North-East Avenue Near Villa) -->
+  <g>
+    <ellipse cx="389" cy="147" rx="10" ry="5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="384.5" y="135" width="3" height="12" rx="1" fill="#5e3d24" />
+    <circle cx="386" cy="128" r="10" fill="url(#treeCanopy)" />
+    <circle cx="391" cy="131" r="6" fill="#4f7829" />
+  </g>
+
+  <!-- Tree 4 (Villa Garden Corner) -->
+  <g>
+    <ellipse cx="497" cy="184" rx="9" ry="4.5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="493.5" y="174" width="2.6" height="10" rx="1" fill="#5e3d24" />
+    <circle cx="495" cy="168" r="8.5" fill="url(#treeCanopy)" />
+  </g>
+
+  <!-- Tree 5 (Lower Left Avenue) -->
+  <g>
+    <ellipse cx="256" cy="218" rx="10" ry="5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="251.5" y="206" width="3" height="12" rx="1" fill="#5e3d24" />
+    <circle cx="253" cy="199" r="10.5" fill="url(#treeCanopy)" />
+    <circle cx="247" cy="202" r="6.5" fill="#6d973f" />
+  </g>
+
+  <!-- Tree 6 (Lower Right Avenue) -->
+  <g>
+    <ellipse cx="392" cy="222" rx="10" ry="5" fill="#1f343f" fill-opacity="0.16" />
+    <rect x="387.5" y="210" width="3" height="12" rx="1" fill="#5e3d24" />
+    <circle cx="389" cy="203" r="10" fill="url(#treeCanopy)" />
+    <circle cx="394" cy="206" r="6" fill="#4a7026" />
+  </g>
+
+  <!-- 8. FLOATING SIGNATURE GOLD ARCHITECTURAL PLOT PIN OVER PRIME CORNER PLOT -->
+  <g filter="url(#softShadow)">
+    <!-- Soft Target Ring on Plot Ground -->
+    <ellipse cx="320" cy="264" rx="12" ry="6" fill="none" stroke="#c5a059" stroke-opacity="0.7" stroke-width="1.3" />
+    <ellipse cx="320" cy="264" rx="4.5" ry="2.2" fill="#1f343f" fill-opacity="0.32" />
+    <!-- Sleek Teardrop Gold Map Pin -->
+    <path
+      d="M 320 258 C 320 258, 304 239, 304 227 C 304 218.16, 311.16 211, 320 211 C 328.84 211, 336 218.16, 336 227 C 336 239, 320 258, 320 258 Z"
+      fill="url(#goldPin)"
+      stroke="#FAF8EE"
+      stroke-width="1.5"
+    />
+    <circle cx="320" cy="227" r="6.2" fill="#1f343f" />
+    <circle cx="320" cy="227" r="2.5" fill="#FAF8EE" />
+  </g>
+</svg>

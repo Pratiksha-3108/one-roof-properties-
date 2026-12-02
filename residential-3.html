@@ -1056,8 +1056,8 @@
       height: 100%;
       min-height: 320px;
       background: #FAF8EE;
-      border-top: 1px solid rgba(70, 86, 101, 0.14);
-      border-bottom: 1px solid rgba(70, 86, 101, 0.14);
+      border-top: none;
+      border-bottom: none;
       overflow: hidden;
     }
 
@@ -1068,8 +1068,8 @@
       left: 0;
       width: 100%;
       background: #FAF8EE;
-      border-left: 1px solid rgba(70, 86, 101, 0.18);
-      box-shadow: -14px 0 36px rgba(31, 52, 63, 0.045);
+      border-left: none;
+      box-shadow: none;
       display: flex;
       align-items: center;
       padding: clamp(24px, 4vh, 48px) clamp(24px, 4vw, 56px) clamp(24px, 4vh, 48px) clamp(20px, 2.8vw, 40px);
@@ -1530,8 +1530,8 @@
       background: radial-gradient(circle at 50% 25%, #FAF8EE 0%, #F4EFE3 60%, #EFE9D9 100%);
       padding: clamp(64px, 7.5vw, 105px) 0;
       overflow: hidden;
-      border-top: 1px solid rgba(70, 86, 101, 0.12);
-      border-bottom: 1px solid rgba(70, 86, 101, 0.12);
+      border-top: none;
+      border-bottom: none;
     }
     .fp-wrap {
       max-width: 1240px;
@@ -1993,10 +1993,10 @@
       transform: scale(1) translateY(0);
     }
 
-    /* Left Column: Night Skyscraper Showcase */
+    /* Left Column: Project Architecture Showcase */
     .fp-modal-hero {
       position: relative;
-      background: url("assets/cand3.jpg") center/cover no-repeat;
+      background: url("assets/counter-night.webp") center/cover no-repeat;
       padding: 30px 26px;
       display: flex;
       flex-direction: column;
@@ -2008,7 +2008,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(13, 23, 34, 0.65) 0%, rgba(13, 23, 34, 0.94) 86%);
+      background: linear-gradient(180deg, rgba(17, 30, 38, 0.42) 0%, rgba(17, 30, 38, 0.92) 86%);
       pointer-events: none;
     }
     .fp-modal-logo-pill {
@@ -2037,7 +2037,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 2.2px;
-      color: #f59e0b;
+      color: #c5a059;
       text-transform: uppercase;
       margin-bottom: 6px;
       display: block;
@@ -2092,12 +2092,12 @@
       background: rgba(0, 0, 0, 0.2);
     }
     .fp-modal-rera i {
-      color: #f59e0b;
+      color: #c5a059;
     }
 
     /* Right Column: Sleek Midnight Form */
     .fp-modal-form-wrap {
-      background: #0d1722;
+      background: #111e26;
       padding: clamp(28px, 3.5vw, 40px) clamp(24px, 3vw, 36px);
       display: flex;
       flex-direction: column;
@@ -2132,7 +2132,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #f59e0b;
+      color: #c5a059;
       text-transform: uppercase;
       margin-bottom: 8px;
       display: block;
@@ -2189,12 +2189,12 @@
       color: #64748b;
     }
     .fp-form-input:focus {
-      border-color: #f59e0b;
+      border-color: #c5a059;
       background: rgba(255, 255, 255, 0.07);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
     }
     .fp-input-group:focus-within .fp-input-icon {
-      color: #f59e0b;
+      color: #c5a059;
     }
     .fp-form-select {
       appearance: none;
@@ -2227,7 +2227,7 @@
       cursor: pointer;
     }
     .fp-checkbox {
-      accent-color: #f59e0b;
+      accent-color: #c5a059;
       width: 15px;
       height: 15px;
       cursor: pointer;
@@ -2238,29 +2238,32 @@
       transition: color 0.2s ease;
     }
     .fp-checkbox-label a:hover {
-      color: #f59e0b;
+      color: #c5a059;
     }
 
     /* Form Submit Button */
     .fp-form-submit-btn {
       width: 100%;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      background: #c5a059;
       color: #ffffff;
       font-family: var(--font-body);
-      font-size: 0.96rem;
-      font-weight: 700;
-      padding: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      padding: 14px;
       border-radius: 999px;
       border: none;
+      outline: none;
       cursor: pointer;
       transition: all 0.25s ease;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
-      letter-spacing: 0.3px;
+      box-shadow: 0 8px 24px rgba(197, 160, 89, 0.32);
     }
     .fp-form-submit-btn:hover {
-      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+      background: #1f343f;
+      color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.48);
+      box-shadow: 0 12px 30px rgba(31, 52, 63, 0.45);
     }
     .fp-form-footer-note {
       text-align: center;
@@ -2294,7 +2297,7 @@
       background-color: var(--bg-cream, #FAF8EE);
       padding: clamp(64px, 7.5vw, 100px) 0;
       position: relative;
-      border-top: 1px solid rgba(70, 86, 101, 0.12);
+      border-top: none;
     }
     .conn-map-container {
       max-width: 1240px;
@@ -3165,7 +3168,7 @@
     .amen-track {
       position: relative;
       width: 100%;
-      height: 560vh;
+      height: 640vh;
       background: #FAF8EE;
     }
 
@@ -3529,7 +3532,7 @@
     .highlights-sec {
       margin-top: 0 !important;
       margin-bottom: 0 !important;
-      border-top: 1px solid rgba(70, 86, 101, 0.12) !important;
+      border-top: none !important;
       border-bottom: none !important;
     }
 
@@ -3697,7 +3700,7 @@
         <!-- Center Uploaded One Roof Properties Logo -->
         <div class="header-logo">
           <a href="index.html">
-            <img src="assets/one-roof-logo-white.png" alt="One Roof Properties">
+            <img src="assets/Logo%20File_Black%20%26%20White-02.png" id="navbarLogoImg" alt="One Roof Properties">
           </a>
         </div>
 
@@ -3730,10 +3733,7 @@
                     <i class="fa-solid fa-scale-balanced"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal
-                      Information</div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title
-                      &amp; RERA Guidance</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
                   </div>
                 </a>
 
@@ -3750,10 +3750,7 @@
                     <i class="fa-solid fa-hand-holding-dollar"></i>
                   </div>
                   <div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help
-                    </div>
-                    <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 400; margin-top: 2px;">NRI Home Loans,
-                      Eligibility &amp; Banking</div>
+                    <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
                   </div>
                 </a>
               </div>
@@ -3784,45 +3781,79 @@
   </section>
 
   <!-- ======================================================== -->
-  <!-- 01 — PROJECT OVERVIEW                                    -->
+  <!-- 01 — PROJECT OVERVIEW (ASYMMETRIC EDITORIAL LAYOUT)      -->
   <!-- ======================================================== -->
-  <section class="residential-overview-sec" id="overviewSection" style="background: #FAF8EE; padding: clamp(60px, 7vw, 90px) 0;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 max(20px, 4vw);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center;">
-        <div>
-          <span class="overview-eyebrow" style="font-family: 'Plus Jakarta Sans', 'Jost', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #5e571b; display: inline-block; margin-bottom: 12px;">Project Overview</span>
-          <h2 style="font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif; font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 600; color: #1f343f; line-height: 1.15; margin-bottom: 20px;">
-            Perched above the clouds where horizons are endless
+  <link rel="stylesheet" href="assets/overview-slider.css">
+  <section class="residential-overview-sec" id="overviewSection">
+    <div class="ov-container">
+      <div class="ov-asymmetric-grid">
+        <!-- Left Column: Eyebrow, Heading, Short Lead + Exterior Photo -->
+        <div class="ov-col-left">
+          <span class="ov-eyebrow ov-anim" style="--ov-delay: 0.05s;">Overview</span>
+          <h2 class="ov-title ov-anim" style="--ov-delay: 0.14s;">
+            Signature Sky Residences Above Kharadi&rsquo;s Horizon
           </h2>
-          <p style="font-size: 1.02rem; line-height: 1.75; color: #465665; margin-bottom: 16px;">
-            Perched atop the 50th floor, Skyline Imperial commands infinite horizons across golf fairway sunsets and twinkling city lights. Built across two levels, each penthouse features a cantilevered heated glass swimming pool hanging over the skyline edge, a sommelier tasting cellar, and private staff suites.
+          <p class="ov-lead ov-anim" style="--ov-delay: 0.22s;">
+            An iconic residential address in Kharadi, Pune, shaped around expansive sky decks, private lift foyers, and unobstructed city views.
           </p>
-          <p style="font-size: 0.96rem; line-height: 1.75; color: #465665; margin-bottom: 28px;">
-            Enjoy biometric facial recognition elevators, circadian biological lighting controls, dedicated helipad landing rights on the crown tower, and round-the-clock bespoke international concierge and butler services.
-          </p>
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(70, 86, 101, 0.15); padding-top: 20px;">
-            <div>
-              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Configuration</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">5 BHK Ultra-Penthouses</div>
-            </div>
-            <div>
-              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Location</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">Kharadi, Pune</div>
-            </div>
-            <div>
-              <div class="overview-stat-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #465665; font-weight: 600;">Possession</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #1f343f; margin-top: 4px;">December 2026 / Ready Q4</div>
-            </div>
+          <div class="ov-exterior-frame">
+            <img src="assets/project-3.jpg" alt="Skyline Imperial Tower Elevation">
           </div>
         </div>
-        <div>
-          <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.12);">
-            <img src="assets/opening-3.webp" alt="Skyline Imperial Architecture" style="width: 100%; height: 100%; max-height: 480px; object-fit: cover; display: block;">
+
+        <!-- Right Column: Interior Auto-Slider + Copy + Key Specs + CTA -->
+        <div class="ov-col-right">
+          <div class="ov-interior-slider">
+            <div class="ov-slider-track" id="ovSliderTrack">
+              <div class="ov-slide-item">
+                <img src="assets/cta-interior-2.jpg" alt="Skyline Imperial Penthouse Lounge">
+              </div>
+              <div class="ov-slide-item">
+                <img src="assets/cta-interior-3.jpg" alt="Skyline Imperial Designer Kitchen">
+              </div>
+              <div class="ov-slide-item">
+                <img src="assets/pune-luxury-tower.jpg" alt="Skyline Imperial Facade">
+              </div>
+            </div>
+            <div class="ov-slider-dots" id="ovSliderDots" aria-label="Slider pagination"></div>
+            <div class="ov-slider-nav">
+              <button type="button" class="ov-arrow-btn" id="ovPrevBtn" aria-label="Previous image">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button type="button" class="ov-arrow-btn" id="ovNextBtn" aria-label="Next image">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
           </div>
+
+          <p class="ov-right-desc ov-anim" style="--ov-delay: 0.24s;">
+            Engineered for elevated urban living along Pune&rsquo;s premier IT corridor, Skyline Imperial blends expansive 5 &amp; 6 BHK duplex penthouses, sky infinity club privileges, and seamless access to EON IT Park and WTC.
+          </p>
+
+          <div class="ov-meta-row ov-anim" style="--ov-delay: 0.32s;">
+            <div class="ov-meta-item">
+              <span class="ov-meta-label">Configuration</span>
+              <span class="ov-meta-val">5 &amp; 6 BHK Penthouses</span>
+            </div>
+            <div class="ov-meta-item">
+              <span class="ov-meta-label">Location</span>
+              <span class="ov-meta-val">Kharadi, Pune</span>
+            </div>
+            <div class="ov-meta-item">
+              <span class="ov-meta-label">Possession</span>
+              <span class="ov-meta-val">December 2026</span>
+            </div>
+          </div>
+
+          <a href="contact.html" class="ov-cta-btn ov-anim" style="--ov-delay: 0.4s;">
+            <span>Enquire Now</span>
+            <span class="ov-cta-arrow">&rarr;</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
+  <script src="assets/overview-slider.js" defer></script>
 
   <!-- ===================================================================== -->
   <!-- 2. PROJECT HIGHLIGHTS — PINNED HORIZONTAL STACKING NUMBERS (1 TO 5)   -->
@@ -3834,10 +3865,6 @@
         <div>
           <span class="hl-stack-eyebrow">Project Highlights</span>
           <h2 class="hl-stack-heading">Key Highlights</h2>
-        </div>
-        <div class="hl-stack-progress" aria-live="polite">
-          <span><span class="hl-step-cur" id="hlStepCur">01</span> / 05</span>
-          <span class="hl-progress-track"><span class="hl-progress-fill" id="hlStepBar"></span></span>
         </div>
       </div>
 
@@ -3975,29 +4002,31 @@
       <!-- Left Content Column: Subtitle, Title & Content stacked below each other with elegant, natural gap -->
       <div class="amen-left-col">
         <div class="amen-top-meta">
-          <span class="amen-brand-tag">Amenities <span>/</span> Skyline Imperial</span>
+          <span class="amen-brand-tag">Amenities</span>
         </div>
 
         <!-- Giant rolling titles (letters built by JS from data-title) -->
         <div class="amen-title-stage" id="amenTitleStage">
-          <h2 class="amen-title is-active" data-title="Landscaped Garden"></h2>
-          <h2 class="amen-title is-next" data-title="Gymnasium"></h2>
-          <h2 class="amen-title is-next" data-title="Children's Play Area"></h2>
-          <h2 class="amen-title is-next" data-title="Clubhouse"></h2>
+          <h2 class="amen-title is-active" data-title="Concierge &amp; Lobby"></h2>
+          <h2 class="amen-title is-next" data-title="Sky Lounge"></h2>
+          <h2 class="amen-title is-next" data-title="Reading Lounge"></h2>
+          <h2 class="amen-title is-next" data-title="Illuminated Avenue"></h2>
+          <h2 class="amen-title is-next" data-title="Fitness Studio"></h2>
+          <h2 class="amen-title is-next" data-title="Grand Clubhouse"></h2>
           <h2 class="amen-title is-next" data-title="High-Speed Elevators"></h2>
-          <h2 class="amen-title is-next" data-title="Covered Parking"></h2>
-          <h2 class="amen-title is-next" data-title="24/7 Security"></h2>
+          <h2 class="amen-title is-next" data-title="24/7 CCTV Security"></h2>
         </div>
 
         <!-- Caption content directly below title -->
         <div class="amen-caption-stage">
-          <p class="amen-caption is-active">Lush manicured open lawns, shaded walkways and tranquil botanical seating to unwind every day.</p>
-          <p class="amen-caption is-next">Modern fitness centre with advanced cardio machines, free weights and dedicated workout zones.</p>
-          <p class="amen-caption is-next">A safe, joyful play arena with modern equipment, soft-turf flooring and open space for kids to thrive.</p>
-          <p class="amen-caption is-next">An expansive resident lounge for celebrations, private events, indoor leisure and neighbourly moments.</p>
-          <p class="amen-caption is-next">Automatic high-speed elevators with full power backup, modern safety systems and smooth, rapid transit.</p>
-          <p class="amen-caption is-next">Weather-protected covered bays with wide driveways, secure entry points and dedicated visitor spaces.</p>
-          <p class="amen-caption is-next">Round-the-clock gated protection with trained personnel, CCTV surveillance and intercom access control.</p>
+          <p class="amen-caption is-active">Grand marble arrival lobby with dedicated concierge hospitality and panoramic city views.</p>
+          <p class="amen-caption is-next">Sunlit elevated sky lounge with oversized glass windows, leather seating and skyline vistas.</p>
+          <p class="amen-caption is-next">Serene indoor reading and hobby salon with plush sectional seating and soft natural daylight.</p>
+          <p class="amen-caption is-next">Architecturally lit evening boulevard with manicured walkways and landscaped park promenades.</p>
+          <p class="amen-caption is-next">Modern fitness studio stocked with free weights, dumbbell racks and dedicated strength zones.</p>
+          <p class="amen-caption is-next">Architectural wood-and-glass clubhouse pavilion curated for private receptions and social evenings.</p>
+          <p class="amen-caption is-next">Grand marble lift lobbies with automatic high-speed elevators, smart access and full power backup.</p>
+          <p class="amen-caption is-next">Multi-tier round-the-clock security with HD CCTV monitoring, intercoms and trained staff.</p>
         </div>
       </div>
 
@@ -4007,13 +4036,14 @@
 
       <!-- Tilting framed photo -->
       <div class="amen-photo-stage" id="amenPhotoStage">
-        <div class="amen-photo is-active"><img src="assets/amenity-garden.jpg" alt="Landscaped Garden"></div>
-        <div class="amen-photo is-next"><img src="assets/amenity-gym.jpg" alt="Gymnasium"></div>
-        <div class="amen-photo is-next"><img src="assets/amenity-playarea.jpg" alt="Children's Play Area"></div>
-        <div class="amen-photo is-next"><img src="assets/amenity-clubhouse.jpg" alt="Clubhouse"></div>
+        <div class="amen-photo is-active"><img src="assets/one-roof-office-about.jpg" alt="Concierge &amp; Lobby"></div>
+        <div class="amen-photo is-next"><img src="assets/cta-interior-2.jpg" alt="Sky Lounge"></div>
+        <div class="amen-photo is-next"><img src="assets/cta-interior-3.jpg" alt="Reading Lounge"></div>
+        <div class="amen-photo is-next"><img src="assets/counter-night.webp" alt="Illuminated Avenue"></div>
+        <div class="amen-photo is-next"><img src="assets/amenity-gym.jpg" alt="Fitness Studio"></div>
+        <div class="amen-photo is-next"><img src="assets/amenity-clubhouse.jpg" alt="Grand Clubhouse"></div>
         <div class="amen-photo is-next"><img src="assets/amenity-elevator.jpg" alt="High-Speed Elevators"></div>
-        <div class="amen-photo is-next"><img src="assets/amenity-parking.jpg" alt="Covered Parking"></div>
-        <div class="amen-photo is-next"><img src="assets/amenity-security.jpg" alt="24/7 Security"></div>
+        <div class="amen-photo is-next"><img src="assets/amenity-security.jpg" alt="24/7 CCTV Security"></div>
       </div>
     </div>
   </section>
@@ -4093,96 +4123,66 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 2-COLUMN LUXURY POPUP ENQUIRY MODAL (EXACT MATCH TO IMAGE 2)          -->
+  <!-- 2-COLUMN EDITORIAL PROJECT ENQUIRY MODAL                              -->
   <!-- ===================================================================== -->
+  <link rel="stylesheet" href="assets/project-modal.css">
   <div class="fp-modal-backdrop" id="fpUnlockModal" onclick="closeFloorPlanModalOnBackdrop(event)">
-    <div class="fp-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fpModalTitle">
+    <div class="fp-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fpModalHeading">
 
-      <!-- Left Column: Tower Visual Showcase -->
-      <div class="fp-modal-hero">
-        <div class="fp-modal-logo-pill">
-          <img src="assets/logo.png" alt="One Roof Properties">
-        </div>
-
-        <div class="fp-modal-hero-bottom">
-          <span class="fp-modal-loc">RAVET, PUNE</span>
-          <h3 class="fp-modal-proj-title">Urban Skyline</h3>
-
-          <div class="fp-modal-features">
-            <div class="fp-modal-feat">
-              <span class="fp-modal-feat-icon"><i class="fa-solid fa-house"></i></span>
-              <span>5, 6 BHK Sky Mansions</span>
-            </div>
-            <div class="fp-modal-feat">
-              <span class="fp-modal-feat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
-              <span id="modalHeroPrice">Starting &#8377; 6.25 Cr*</span>
-            </div>
-            <div class="fp-modal-feat">
-              <span class="fp-modal-feat-icon"><i class="fa-regular fa-calendar-check"></i></span>
-              <span>Possession: December 2026</span>
-            </div>
-          </div>
-
-          <div class="fp-modal-rera">
-            <i class="fa-solid fa-certificate"></i>
-            <span>MAHARERA P52100031264</span>
-          </div>
+      <!-- Left Column: Full-Bleed Architectural Photo + Top-Left Name & Location -->
+      <div class="fp-modal-hero" style="background-image: url('assets/counter-night.webp');">
+        <div class="fp-modal-hero-top">
+          <h3 class="fp-modal-proj-title">Skyline Imperial</h3>
+          <span class="fp-modal-loc-row">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Kharadi, Pune</span>
+          </span>
         </div>
       </div>
 
-      <!-- Right Column: Priority Access Enquiry Form -->
+      <!-- Right Column: Clean White Form with Underline Inputs -->
       <div class="fp-modal-form-wrap">
-        <button type="button" class="fp-modal-close" onclick="closeFloorPlanModal()" aria-label="Close modal">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <span class="fp-modal-badge">PRIORITY ACCESS*</span>
-        <h2 class="fp-modal-title" id="fpModalTitle">Unlock 5 BHK Imperial Penthouse</h2>
-        <p class="fp-modal-desc">
-          Share your details and our sales team will get in touch with pricing, floor plans and site visit slots.
-        </p>
+        <div class="fp-modal-header-row">
+          <h2 class="fp-modal-title" id="fpModalHeading">Get Complete Project Details Now</h2>
+          <button type="button" class="fp-modal-close" onclick="closeFloorPlanModal()" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
 
         <form id="fpLeadForm" onsubmit="handleFloorPlanUnlock(event)" class="fp-lead-form">
-          <div class="fp-input-group">
-            <i class="fa-regular fa-user fp-input-icon"></i>
-            <input type="text" name="name" required placeholder="Full name*" class="fp-form-input">
+          <div class="fp-field-block">
+            <label for="fpNameInput" class="fp-field-label">Name</label>
+            <input id="fpNameInput" type="text" name="name" required placeholder="Your Name" class="fp-form-input">
           </div>
 
-          <div class="fp-input-group">
-            <i class="fa-solid fa-phone fp-input-icon"></i>
-            <input type="tel" name="phone" required placeholder="Contact Number (10 digits)*" pattern="[0-9]{10}" class="fp-form-input">
+          <div class="fp-field-block">
+            <label for="fpPhoneInput" class="fp-field-label">Mobile Number</label>
+            <input id="fpPhoneInput" type="tel" name="phone" required placeholder="Mobile Number" pattern="[0-9]{10}" class="fp-form-input">
           </div>
 
-          <div class="fp-input-group">
-            <i class="fa-regular fa-envelope fp-input-icon"></i>
-            <input type="email" name="email" placeholder="Email Address" class="fp-form-input">
+          <div class="fp-field-block">
+            <label for="fpEmailInput" class="fp-field-label">Email</label>
+            <input id="fpEmailInput" type="email" name="email" placeholder="Your Email Address" class="fp-form-input">
           </div>
 
-          <div class="fp-input-group fp-select-group">
-            <i class="fa-regular fa-building fp-input-icon"></i>
-            <select id="fpModalConfig" name="config" class="fp-form-input fp-form-select" onchange="syncModalConfig(this.value)">
-              <option value="5bhk" selected>5 BHK Imperial Penthouse - 5,600 sq ft / ₹ 6.25 Cr*</option>
-              <option value="6bhk">6 BHK Presidential Duplex - 7,800 sq ft / ₹ 8.50 Cr*</option>
-            </select>
-            <i class="fa-solid fa-chevron-down fp-select-chevron"></i>
-          </div>
-
-          <div class="fp-input-group">
-            <i class="fa-regular fa-comment-dots fp-input-icon"></i>
-            <input type="text" name="message" placeholder="Message (Optional)" class="fp-form-input">
+          <div class="fp-field-block">
+            <label for="fpModalConfig" class="fp-field-label">Preferred Configuration</label>
+            <div class="fp-select-wrap">
+              <select id="fpModalConfig" name="config" class="fp-form-input fp-form-select" onchange="syncModalConfig(this.value)">
+                <option value="5bhk" selected>5 BHK Imperial Penthouse &ndash; 5,600 sq.ft. / &#8377; 6.25 Cr*</option>
+                <option value="6bhk">6 BHK Presidential Duplex &ndash; 7,800 sq.ft. / &#8377; 8.50 Cr*</option>
+              </select>
+              <i class="fa-solid fa-chevron-down fp-select-chevron" aria-hidden="true"></i>
+            </div>
           </div>
 
           <label class="fp-checkbox-label">
-            <input type="checkbox" required checked class="fp-checkbox">
-            <span>I agree to <a href="privacy-policy.html" target="_blank">Privacy Policy</a> &amp; <a href="terms-and-conditions.html" target="_blank">Terms &amp; Conditions</a></span>
+            <input type="checkbox" required class="fp-checkbox">
+            <span>I authorize One Roof Properties and its representatives to contact me with updates and notifications via Email, SMS, WhatsApp, and Call. This will override the registry on DND / NDNC. View our <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span>
           </label>
 
-          <button type="submit" class="fp-form-submit-btn">
-            Submit enquiry
-          </button>
-
-          <div class="fp-form-footer-note">
-            *Your details are safe with us. no spam, ever.
+          <div class="fp-submit-row">
+            <button type="submit" class="fp-form-submit-btn">Submit</button>
           </div>
         </form>
       </div>
@@ -4374,204 +4374,6 @@
     }
   </script>
 
-  <!-- ===================================================================== -->
-  <!-- 09 — ENQUIRY & CONTACT SECTION (MATCHING REFERENCE UI)                 -->
-  <!-- ===================================================================== -->
-  <style>
-    /* ===== ENQUIRY & CONTACT SECTION ===== */
-    .enquiry-sec {
-      position: relative;
-      background-color: var(--bg-cream, #FAF8EE);
-      padding: clamp(60px, 7vw, 100px) 0;
-      border-top: 1px solid var(--border-light, rgba(70, 86, 101, 0.15));
-    }
-
-    .enquiry-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 40px);
-      box-sizing: border-box;
-    }
-
-    .enquiry-head {
-      text-align: left;
-      max-width: 760px;
-      margin: 0 0 clamp(28px, 4vw, 48px);
-    }
-
-    .enquiry-eyebrow {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #5e571b;
-      margin-bottom: 14px;
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-    }
-
-    .enquiry-title {
-      font-family: var(--font-heading, 'Nanum Myeongjo', Georgia, serif);
-      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-      font-weight: 600;
-      line-height: 1.15;
-      color: #1f343f;
-      margin: 0 0 16px;
-      letter-spacing: -0.015em;
-    }
-
-    .enquiry-sub {
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
-      line-height: 1.7;
-      color: #465665;
-      margin: 0;
-      max-width: 560px;
-    }
-
-    .enquiry-split {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: clamp(32px, 6vw, 90px);
-      align-items: center;
-    }
-
-    .enquiry-map {
-      height: clamp(300px, 34vw, 440px);
-      border-radius: 6px;
-      overflow: hidden;
-      background: #e8e4d8;
-      border: 1px solid rgba(70, 86, 101, 0.2);
-      box-shadow: 0 8px 24px rgba(70, 86, 101, 0.06);
-    }
-
-    .enquiry-map iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      filter: saturate(0.85);
-    }
-
-    .enquiry-form-col {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .enq-line {
-      display: block;
-      width: 100%;
-      padding: 14px 2px;
-      border: 0;
-      border-bottom: 1px solid rgba(70, 86, 101, 0.35);
-      background: transparent;
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.95rem;
-      color: #1f343f;
-      margin-bottom: 14px;
-      border-radius: 0;
-      transition: border-color 0.25s ease;
-    }
-
-    .enq-line::placeholder {
-      color: #7b8791;
-    }
-
-    .enq-line:focus {
-      outline: none;
-      border-bottom-color: #1f343f;
-    }
-
-    .enq-submit {
-      display: block;
-      margin: 28px auto 0;
-      padding: 12px 38px;
-      background: transparent;
-      border: 1px solid #1f343f;
-      color: #1f343f;
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.82rem;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .enq-submit:hover {
-      background: #1f343f;
-      color: #ffffff;
-    }
-
-    .enquiry-form-col .form-success-alert {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-      background: #ffffff;
-      border: 1px solid rgba(22, 163, 74, 0.25);
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-    }
-
-    .enquiry-form-col .form-success-alert i {
-      font-size: 2.8rem;
-      color: #16a34a;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 900px) {
-      .enquiry-split {
-        grid-template-columns: 1fr;
-      }
-
-      .enquiry-form-col {
-        max-width: 100%;
-      }
-    }
-  </style>
-
-  <section class="enquiry-sec" id="enquirySection">
-    <div class="enquiry-container">
-
-      <div class="enquiry-head">
-        <div class="enquiry-eyebrow">Contact Us</div>
-        <h2 class="enquiry-title">Begin Your Journey Towards A Timeless Legacy</h2>
-        <p class="enquiry-sub">Connect with One Roof Properties and take the first step towards owning a thoughtfully crafted residence designed for your dreams and aspirations.</p>
-      </div>
-
-      <div class="enquiry-split">
-
-        <!-- Left: Map -->
-        <div class="enquiry-map">
-          <iframe src="https://www.google.com/maps?q=Kharadi,+Pune,+Maharashtra&output=embed" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Skyline Imperial location map"></iframe>
-        </div>
-
-        <!-- Right: Minimal Form -->
-        <div class="enquiry-form-col">
-          <div id="enquiryFormWrap">
-            <form id="projectEnquiryForm" onsubmit="handleProjectEnquiry(event)">
-              <input type="text" id="fName" class="enq-line" placeholder="Name*" required>
-              <input type="email" id="fEmail" class="enq-line" placeholder="Email*" required>
-              <input type="tel" id="fPhone" class="enq-line" placeholder="Phone*" required>
-              <input type="text" id="fLocation" class="enq-line" placeholder="Location*" required>
-              <input type="text" id="fMessage" class="enq-line" placeholder="Message">
-              <button type="submit" class="enq-submit">Submit Enquiry</button>
-            </form>
-          </div>
-
-          <!-- Success State -->
-          <div id="enquirySuccessState" class="form-success-alert">
-            <i class="fa-solid fa-circle-check"></i>
-            <h4 style="font-family: var(--font-heading, serif); font-size: 1.5rem; color: #1f343f; margin-bottom: 8px;">Enquiry Received!</h4>
-            <p style="color: #64748b; font-size: 0.95rem; max-width: 420px; margin: 0 auto;">
-              Thank you! Our advisory team will contact you shortly with the layout specifications and your private site tour schedule.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
 
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
@@ -4905,129 +4707,102 @@
     }
   </style>
 
-  <footer class="orf-footer" aria-label="One Roof Properties Footer">
-    <!-- Scroll To Top Button -->
-    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <!-- 1. Main Footer Navigation Grid (Sowitech Style) -->
-    <div class="orf-footer-main">
-      <!-- Column 1: Brand, Logo Badge & Vision -->
-      <div class="orf-brand-col">
-        <a href="index.html" class="orf-logo-badge" aria-label="One Roof Properties Home">
-          <img src="assets/one-roof-logo-dark.png" alt="One Roof Properties Logo" class="orf-badge-logo">
+  <link rel="stylesheet" href="assets/cta-footer.css">
+  <div id="homeCtaFooterWrap" style="background-image: url('assets/project-3.jpg');">
+    <section class="home-cta-hero" aria-label="Call to Action">
+      <div class="home-cta-badge" aria-hidden="true">
+        <i class="fa-solid fa-city"></i>
+      </div>
+      <h2 class="home-cta-title">
+        Reserve Your Private Preview at Skyline Imperial.
+      </h2>
+      <p class="home-cta-desc">
+        Request full penthouse brochures, floor plans, and payment schedules in Kharadi with dedicated One Roof advisory.
+      </p>
+      <div class="home-cta-actions">
+        <a href="contact.html" class="home-cta-btn-primary">
+          <span>Book Site Visit</span>
         </a>
-        <h3 class="orf-brand-quote">
-          “Curating Pune's Prime Sanctioned Plots &amp; Luxury Estates”
-        </h3>
-        <p class="orf-brand-desc">
-          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke luxury villas, and verified end-to-end property advisory under one trusted roof.
-        </p>
-        <div class="orf-trust-row">
-          <span class="orf-trust-pill"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485</span>
-          <span class="orf-trust-pill"><i class="fa-solid fa-check-circle"></i> PMRDA Specialist</span>
+        <a href="properties.html?type=residential" class="home-cta-btn-secondary">
+          <span>More Residences</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-float-footer" aria-label="One Roof Properties Footer">
+      <button class="home-ff-scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <div class="home-ff-grid">
+        <div class="home-ff-brand">
+          <a href="index.html" class="home-ff-logo-link" aria-label="One Roof Properties Home">
+            <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties Logo" class="home-ff-logo">
+          </a>
+          <p class="home-ff-brand-desc">
+            Pune&rsquo;s trusted real estate channel partner for luxury residences, PMRDA-sanctioned plots, and end-to-end advisory.
+          </p>
+          <div class="home-ff-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://wa.me/918551977575" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Quick Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Useful Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="properties.html?type=residential">Residential Projects</a></li>
+            <li><a href="properties.html?type=plotting">Plotting Developments</a></li>
+            <li><a href="legal-information.html">Legal Information</a></li>
+            <li><a href="loan-help.html">Loan Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Contact</h4>
+          <div class="home-ff-contact-list">
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Email</span>
+              <a href="mailto:contact@oneroofproperties.com" class="home-ff-contact-val">contact@oneroofproperties.com</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Phone</span>
+              <a href="tel:+918551977575" class="home-ff-contact-val">+91 8551977575</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Pune Office</span>
+              <span class="home-ff-contact-addr">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Column 2: Quick Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">QUICK LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Useful Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">USEFUL LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="plotting.html">Sanctioned Plots</a></li>
-          <li><a href="properties.html">Luxury Residences</a></li>
-          <li><a href="loan-help.html">Loan Assistance</a></li>
-          <li><a href="legal-information.html">Legal Information</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Contact & Socials -->
-      <div class="orf-contact-col">
-        <div class="orf-social-row">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">EMAIL ADDRESS</span>
-          <a href="mailto:contact@oneroofproperties.com" class="orf-contact-value">contact@oneroofproperties.com</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PHONE NO.</span>
-          <a href="tel:+919494168733" class="orf-contact-value">+91 9494168733</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PUNE HEADQUARTERS</span>
-          <span class="orf-contact-text">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+      <div class="home-ff-bottom">
+        <div>&copy; 2026 One Roof Properties Pvt. Ltd. All rights reserved.</div>
+        <div class="home-ff-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
+        <div class="home-ff-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
       </div>
-    </div>
-
-    <!-- 2. Giant Horizontal Scrolling "ONE ROOF PROPERTIES" Banner (Sowitech Style) -->
-    <div class="orf-marquee-banner" aria-hidden="true">
-      <div class="orf-marquee-track">
-        <div class="orf-marquee-group">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-        <div class="orf-marquee-group" aria-hidden="true">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Bottom Copyright Bar -->
-    <div class="orf-bottom-bar">
-      <div class="orf-bottom-copy">&copy; 2026 One Roof Properties Pvt. Ltd. All Rights Reserved.</div>
-      <div class="orf-bottom-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
-      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank" rel="noopener noreferrer">Digitalize The Globe</a></div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- Video Modal -->
   <div class="video-modal-backdrop" id="videoModal" onclick="closeVideoModal(event)">
@@ -5261,11 +5036,7 @@
       }
 
       function triggerInteractionPause() {
-        stopAutoplay();
-        if (pauseTimeout) clearTimeout(pauseTimeout);
-        pauseTimeout = setTimeout(() => {
-          startAutoplay();
-        }, 1800);
+        startAutoplay();
       }
 
       // Arrow clicks
@@ -5314,9 +5085,16 @@
         triggerInteractionPause();
       }, { passive: true });
 
-      // Continuous Auto-Slider Engine
+      // Continuous Auto-Slider Engine (keeps sliding smoothly while visible)
+      let isInView = true;
+
       function startAutoplay() {
         stopAutoplay();
+        if (pauseTimeout) {
+          clearTimeout(pauseTimeout);
+          pauseTimeout = null;
+        }
+        if (!isInView || document.hidden) return;
         autoplayTimer = setInterval(() => {
           nextSlide();
         }, SLIDE_DURATION);
@@ -5329,26 +5107,24 @@
         }
       }
 
-      // Briefly pause on mouse hover, resume immediately on mouseleave
-      if (wrap) {
-        wrap.addEventListener('mouseenter', stopAutoplay);
-        wrap.addEventListener('mouseleave', startAutoplay);
-      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoplay();
+        else if (isInView) startAutoplay();
+      });
 
-      // Intersection Observer: ensure autoplay starts and keeps running smoothly when visible
+      // Intersection Observer: keep auto-sliding whenever gallery is visible
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
-            if (entry.isIntersecting) {
+            isInView = entry.isIntersecting;
+            if (isInView) {
               startAutoplay();
             } else {
               stopAutoplay();
             }
           });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.05 });
         observer.observe(stage);
-      } else {
-        startAutoplay();
       }
 
       updateCoverflow();
@@ -6515,13 +6291,14 @@
     }
   </style>
 
-  <a href="tel:+919494168733" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
+  <a href="tel:+918551977575" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
     <i class="fa-solid fa-phone" style="font-size: 20px;"></i>
   </a>
-  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
+  <a href="https://wa.me/918551977575?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
     <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
   </a>
 
+  <script src="assets/hero-logo.js" defer></script>
 </body>
 
 </html>

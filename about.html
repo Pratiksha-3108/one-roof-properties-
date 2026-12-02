@@ -293,69 +293,68 @@
       padding-bottom: 0 !important;
     }
 
-    /* ===== WHO WE ARE ===== */
+    /* ===== WHO WE ARE (3-COLUMN: LEFT CONTENT | MIDDLE BOTTOM-TO-TOP IMAGE | RIGHT CONTENT) ===== */
     #whoWeAreSection {
       background: #FAF8EE;
-      padding: 55px 24px 0;
+      padding: clamp(70px, 8vw, 110px) clamp(36px, 5.5vw, 84px) clamp(40px, 5vw, 72px) !important;
       position: relative;
       overflow: hidden;
     }
 
     .who-container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 64px;
+      grid-template-columns: 1fr minmax(290px, 0.95fr) 1fr;
+      gap: clamp(28px, 3.6vw, 54px);
       align-items: center;
     }
 
-    .who-left {
+    .who-left,
+    .who-right {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: center;
     }
 
     .who-tag {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .who-title {
       font-family: var(--head-font);
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-size: clamp(2.1rem, 3.1vw, 3rem);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.14;
       letter-spacing: -0.015em;
       color: var(--brand-navy-deep);
-      margin: 0 0 26px;
+      margin: 0 0 20px;
     }
 
     .who-desc {
       font-family: var(--body-font);
-      font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+      font-size: clamp(0.93rem, 1vw, 1rem);
       font-weight: 400;
-      line-height: 1.7;
+      line-height: 1.72;
       color: var(--brand-navy);
-      max-width: 580px;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
+      text-align: left;
     }
 
-    .who-stats-row {
+    .who-mini-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
       width: 100%;
-      max-width: 580px;
-      margin-top: 38px;
-      padding-top: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(70, 86, 101, 0.14);
     }
 
     .who-stat-item {
-      padding-right: 24px;
+      padding-right: 16px;
       border-right: 1px solid rgba(70, 86, 101, 0.14);
-    }
-
-    .who-stat-item:not(:first-child) {
-      padding-left: 28px;
     }
 
     .who-stat-item:last-child {
@@ -365,93 +364,226 @@
 
     .who-stat-num {
       font-family: var(--head-font);
-      font-size: clamp(2.2rem, 3vw, 2.9rem);
+      font-size: clamp(2rem, 2.6vw, 2.55rem);
       font-weight: 600;
       color: var(--brand-navy-deep);
-      line-height: 1.1;
+      line-height: 1.08;
       letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .who-stat-label {
       font-family: var(--body-font);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 400;
       color: var(--brand-navy);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .who-right {
+    /* Middle Column: Smooth & Slow Bottom-to-Top Curtain Image Reveal */
+    .who-center {
       position: relative;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
+      width: 100%;
     }
 
-    .who-visual-card {
+    .who-curtain-frame {
       position: relative;
       width: 100%;
-      max-width: 470px;
-      height: 550px;
+      height: clamp(440px, 58vh, 560px);
       border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 24px 55px rgba(70, 86, 101, 0.14);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      clip-path: inset(100% 0% 0% 0% round 26px);
+      -webkit-clip-path: inset(100% 0% 0% 0% round 26px);
+      transition: clip-path 1.55s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-clip-path 1.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 1.2s ease 0.25s;
+      will-change: clip-path;
     }
 
-    .who-visual-card img {
+    #whoWeAreSection.is-inview .who-curtain-frame {
+      clip-path: inset(0% 0% 0% 0% round 26px);
+      -webkit-clip-path: inset(0% 0% 0% 0% round 26px);
+      box-shadow: 0 24px 56px rgba(31, 52, 63, 0.14);
+    }
+
+    .who-curtain-reveal {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .who-curtain-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s ease;
+      object-position: center;
+      display: block;
+      transform: translateY(28px) scale(1.08);
+      will-change: transform;
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .who-visual-card:hover img {
-      transform: scale(1.04);
+    #whoWeAreSection.is-inview .who-curtain-img {
+      transform: translateY(0) scale(1);
     }
 
-    .who-visual-caption {
+    .who-curtain-edge {
       position: absolute;
-      right: 20px;
-      bottom: 16px;
-      font-family: var(--body-font);
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      z-index: 2;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.92) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      will-change: top, opacity;
     }
 
-    @media (max-width: 960px) {
+    #whoWeAreSection.is-inview .who-curtain-edge {
+      animation: whoCurtainRise 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes whoCurtainRise {
+      0% {
+        top: 100%;
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 0.9;
+      }
+
+      85% {
+        opacity: 0.85;
+      }
+
+      100% {
+        top: 0%;
+        opacity: 0;
+      }
+    }
+
+    /* Right Column: Channel Partner Plotting & Residential Pillars */
+    .who-pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .who-pillar-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(70, 86, 101, 0.12);
+    }
+
+    .who-pillar-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .who-pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .who-pillar-num {
+      font-family: var(--body-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--brand-gold);
+      background: rgba(94, 87, 27, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .who-pillar-title {
+      font-family: var(--head-font);
+      font-size: clamp(1.28rem, 1.55vw, 1.5rem);
+      font-weight: 600;
+      color: var(--brand-navy-deep);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .who-pillar-desc {
+      font-family: var(--body-font);
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--brand-navy);
+      margin: 0;
+      text-align: left;
+    }
+
+    /* Smooth Staggered Fade-Left (Left Column) & Fade-Right (Right Column) Animations */
+    .who-reveal {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--who-delay, 0s);
+      will-change: opacity, transform;
+    }
+
+    .who-left .who-reveal {
+      transform: translate3d(-44px, 0, 0);
+    }
+
+    .who-right .who-reveal {
+      transform: translate3d(44px, 0, 0);
+    }
+
+    #whoWeAreSection.is-inview .who-reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .who-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .who-curtain-frame,
+
+      .who-curtain-reveal {
+        clip-path: inset(0% 0% 0% 0% round 26px) !important;
+        -webkit-clip-path: inset(0% 0% 0% 0% round 26px) !important;
+        transition: none !important;
+      }
+
+      .who-curtain-img {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
       #whoWeAreSection {
-        padding: 55px 16px 0 !important;
+        padding: 55px 20px 36px !important;
       }
 
       .who-container {
         grid-template-columns: 1fr;
-        gap: 44px;
+        gap: 36px;
       }
 
-      .who-right {
-        justify-content: center;
-      }
-
-      .who-visual-card {
-        height: 440px;
-      }
-
-      .who-stats-row {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .who-stat-item,
-      .who-stat-item:not(:first-child) {
-        padding: 0 0 18px 0;
-        border-right: none;
-        border-bottom: 1px solid rgba(70, 86, 101, 0.14);
-      }
-
-      .who-stat-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
+      .who-curtain-frame {
+        height: 400px;
+        max-width: 520px;
       }
     }
 
@@ -815,227 +947,51 @@
       }
     }
 
-    /* ===== WHY CHOOSE US (Arched Timeline Layout — Brand Theme) ===== */
+    /* ===== WHY CHOOSE US (3-Column Plotting & Hand Showcase — Brand Theme) ===== */
     #whyOneRoofSection {
       position: relative;
-      background: #FAF8EE;
+      background: var(--bg-cream);
       color: var(--brand-navy);
-      padding: clamp(90px, 12vh, 140px) 0;
+      padding: 76px 0 36px;
       overflow: hidden;
       border-top: none !important;
       border-bottom: none !important;
     }
 
-    .wor-grid-bg {
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      opacity: 0.16;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(70, 86, 101, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 86, 101, 0.12) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-
     .wor-inner-wrap {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 56px);
+      padding: 0 clamp(24px, 4.5vw, 64px);
       position: relative;
       z-index: 2;
     }
 
-    /* Desktop Layout */
-    .wor-desktop-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(32px, 5vw, 70px);
-      position: relative;
-      min-height: 960px;
-    }
-
-    .wor-timeline-canvas {
-      position: relative;
-      width: 100%;
-      min-height: 960px;
-    }
-
-    .wor-curve-svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 400px;
-      height: 960px;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .wor-curve-svg path {
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .wor-arch-wrap {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 200px;
-      height: 240px;
-      border-radius: 0 120px 120px 0;
-      overflow: hidden;
-      background: #ffffff;
-      border: 2px solid rgba(94, 87, 27, 0.35);
-      box-shadow: 0 20px 48px rgba(70, 86, 101, 0.14);
-      transition: top 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 5;
-    }
-
-    .wor-arch-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: opacity 0.45s ease, transform 0.6s ease;
-    }
-
-    .wor-arch-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, rgba(31, 52, 63, 0.12) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .wor-step-item {
-      position: absolute;
-      display: flex;
-      align-items: flex-start;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .wor-step-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      flex-shrink: 0;
-      position: relative;
-      transition: all 0.5s ease;
-    }
-
-    .wor-step-item.is-active .wor-step-badge {
-      background: var(--brand-navy-deep);
-      color: #FAF8EE;
-      transform: scale(1.12);
-      box-shadow: 0 4px 14px rgba(31, 52, 63, 0.25);
-      outline: 4px solid rgba(94, 87, 27, 0.22);
-    }
-
-    .wor-step-item:not(.is-active) .wor-step-badge {
-      background: #ffffff;
-      color: var(--brand-navy);
-      border: 1.5px solid rgba(70, 86, 101, 0.24);
-      box-shadow: 0 3px 10px rgba(70, 86, 101, 0.06);
-    }
-
-    .wor-step-item:not(.is-active):hover .wor-step-badge {
-      background: var(--brand-navy-deep);
-      color: #FAF8EE;
-      border-color: var(--brand-navy-deep);
-      transform: scale(1.06);
-    }
-
-    .wor-step-text {
-      margin-left: 24px;
-      margin-top: 2px;
-    }
-
-    .wor-step-title {
-      font-family: var(--head-font);
-      font-size: clamp(1.25rem, 1.6vw, 1.45rem);
-      font-weight: 600;
-      line-height: 1.25;
-      margin: 0 0 6px;
-      letter-spacing: -0.01em;
-      transition: color 0.4s ease;
-    }
-
-    .wor-step-item.is-active .wor-step-title {
-      color: var(--brand-navy-deep);
-    }
-
-    .wor-step-item:not(.is-active) .wor-step-title {
-      color: var(--brand-muted);
-    }
-
-    .wor-step-item:not(.is-active):hover .wor-step-title {
-      color: var(--brand-navy-deep);
-    }
-
-    .wor-step-desc {
-      font-family: var(--body-font);
-      font-size: clamp(0.92rem, 1.05vw, 1rem);
-      font-weight: 400;
-      line-height: 1.7;
-      margin: 0;
-      transition: color 0.4s ease, opacity 0.4s ease;
-    }
-
-    .wor-step-item.is-active .wor-step-desc {
-      color: var(--brand-navy);
-      opacity: 1;
-    }
-
-    .wor-step-item:not(.is-active) .wor-step-desc {
-      color: var(--brand-muted);
-      opacity: 0.85;
-    }
-
-    /* Right Sticky Showcase */
-    .wor-showcase-col {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-
-    .wor-sticky-panel {
-      position: sticky;
-      top: clamp(90px, 12vh, 120px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: clamp(20px, 3vh, 36px) 16px 20px;
+    /* Left-Aligned Header matching Homepage Typography */
+    .wor-header {
+      text-align: left;
+      max-width: 680px;
+      margin: 0 0 clamp(14px, 2.2vw, 26px) 0;
     }
 
     .wor-eyebrow-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      display: inline-block;
       font-family: var(--body-font);
       font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--brand-gold);
-      margin-bottom: 14px;
+      margin: 0 0 12px 0;
     }
 
     .wor-main-title {
       font-family: var(--head-font);
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.015em;
       color: var(--brand-navy-deep);
-      margin: 0 0 18px;
+      margin: 0 0 14px 0;
     }
 
     .wor-gold-accent {
@@ -1045,199 +1001,249 @@
 
     .wor-main-desc {
       font-family: var(--body-font);
-      font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
       font-weight: 400;
       line-height: 1.7;
       color: var(--brand-navy);
-      max-width: 440px;
-      margin: 0 auto 14px;
+      max-width: 620px;
+      margin: 0 !important;
     }
 
-    .wor-villa-wrap {
-      position: relative;
-      width: 100%;
-      display: flex;
-      justify-content: center;
+    /* 3-Column Feature + Center Simple Plot Photo Grid */
+    .wor-showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 0.95fr) minmax(260px, 1fr);
+      gap: clamp(22px, 3vw, 40px);
       align-items: center;
-      margin-top: -45px;
     }
 
-    .wor-villa-img {
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 32px rgba(31, 52, 63, 0.16));
-      animation: worFloat 5s ease-in-out infinite;
-      transition: transform 0.4s ease;
-    }
-
-    .wor-villa-img:hover {
-      transform: scale(1.04);
-    }
-
-    @keyframes worFloat {
-
-      0%,
-      100% {
-        transform: translateY(0px);
-      }
-
-      50% {
-        transform: translateY(-10px);
-      }
-    }
-
-    /* Mobile / Tablet Accordion Layout */
-    .wor-mobile-layout {
-      display: none;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .wor-mobile-header {
-      text-align: center;
-    }
-
-    .wor-mobile-track {
-      position: relative;
-      padding-left: clamp(24px, 6vw, 32px);
-    }
-
-    .wor-mobile-line {
-      position: absolute;
-      left: 15px;
-      top: 14px;
-      bottom: 24px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--brand-gold) 0%, rgba(94, 87, 27, 0.4) 70%, rgba(70, 86, 101, 0.15) 100%);
-    }
-
-    .wor-mobile-list {
+    .wor-col {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: clamp(18px, 2.4vw, 28px);
     }
 
-    .wor-mobile-card {
-      position: relative;
+    /* Smooth Fade-Left (Left Boxes) & Fade-Right (Right Boxes) */
+    .wor-col-left .wor-feature-item {
+      opacity: 0;
+      transform: translate3d(-44px, 0, 0);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .wor-col-right .wor-feature-item {
+      opacity: 0;
+      transform: translate3d(44px, 0, 0);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .wor-col .wor-feature-item:nth-child(1) {
+      transition-delay: 0.08s, 0.08s, 0s, 0s, 0s;
+    }
+
+    .wor-col .wor-feature-item:nth-child(2) {
+      transition-delay: 0.22s, 0.22s, 0s, 0s, 0s;
+    }
+
+    #whyOneRoofSection.is-inview .wor-feature-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Refined Editorial Box Style */
+    .wor-feature-item {
       display: flex;
       align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+      padding: 22px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(70, 86, 101, 0.12);
+      border-left: 3px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 8px 24px rgba(31, 52, 63, 0.05);
       cursor: pointer;
     }
 
-    .wor-mobile-badge {
-      position: absolute;
-      left: -24px;
-      top: 14px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
+    .wor-feature-item:hover,
+    .wor-feature-item.is-active {
+      background: #ffffff;
+      border-color: rgba(197, 160, 89, 0.32);
+      border-left-color: #c5a059;
+      box-shadow: 0 16px 36px rgba(31, 52, 63, 0.1);
+    }
+
+    #whyOneRoofSection.is-inview .wor-feature-item:hover,
+    #whyOneRoofSection.is-inview .wor-feature-item.is-active {
+      transform: translate3d(0, -4px, 0);
+      transition-delay: 0s;
+    }
+
+    .wor-feat-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #F4EFE3;
+      color: var(--brand-navy-deep);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
+      font-size: 1.12rem;
+      transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
     }
 
-    .wor-mobile-card.is-active .wor-mobile-badge {
+    .wor-feature-item:hover .wor-feat-icon,
+    .wor-feature-item.is-active .wor-feat-icon {
       background: var(--brand-navy-deep);
       color: #FAF8EE;
-      outline: 4px solid rgba(94, 87, 27, 0.22);
-      box-shadow: 0 4px 12px rgba(31, 52, 63, 0.2);
+      border-color: var(--brand-navy-deep);
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(31, 52, 63, 0.22);
     }
 
-    .wor-mobile-card:not(.is-active) .wor-mobile-badge {
-      background: #ffffff;
-      color: var(--brand-navy);
-      border: 1.5px solid rgba(70, 86, 101, 0.22);
-      box-shadow: 0 2px 8px rgba(70, 86, 101, 0.05);
+    .wor-feat-content {
+      flex: 1;
+      min-width: 0;
     }
 
-    .wor-mobile-body {
-      width: 100%;
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: all 0.35s ease;
-      border: 1px solid rgba(70, 86, 101, 0.14);
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .wor-mobile-card.is-active .wor-mobile-body {
-      background: #ffffff;
-      border-color: rgba(94, 87, 27, 0.45);
-      box-shadow: 0 12px 30px rgba(70, 86, 101, 0.12);
-    }
-
-    .wor-mobile-card-title {
+    .wor-feat-title {
       font-family: var(--head-font);
-      font-size: 1.2rem;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem);
       font-weight: 600;
-      line-height: 1.25;
-      margin: 0 0 6px;
-      color: var(--brand-muted);
-      transition: color 0.3s ease;
-    }
-
-    .wor-mobile-card.is-active .wor-mobile-card-title {
+      line-height: 1.28;
+      letter-spacing: -0.01em;
       color: var(--brand-navy-deep);
+      margin: 0 0 6px 0;
     }
 
-    .wor-mobile-card-desc {
+    .wor-feat-desc {
       font-family: var(--body-font);
-      font-size: 0.9rem;
-      line-height: 1.65;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem);
+      font-weight: 400;
+      line-height: 1.62;
       color: var(--brand-navy);
       margin: 0;
     }
 
-    .wor-mobile-card-thumb {
-      margin-top: 14px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(94, 87, 27, 0.25);
-      box-shadow: 0 6px 18px rgba(70, 86, 101, 0.1);
-      display: none;
-    }
-
-    .wor-mobile-card.is-active .wor-mobile-card-thumb {
-      display: block;
-    }
-
-    .wor-mobile-card-thumb img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-    }
-
-    .wor-mobile-villa-bottom {
+    /* Center Simple Plot Image — Direct Bottom-to-Upside Reveal */
+    .wor-center-visual {
+      position: relative;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding-top: 10px;
-    }
-
-    .wor-mobile-villa-bottom img {
-      max-width: 320px;
       width: 100%;
-      height: auto;
-      filter: drop-shadow(0 14px 26px rgba(31, 52, 63, 0.16));
     }
 
-    @media (max-width: 1023px) {
-      .wor-desktop-grid {
-        display: none !important;
+    .wor-plot-curtain {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 22px;
+      overflow: hidden;
+      background: transparent;
+      box-shadow: 0 22px 54px rgba(31, 52, 63, 0.14);
+      clip-path: inset(100% 0% 0% 0% round 22px);
+      -webkit-clip-path: inset(100% 0% 0% 0% round 22px);
+      transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: clip-path;
+    }
+
+    #whyOneRoofSection.is-inview .wor-plot-curtain {
+      clip-path: inset(0% 0% 0% 0% round 22px);
+      -webkit-clip-path: inset(0% 0% 0% 0% round 22px);
+    }
+
+    .wor-plot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.06);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #whyOneRoofSection.is-inview .wor-plot-photo {
+      transform: scale(1);
+    }
+
+    .wor-plot-curtain:hover .wor-plot-photo {
+      transform: scale(1.04);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 1080px) {
+      .wor-showcase-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 24px;
       }
 
-      .wor-mobile-layout {
-        display: flex !important;
+      .wor-center-visual {
+        grid-column: 1 / -1;
+        order: -1;
+        margin: 0 auto 8px;
       }
 
-      .wor-grid-bg {
-        width: 100%;
+      .wor-plot-curtain {
+        max-width: 440px;
+        aspect-ratio: 16 / 10;
+      }
+
+      .wor-col {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wor-inner-wrap {
+        padding: 0;
+      }
+
+      .wor-header {
+        margin-bottom: 24px;
+      }
+
+      .wor-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .wor-plot-curtain {
+        max-width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 18px;
+      }
+
+      .wor-col {
+        gap: 14px;
+      }
+
+      .wor-feature-item {
+        padding: 18px;
+        gap: 14px;
+      }
+
+      .wor-feat-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .wor-col-left .wor-feature-item,
+      .wor-col-right .wor-feature-item,
+      .wor-plot-photo {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .wor-plot-curtain {
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
       }
     }
 
@@ -1583,7 +1589,7 @@
     }
 
     .team-card {
-      --w: clamp(170px, min(16vw, 25vh), 235px);
+      --w: clamp(210px, min(19.5vw, 31vh), 285px);
       flex: 0 0 var(--w);
       width: var(--w);
       position: relative;
@@ -2281,6 +2287,178 @@
         transition: background 0.3s ease;
       }
     }
+
+    /* ===================================================================== */
+    /* HOMEPAGE DESIGN SYSTEM PARITY (EXCLUDING #coreValuesSection)          */
+    /* ===================================================================== */
+
+    /* 1. Homepage Section Margin & Padding Rhythm (76px top desktop, 50px mobile) */
+    #whoWeAreSection,
+    #whyOneRoofSection,
+    #processSection {
+      margin: 0 !important;
+      padding: 76px 0 0 0 !important;
+      background-color: var(--bg-cream) !important;
+    }
+
+    #whoWeAreSection {
+      padding: 76px clamp(24px, 4.5vw, 64px) 0 clamp(24px, 4.5vw, 64px) !important;
+    }
+
+    #visionMissionSection,
+    #teamSection,
+    .team-split-section {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+
+      #whoWeAreSection,
+      #whyOneRoofSection,
+      #processSection {
+        margin: 0 !important;
+        padding: 50px 20px 0 20px !important;
+      }
+    }
+
+    /* 2. Homepage Eyebrows / Subtitles */
+    .who-tag,
+    .vm-overline,
+    .wor-eyebrow-tag,
+    .proc-eyebrow,
+    .team-eyebrow {
+      font-family: var(--body-font) !important;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.28em !important;
+      text-transform: uppercase !important;
+      color: var(--brand-gold) !important;
+      margin: 0 0 12px 0 !important;
+    }
+
+    /* 3. Homepage Section Titles (H2) */
+    .who-title,
+    .vm-heading,
+    .wor-main-title,
+    .proc-heading,
+    .team-title {
+      font-family: var(--head-font) !important;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.015em !important;
+      color: var(--brand-navy-deep) !important;
+      margin: 0 0 14px 0 !important;
+    }
+
+    @media (max-width: 768px) {
+
+      .who-title,
+      .vm-heading,
+      .wor-main-title,
+      .proc-heading,
+      .team-title {
+        font-size: clamp(1.85rem, 5.5vw, 2.3rem) !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+      }
+    }
+
+    /* 4. Homepage Section Descriptions / Body Content */
+    .who-desc,
+    .vm-desc,
+    .wor-main-desc,
+    .proc-desc,
+    .team-subtitle {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.7 !important;
+      color: var(--brand-navy) !important;
+      margin: 0 0 24px 0 !important;
+    }
+
+    /* 5. Homepage Card & Step Titles */
+    .who-pillar-title,
+    .wor-feat-title,
+    .proc-step-title,
+    .team-person-name {
+      font-family: var(--head-font) !important;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.28 !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* 6. Homepage Card & Step Descriptions */
+    .who-pillar-desc,
+    .wor-feat-desc,
+    .proc-step-desc,
+    .team-bio {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.62 !important;
+    }
+
+    /* 7. Homepage Button Shape, Size & Borderless Shutter Hover */
+    .proc-btn {
+      position: relative !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      min-height: 48px !important;
+      padding: 12px 28px !important;
+      border-radius: 999px !important;
+      background: var(--brand-navy-deep) !important;
+      color: #FAF8EE !important;
+      border: none !important;
+      outline: none !important;
+      font-family: var(--body-font) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.8px !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      z-index: 1 !important;
+      box-shadow: 0 4px 16px rgba(31, 52, 63, 0.16) !important;
+      transition: color 0.4s ease, background-color 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+    }
+
+    .proc-btn::before {
+      content: '' !important;
+      position: absolute !important;
+      inset: -2px !important;
+      border-radius: inherit !important;
+      background: #c5a059 !important;
+      z-index: 1 !important;
+      transform: scaleX(0) !important;
+      transform-origin: right center !important;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .proc-btn:hover::before {
+      transform: scaleX(1) !important;
+      transform-origin: left center !important;
+    }
+
+    .proc-btn>* {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    .proc-btn:hover {
+      background: #c5a059 !important;
+      color: #ffffff !important;
+      border: none !important;
+      outline: none !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 28px rgba(197, 160, 89, 0.4) !important;
+    }
   </style>
 </head>
 
@@ -2297,8 +2475,7 @@
           <li class="dropdown-parent" style="position: relative;"
             onmouseenter="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='block'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(180deg)';"
             onmouseleave="const m=this.querySelector('.prop-dropdown'); if(m) m.style.display='none'; const c=this.querySelector('.prop-caret'); if(c) c.style.transform='rotate(0deg)';">
-            <a href="properties.html"
-              style="display: flex; align-items: center; gap: 6px;">
+            <a href="properties.html" style="display: flex; align-items: center; gap: 6px;">
               Properties <i class="fa-solid fa-chevron-down prop-caret"
                 style="font-size: 0.65rem; color: #b3b6b7; transition: transform 0.25s ease;"></i>
             </a>
@@ -2309,7 +2486,8 @@
                   style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
                   onmouseover="this.style.background='rgba(255,255,255,0.08)';"
                   onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                  <span
+                    style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
                     <i class="fa-solid fa-building-user" style="color: #60a5fa;"></i> Residential Properties
                   </span>
                   <span style="font-size: 0.72rem; color: #60a5fa; font-weight: 600;">(3) &rarr;</span>
@@ -2317,15 +2495,18 @@
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
                   <a href="residential-1.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; The Grand
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; The Grand
                     Emerald (3-4 BHK)</a>
                   <a href="residential-2.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Palm Crest
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Palm Crest
                     Villas (4 BHK)</a>
                   <a href="residential-3.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyline
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Skyline
                     Imperial (5 BHK)</a>
                 </div>
               </div>
@@ -2334,7 +2515,8 @@
                   style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ffffff !important; font-weight: 700; transition: background 0.15s ease;"
                   onmouseover="this.style.background='rgba(255,255,255,0.08)';"
                   onmouseout="this.style.background='transparent';">
-                  <span style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
+                  <span
+                    style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; color: #ffffff;">
                     <i class="fa-solid fa-map-location-dot" style="color: #c5a059;"></i> Plotting Developments
                   </span>
                   <span style="font-size: 0.72rem; color: #c5a059; font-weight: 600;">(3) &rarr;</span>
@@ -2342,15 +2524,18 @@
                 <div style="padding-left: 28px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
                   <a href="plotting-1.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Green
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Green
                     Valley Township Plots</a>
                   <a href="plotting-2.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Royal
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Royal
                     Meadows Farmhouse Plots</a>
                   <a href="plotting-3.html"
                     style="font-size: 0.82rem; color: #e2e8f0 !important; text-decoration: none; padding: 3px 0; transition: color 0.2s ease, transform 0.2s ease;"
-                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';" onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Metro
+                    onmouseover="this.style.color='#c5a059'; this.style.transform='translateX(3px)';"
+                    onmouseout="this.style.color='#e2e8f0'; this.style.transform='translateX(0)';">&bull; Metro
                     Boulevard Commercial Plots</a>
                 </div>
               </div>
@@ -2360,7 +2545,7 @@
 
         <div class="header-logo">
           <a href="index.html">
-            <img src="assets/one_roof_page-0001.png?v=original" id="navbarLogoImg" alt="One Roof Properties">
+            <img src="assets/Logo%20File_Black%20%26%20White-02.png" id="navbarLogoImg" alt="One Roof Properties">
           </a>
         </div>
 
@@ -2390,8 +2575,6 @@
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal
                       Information</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title
-                      &amp; RERA Guidance</div>
                   </div>
                 </a>
                 <div style="height: 1px; background: rgba(179, 182, 183, 0.16); margin: 6px 0;"></div>
@@ -2406,8 +2589,6 @@
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help
                     </div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans,
-                      Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
@@ -2509,9 +2690,9 @@
 
       <!-- Drawer Footer Actions -->
       <div class="mobile-drawer-actions">
-        <a href="tel:9494168733" class="mobile-drawer-call">
+        <a href="tel:8551977575" class="mobile-drawer-call">
           <i class="fa-solid fa-phone"></i>
-          <span>+91 949-416-8733</span>
+          <span>+91 855-197-7575</span>
         </a>
         <a href="contact.html" class="mobile-drawer-cta">
           <span>Book A Consultation</span>
@@ -2531,35 +2712,59 @@
   <!-- ======================== WHO WE ARE ======================== -->
   <section id="whoWeAreSection">
     <div class="who-container">
+
+      <!-- Left Column: Channel Partner Identity & Narrative -->
       <div class="who-left">
-        <div class="who-tag">Who We Are</div>
-        <h2 class="who-title">Your Property Journey,<br>All Under One Roof.</h2>
-        <p class="who-desc">At One Roof Properties, we believe finding the right property should be a confident and
-          rewarding experience. Whether you are searching for your dream home, exploring residential plots or
-          considering a property resale, we bring relevant opportunities and personalised assistance together in one
-          place.</p>
-        <p class="who-desc">Our approach centres on understanding your needs, helping you explore suitable options and
-          guiding you through your property journey with clarity and care.</p>
-        <div class="who-stats-row">
-          <div class="who-stat-item">
-            <div class="who-stat-num">100%</div>
-            <div class="who-stat-label">Customer-First Approach</div>
+        <div class="who-tag who-reveal" style="--who-delay: 0.05s;">Who We Are</div>
+        <h2 class="who-title who-reveal" style="--who-delay: 0.14s;">Your Trusted Channel Partner for Homes &amp; Plots.
+        </h2>
+        <p class="who-desc who-reveal" style="--who-delay: 0.24s;">As Pune's dedicated real estate channel partner, One
+          Roof Properties bridges homebuyers and land investors directly with MahaRERA-verified residential developments
+          and clear-title PMRDA-sanctioned NA plots from leading developers.</p>
+        <p class="who-desc who-reveal" style="--who-delay: 0.34s;">Every project we represent is carefully shortlisted
+          for location growth, legal clarity, and enduring value—bringing honest advisory together under one roof.</p>
+      </div>
+
+      <!-- Middle Column: Bottom-to-Top Slow Smooth Curtain Image Reveal -->
+      <div class="who-center">
+        <div class="who-curtain-frame" id="whoCurtainFrame">
+          <div class="who-curtain-reveal" id="whoCurtainReveal">
+            <img src="assets/about_about.webp" alt="One Roof Properties Channel Partner Advisory &amp; Client Trust"
+              class="who-curtain-img" loading="eager" decoding="async">
           </div>
-          <div class="who-stat-item">
-            <div class="who-stat-num">18+</div>
-            <div class="who-stat-label">Years of Real Estate<br>Expertise</div>
-          </div>
-          <div class="who-stat-item">
-            <div class="who-stat-num">1,450+</div>
-            <div class="who-stat-label">Properties &amp; Plots<br>Guided</div>
-          </div>
+          <span class="who-curtain-edge" aria-hidden="true"></span>
         </div>
       </div>
+
+      <!-- Right Column: Residential & Plotting Focus -->
       <div class="who-right">
-        <div class="who-visual-card">
-          <img src="assets/about_about.webp" alt="One Roof Properties Team &amp; Client Trust">
+        <div class="who-pillar-list">
+          <div class="who-pillar-item who-reveal" style="--who-delay: 0.18s;">
+            <div class="who-pillar-head">
+              <h3 class="who-pillar-title">Residential Projects</h3>
+            </div>
+            <p class="who-pillar-desc">Direct channel access to curated 2, 3 &amp; 4 BHK luxury apartments, duplex
+              penthouses, and gated villa communities from Pune's trusted builders.</p>
+          </div>
+
+          <div class="who-pillar-item who-reveal" style="--who-delay: 0.30s;">
+            <div class="who-pillar-head">
+              <h3 class="who-pillar-title">Plotting Developments</h3>
+            </div>
+            <p class="who-pillar-desc">Handpicked PMRDA-sanctioned NA residential plots, weekend farmhouse estates, and
+              high-appreciation land corridors with clean 7/12 extracts.</p>
+          </div>
+
+          <div class="who-pillar-item who-reveal" style="--who-delay: 0.42s;">
+            <div class="who-pillar-head">
+              <h3 class="who-pillar-title">Transparent Closure</h3>
+            </div>
+            <p class="who-pillar-desc">From curated site tours and price negotiation to legal checks, NRI home loans,
+              and final registration—guided with clarity at every milestone.</p>
+          </div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -2675,161 +2880,82 @@
 
   <!-- ======================== WHY CHOOSE US ======================== -->
   <section id="whyOneRoofSection" aria-label="Why Choose One Roof Properties">
-    <div class="wor-grid-bg" aria-hidden="true"></div>
     <div class="wor-inner-wrap">
 
-      <!-- Desktop Interactive View -->
-      <div class="wor-desktop-grid">
-        <!-- Left: Interactive Arched Timeline Column -->
-        <div class="wor-timeline-canvas" id="worCanvas">
-          <svg class="wor-curve-svg" viewBox="0 0 400 960" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="worLineGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#5e571b" stop-opacity="0.2"></stop>
-                <stop offset="10%" stop-color="#5e571b" stop-opacity="1"></stop>
-                <stop offset="90%" stop-color="#5e571b" stop-opacity="1"></stop>
-                <stop offset="100%" stop-color="#5e571b" stop-opacity="0.2"></stop>
-              </linearGradient>
-            </defs>
-            <path id="worSvgPath" d="M 80 0 V -20 A 140 140 0 0 1 80 260 V 950 C 80 980, 40 1000, 0 1000"
-              stroke="url(#worLineGrad)" stroke-width="2.5" fill="none"></path>
-          </svg>
+      <!-- Left-Aligned Section Header -->
+      <div class="wor-header">
+        <span class="wor-eyebrow-tag">Why Choose One Roof</span>
+        <h2 class="wor-main-title">
+          The One Roof <span class="wor-gold-accent">Advantage</span>
+        </h2>
+        <p class="wor-main-desc">
+          Beyond simple brokering — we deliver PMRDA-sanctioned NA plots, curated residential homes, and clear-title
+          advisory from discovery to registration.
+        </p>
+      </div>
 
-          <!-- Dynamic Sliding Arch Photo Wrap -->
-          <div class="wor-arch-wrap" id="worArchWrap" style="top: 0px;">
-            <img id="worArchImg" src="assets/why-hero-bg.png" alt="Everything Under One Roof" loading="lazy">
-          </div>
+      <!-- 3-Column Feature Showcase with Center Plot-in-Hand Visual -->
+      <div class="wor-showcase-grid">
 
-          <!-- Step 1 (y: 120) -->
-          <div class="wor-step-item wor-desktop-item is-active" data-index="0"
-            style="left: 204px; top: 104px; width: 320px; z-index: 30;">
-            <div class="wor-step-badge">1</div>
-            <div class="wor-step-text">
-              <h4 class="wor-step-title">Everything Under One Roof</h4>
-              <p class="wor-step-desc" style="max-width: 260px;">Residential, plotting and resale property solutions in
+        <!-- Left Features (2) -->
+        <div class="wor-col wor-col-left">
+          <div class="wor-feature-item is-active" data-wor-index="0">
+            <div class="wor-feat-icon" aria-hidden="true">
+              <i class="fa-solid fa-house-chimney"></i>
+            </div>
+            <div class="wor-feat-content">
+              <h3 class="wor-feat-title">Everything Under One Roof</h3>
+              <p class="wor-feat-desc">PMRDA-sanctioned NA plots, gated residences, and resale opportunities curated in
                 one place.</p>
             </div>
           </div>
 
-          <!-- Step 2 (y: 340) -->
-          <div class="wor-step-item wor-desktop-item" data-index="1"
-            style="left: 64px; top: 324px; width: 400px; z-index: 20;">
-            <div class="wor-step-badge">2</div>
-            <div class="wor-step-text">
-              <h4 class="wor-step-title">Personalized Property Assistance</h4>
-              <p class="wor-step-desc" style="max-width: 300px;">Property suggestions based on your requirements,
-                preferences and budget.</p>
+          <div class="wor-feature-item" data-wor-index="1">
+            <div class="wor-feat-icon" aria-hidden="true">
+              <i class="fa-solid fa-compass-drafting"></i>
             </div>
-          </div>
-
-          <!-- Step 3 (y: 560) -->
-          <div class="wor-step-item wor-desktop-item" data-index="2"
-            style="left: 64px; top: 544px; width: 400px; z-index: 20;">
-            <div class="wor-step-badge">3</div>
-            <div class="wor-step-text">
-              <h4 class="wor-step-title">Transparent Approach</h4>
-              <p class="wor-step-desc" style="max-width: 300px;">Clear communication and straightforward property
-                information.</p>
-            </div>
-          </div>
-
-          <!-- Step 4 (y: 780) -->
-          <div class="wor-step-item wor-desktop-item" data-index="3"
-            style="left: 64px; top: 764px; width: 400px; z-index: 20;">
-            <div class="wor-step-badge">4</div>
-            <div class="wor-step-text">
-              <h4 class="wor-step-title">Local Market Understanding</h4>
-              <p class="wor-step-desc" style="max-width: 300px;">Guidance to explore property opportunities in your
-                preferred locations.</p>
+            <div class="wor-feat-content">
+              <h3 class="wor-feat-title">Personalized Plot &amp; Home Advisory</h3>
+              <p class="wor-feat-desc">Tailored land and residential shortlists aligned with your location goals,
+                timeline, and budget.</p>
             </div>
           </div>
         </div>
 
-        <!-- Right: Sticky Advantage Header & 3D Model Showcase -->
-        <div class="wor-showcase-col">
-          <div class="wor-sticky-panel">
-            <span class="wor-eyebrow-tag eyebrow-style">Why One Roof Properties</span>
-            <h2 class="wor-main-title">
-              The One Roof <span class="wor-gold-accent">Advantage</span>
-            </h2>
-            <p class="wor-main-desc">
-              Beyond simple brokering we offer complete lifecycle management.
-            </p>
-            <div class="wor-villa-wrap">
-              <img src="assets/house-hand.png" alt="One Roof Luxury Property Model" class="wor-villa-img">
+        <!-- Center Simple Plot Photo (Opens Smoothly Bottom to Upside) -->
+        <div class="wor-center-visual">
+          <div class="wor-plot-curtain">
+            <img src="assets/plotting/plotting-5.webp" alt="Demarcated NA Plotting Layout" class="wor-plot-photo"
+              loading="lazy">
+          </div>
+        </div>
+
+        <!-- Right Features (2) -->
+        <div class="wor-col wor-col-right">
+          <div class="wor-feature-item" data-wor-index="2">
+            <div class="wor-feat-icon" aria-hidden="true">
+              <i class="fa-solid fa-file-shield"></i>
+            </div>
+            <div class="wor-feat-content">
+              <h3 class="wor-feat-title">Transparent Legal Clarity</h3>
+              <p class="wor-feat-desc">Verified 7/12 extracts, clean title history, and straightforward documentation
+                with zero hidden terms.</p>
+            </div>
+          </div>
+
+          <div class="wor-feature-item" data-wor-index="3">
+            <div class="wor-feat-icon" aria-hidden="true">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="wor-feat-content">
+              <h3 class="wor-feat-title">Local Market Understanding</h3>
+              <p class="wor-feat-desc">On-ground insight into Pune&rsquo;s fastest-growing residential zones and
+                high-appreciation land corridors.</p>
             </div>
           </div>
         </div>
+
       </div>
-
-      <!-- Mobile / Tablet Layout -->
-      <div class="wor-mobile-layout">
-        <div class="wor-mobile-header">
-          <span class="wor-eyebrow-tag eyebrow-style">Why One Roof Properties</span>
-          <h2 class="wor-main-title">
-            The One Roof <span class="wor-gold-accent">Advantage</span>
-          </h2>
-          <p class="wor-main-desc">
-            Beyond simple brokering we offer complete lifecycle management.
-          </p>
-        </div>
-
-        <div class="wor-mobile-track">
-          <div class="wor-mobile-line" aria-hidden="true"></div>
-          <div class="wor-mobile-list">
-            <div class="wor-mobile-card is-active" data-index="0">
-              <div class="wor-mobile-badge">1</div>
-              <div class="wor-mobile-body">
-                <h4 class="wor-mobile-card-title">Everything Under One Roof</h4>
-                <p class="wor-mobile-card-desc">Residential, plotting and resale property solutions in one place.</p>
-                <div class="wor-mobile-card-thumb">
-                  <img src="assets/why-hero-bg.png" alt="Everything Under One Roof">
-                </div>
-              </div>
-            </div>
-
-            <div class="wor-mobile-card" data-index="1">
-              <div class="wor-mobile-badge">2</div>
-              <div class="wor-mobile-body">
-                <h4 class="wor-mobile-card-title">Personalized Property Assistance</h4>
-                <p class="wor-mobile-card-desc">Property suggestions based on your requirements, preferences and budget.
-                </p>
-                <div class="wor-mobile-card-thumb">
-                  <img src="assets/why-handshake.png" alt="Personalized Property Assistance">
-                </div>
-              </div>
-            </div>
-
-            <div class="wor-mobile-card" data-index="2">
-              <div class="wor-mobile-badge">3</div>
-              <div class="wor-mobile-body">
-                <h4 class="wor-mobile-card-title">Transparent Approach</h4>
-                <p class="wor-mobile-card-desc">Clear communication and straightforward property information.</p>
-                <div class="wor-mobile-card-thumb">
-                  <img src="assets/why-testimonial_1.png" alt="Transparent Approach">
-                </div>
-              </div>
-            </div>
-
-            <div class="wor-mobile-card" data-index="3">
-              <div class="wor-mobile-badge">4</div>
-              <div class="wor-mobile-body">
-                <h4 class="wor-mobile-card-title">Local Market Understanding</h4>
-                <p class="wor-mobile-card-desc">Guidance to explore property opportunities in your preferred locations.
-                </p>
-                <div class="wor-mobile-card-thumb">
-                  <img src="assets/why-building_left.png" alt="Local Market Understanding">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="wor-mobile-villa-bottom">
-          <img src="assets/house-hand.png" alt="One Roof Luxury Property Model">
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -2841,7 +2967,7 @@
         <h2 class="proc-heading">We have the best team and the best process</h2>
         <p class="proc-desc">From first conversation to keys in hand, our structured approach keeps every project
           transparent, efficient, and aligned with your expectations.</p>
-        <a href="contact.html" class="proc-btn">Get Started</a>
+        <a href="contact.html" class="proc-btn"><span>Get Started</span></a>
       </div>
 
       <div class="proc-timeline-col" id="procTimelineCol">
@@ -3393,136 +3519,110 @@
     }
   </style>
 
-  <footer class="orf-footer" id="orfFooter" aria-label="One Roof Properties Footer">
-    <!-- Scroll To Top Button -->
-    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-      aria-label="Scroll to top of page">
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <!-- 1. Main Footer Navigation Grid (Sowitech Style) -->
-    <div class="orf-footer-main">
-      <!-- Column 1: Brand, Logo Badge & Vision -->
-      <div class="orf-brand-col">
-        <a href="index.html" class="orf-logo-badge" aria-label="One Roof Properties Home">
-          <img src="assets/one-roof-logo-dark.png" alt="One Roof Properties Logo" class="orf-badge-logo">
+  <link rel="stylesheet" href="assets/cta-footer.css">
+  <div id="homeCtaFooterWrap" style="background-image: url('assets/pune-luxury-villas.jpg');">
+    <section class="home-cta-hero" aria-label="Call to Action">
+      <div class="home-cta-badge" aria-hidden="true">
+        <i class="fa-solid fa-house-chimney"></i>
+      </div>
+      <h2 class="home-cta-title">
+        Start Your Property Journey with Complete Clarity.
+      </h2>
+      <p class="home-cta-desc">
+        Connect with our dedicated Pune channel partner advisors for curated residential homes, gated villas, and
+        transparent end-to-end assistance.
+      </p>
+      <div class="home-cta-actions">
+        <a href="properties.html" class="home-cta-btn-primary">
+          <span>Explore Properties</span>
         </a>
-        <h3 class="orf-brand-quote">
-          “Curating Pune's Prime Sanctioned Plots &amp; Luxury Estates”
-        </h3>
-        <p class="orf-brand-desc">
-          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke
-          luxury villas, and verified end-to-end property advisory under one trusted roof.
-        </p>
-        <div class="orf-trust-row">
-          <span class="orf-trust-pill"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485</span>
-          <span class="orf-trust-pill"><i class="fa-solid fa-check-circle"></i> PMRDA Specialist</span>
+        <a href="contact.html" class="home-cta-btn-secondary">
+          <span>Book A Consultation</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-float-footer" id="orfFooter" aria-label="One Roof Properties Footer">
+      <button class="home-ff-scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        aria-label="Scroll to top of page">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <div class="home-ff-grid">
+        <div class="home-ff-brand">
+          <a href="index.html" class="home-ff-logo-link" aria-label="One Roof Properties Home">
+            <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties Logo" class="home-ff-logo">
+          </a>
+          <p class="home-ff-brand-desc">
+            Pune&rsquo;s trusted real estate channel partner for luxury residences, PMRDA-sanctioned plots, and
+            end-to-end advisory.
+          </p>
+          <div class="home-ff-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn"
+              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn"
+              aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn"
+              aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://wa.me/918551977575" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn"
+              aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Quick Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Useful Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="properties.html?type=residential">Residential Projects</a></li>
+            <li><a href="properties.html?type=plotting">Plotting Developments</a></li>
+            <li><a href="legal-information.html">Legal Information</a></li>
+            <li><a href="loan-help.html">Loan Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Contact</h4>
+          <div class="home-ff-contact-list">
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Email</span>
+              <a href="mailto:contact@oneroofproperties.com"
+                class="home-ff-contact-val">contact@oneroofproperties.com</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Phone</span>
+              <a href="tel:+918551977575" class="home-ff-contact-val">+91 8551977575</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Pune Office</span>
+              <span class="home-ff-contact-addr">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Column 2: Quick Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">QUICK LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Useful Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">USEFUL LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="plotting.html">Sanctioned Plots</a></li>
-          <li><a href="properties.html">Luxury Residences</a></li>
-          <li><a href="loan-help.html">Loan Assistance</a></li>
-          <li><a href="legal-information.html">Legal Information</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Contact & Socials -->
-      <div class="orf-contact-col">
-        <div class="orf-social-row">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
-            aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
-            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
-            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn"
-            aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">EMAIL ADDRESS</span>
-          <a href="mailto:contact@oneroofproperties.com" class="orf-contact-value">contact@oneroofproperties.com</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PHONE NO.</span>
-          <a href="tel:+919494168733" class="orf-contact-value">+91 9494168733</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PUNE HEADQUARTERS</span>
-          <span class="orf-contact-text">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+      <div class="home-ff-bottom">
+        <div>&copy; 2026 One Roof Properties Pvt. Ltd. All rights reserved.</div>
+        <div class="home-ff-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
+        <div class="home-ff-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
       </div>
-    </div>
-
-    <!-- 2. Giant Horizontal Scrolling "ONE ROOF PROPERTIES" Banner (Sowitech Style) -->
-    <div class="orf-marquee-banner" aria-hidden="true">
-      <div class="orf-marquee-track">
-        <div class="orf-marquee-group">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-        <div class="orf-marquee-group" aria-hidden="true">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Bottom Copyright Bar -->
-    <div class="orf-bottom-bar">
-      <div class="orf-bottom-copy">&copy; 2026 One Roof Properties Pvt. Ltd. All Rights Reserved.</div>
-      <div class="orf-bottom-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
-      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank"
-          rel="noopener noreferrer">Digitalize The Globe</a></div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
     // ========================================================
@@ -3669,6 +3769,30 @@
       }
     }
 
+    // Who We Are — Bottom-to-Top Slow Image Reveal & Staggered Content Fade
+    (function initWhoWeAreReveal() {
+      const whoSec = document.getElementById('whoWeAreSection');
+      if (!whoSec) return;
+
+      if ('IntersectionObserver' in window) {
+        const whoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              whoSec.classList.add('is-inview');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+              whoSec.classList.remove('is-inview');
+            }
+          });
+        }, {
+          threshold: 0.05,
+          rootMargin: '0px 0px 0px 0px'
+        });
+        whoObserver.observe(whoSec);
+      } else {
+        whoSec.classList.add('is-inview');
+      }
+    })();
+
     // Vision & Mission pinned scroll
     (function initVisionMissionScroll() {
       const section = document.getElementById('visionMissionSection');
@@ -3797,120 +3921,38 @@
       updateCoreValues();
     })();
 
-    // Why One Roof: Foresight inspired interactive arch timeline + SVG path morphing
+    // Why One Roof: Bottom-to-Up Image Reveal + Fade-Left / Fade-Right Boxes
     (function initWhyOneRoofSection() {
       const sec = document.getElementById('whyOneRoofSection');
       if (!sec) return;
 
-      const reasons = [
-        { title: "Everything Under One Roof", desc: "Residential, plotting and resale property solutions in one place.", image: "assets/why-hero-bg.png", y: 120 },
-        { title: "Personalized Property Assistance", desc: "Property suggestions based on your requirements, preferences and budget.", image: "assets/why-handshake.png", y: 340 },
-        { title: "Transparent Approach", desc: "Clear communication and straightforward property information.", image: "assets/why-testimonial_1.png", y: 560 },
-        { title: "Local Market Understanding", desc: "Guidance to explore property opportunities in your preferred locations.", image: "assets/why-building_left.png", y: 780 }
-      ];
+      const items = Array.from(sec.querySelectorAll('.wor-feature-item'));
 
-      let activeIdx = 0;
-      let isHovered = false;
-      let isIntersecting = false;
-      const pathEl = document.getElementById('worSvgPath');
-      const archWrap = document.getElementById('worArchWrap');
-      const archImg = document.getElementById('worArchImg');
-      const deskItems = Array.from(sec.querySelectorAll('.wor-desktop-item'));
-      const mobItems = Array.from(sec.querySelectorAll('.wor-mobile-card'));
-
-      function setActive(idx) {
-        if (idx < 0 || idx >= reasons.length) return;
-        activeIdx = idx;
-        const cur = reasons[idx];
-        const y = cur.y;
-
-        // 1. Morph SVG Curve
-        if (pathEl) {
-          const d = `M 80 0 V ${y - 140} A 140 140 0 0 1 80 ${y + 140} V 950 C 80 980, 40 1000, 0 1000`;
-          pathEl.setAttribute('d', d);
-        }
-
-        // 2. Reposition & swap arch image
-        if (archWrap && archImg) {
-          archWrap.style.top = `${y - 120}px`;
-          archImg.style.opacity = '0.35';
-          archImg.style.transform = 'scale(1.08)';
-          setTimeout(() => {
-            archImg.src = cur.image;
-            archImg.alt = cur.title;
-            archImg.style.opacity = '1';
-            archImg.style.transform = 'scale(1)';
-          }, 180);
-        }
-
-        // 3. Update desktop items geometry and active class
-        deskItems.forEach((item, i) => {
-          const isAct = (i === idx);
-          item.classList.toggle('is-active', isAct);
-          if (isAct) {
-            item.style.left = '204px';
-            item.style.width = '320px';
-            item.style.zIndex = '30';
-          } else {
-            item.style.left = '64px';
-            item.style.width = '400px';
-            item.style.zIndex = '20';
-          }
-        });
-
-        // 4. Update mobile items
-        mobItems.forEach((mItem, i) => {
-          mItem.classList.toggle('is-active', i === idx);
-        });
-      }
-
-      // Desktop events: click & hover
-      deskItems.forEach((item, i) => {
-        item.addEventListener('click', () => setActive(i));
-        item.addEventListener('mouseenter', () => setActive(i));
-      });
-
-      // Mobile click events
-      mobItems.forEach((mItem, i) => {
-        mItem.addEventListener('click', () => setActive(i));
-      });
-
-      // Hover pause on container
-      sec.addEventListener('mouseenter', () => { isHovered = true; });
-      sec.addEventListener('mouseleave', () => { isHovered = false; });
-
-      // Intersection Observer for scroll tracking & auto-play
       if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(([entry]) => {
-          isIntersecting = entry.isIntersecting;
-        }, { threshold: 0.15 });
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              sec.classList.add('is-inview');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+              sec.classList.remove('is-inview');
+            }
+          });
+        }, { threshold: 0.05 });
         io.observe(sec);
       } else {
-        isIntersecting = true;
+        sec.classList.add('is-inview');
       }
 
-      // Auto rotation every 5s when visible and not hovered
-      setInterval(() => {
-        if (isIntersecting && !isHovered && window.innerWidth >= 1024) {
-          setActive((activeIdx + 1) % reasons.length);
-        }
-      }, 5000);
-
-      // Scroll-based progress tracker
-      function onScroll() {
-        if (!isIntersecting || isHovered || window.innerWidth < 1024) return;
-        const rect = sec.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const progress = Math.min(Math.max((0.5 * vh - rect.top) / rect.height, 0), 1);
-        const targetIdx = Math.min(Math.floor(progress * reasons.length), reasons.length - 1);
-        if (targetIdx >= 0 && targetIdx < reasons.length && targetIdx !== activeIdx) {
-          setActive(targetIdx);
-        }
+      function setActive(idx) {
+        items.forEach((item, i) => {
+          item.classList.toggle('is-active', i === idx);
+        });
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Init first step
-      setActive(0);
+      items.forEach((item, idx) => {
+        item.addEventListener('mouseenter', () => setActive(idx));
+        item.addEventListener('click', () => setActive(idx));
+      });
     })();
 
     // Process timeline fill + activation
@@ -4155,15 +4197,16 @@
     }
   </style>
 
-  <a href="tel:+919494168733" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
+  <a href="tel:+918551977575" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
     <i class="fa-solid fa-phone" style="font-size: 20px;"></i>
   </a>
-  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties."
+  <a href="https://wa.me/918551977575?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties."
     target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp"
     aria-label="Chat with One Roof Properties on WhatsApp">
     <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
   </a>
 
+  <script src="assets/hero-logo.js" defer></script>
 </body>
 
 </html>

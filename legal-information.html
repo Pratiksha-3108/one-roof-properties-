@@ -478,47 +478,54 @@
 
     .hero-breadcrumb {
       font-family: var(--body-font);
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #64748b;
-      margin-bottom: 14px;
+      color: var(--brand-gold);
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .hero-breadcrumb a {
-      color: #c5a059;
+      color: var(--brand-gold);
       transition: color 0.2s ease;
     }
 
     .hero-breadcrumb a:hover {
-      color: #1f343f;
+      color: var(--brand-navy-deep);
     }
 
     .hero-breadcrumb span {
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .legal-hero-title {
-      font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
-      font-size: clamp(3.2rem, 6.2vw, 5.8rem);
-      font-weight: 400;
+      font-family: var(--head-font);
+      font-size: clamp(3rem, 6.2vw, 6.2rem);
+      font-weight: 500;
       color: #ffffff;
       letter-spacing: -0.015em;
-      line-height: 1;
+      line-height: 1.02;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
       margin: 0;
     }
 
     /* ======================================================== */
-    /* MAIN CONTENT CONTAINER (SINGLE PROSE CARD - NO CLUTTER)  */
+    /* MAIN CONTENT CONTAINER (MATCHING HOMEPAGE RHYTHM)        */
     /* ======================================================== */
     .content-container {
       width: min(92vw, 980px);
       margin: 0 auto;
-      padding: clamp(60px, 8vw, 100px) 0 clamp(80px, 10vw, 120px);
+      padding: 76px 0 24px;
+    }
+
+    @media (max-width: 768px) {
+      .content-container {
+        padding: 50px 0 16px;
+      }
     }
 
     .legal-prose-card {
@@ -534,12 +541,23 @@
       border-color: rgba(94, 87, 27, 0.35);
     }
 
+    .legal-intro-title {
+      font-family: var(--head-font);
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--brand-navy-deep);
+      margin: 0 0 16px;
+    }
+
     .last-updated-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      font-family: var(--body-font);
+      font-size: 0.8125rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--brand-gold);
       font-weight: 600;
@@ -552,12 +570,12 @@
 
     .legal-section-title {
       font-family: var(--head-font);
-      font-size: clamp(1.45rem, 2.2vw, 1.88rem);
-      font-weight: 600;
+      font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+      font-weight: 500;
       color: var(--brand-navy-deep);
       margin: 36px 0 14px;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -569,13 +587,14 @@
 
     .legal-section-title i {
       color: var(--brand-gold);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
     }
 
     .legal-p {
       font-family: var(--body-font);
-      font-size: clamp(0.96rem, 1.05vw, 1.02rem);
-      line-height: 1.78;
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
+      font-weight: 400;
+      line-height: 1.7;
       color: var(--brand-navy);
       margin: 0 0 16px;
       text-align: justify;
@@ -594,7 +613,9 @@
     .legal-list li {
       position: relative;
       padding-left: 28px;
-      font-size: clamp(0.96rem, 1.05vw, 1.02rem);
+      font-family: var(--body-font);
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
+      font-weight: 400;
       line-height: 1.7;
       color: var(--brand-navy);
       text-align: justify;
@@ -607,7 +628,7 @@
       font-weight: 900;
       position: absolute;
       left: 0;
-      top: 3px;
+      top: 4px;
       color: var(--brand-gold);
       font-size: 0.88rem;
     }
@@ -617,19 +638,181 @@
       border-left: 3px solid var(--brand-gold);
       border-radius: 0 10px 10px 0;
       padding: 16px 20px;
-      margin: 20px 0;
+      margin: 20px 0 28px;
       font-family: var(--head-font);
-      font-size: 1.15rem;
-      line-height: 1.6;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem);
+      line-height: 1.45;
       color: var(--brand-navy-deep);
       font-style: italic;
+    }
+
+    .legal-sublabel {
+      font-family: var(--body-font);
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem);
+      font-weight: 600;
+      color: var(--brand-navy-deep);
+      margin: 0 0 12px;
+    }
+
+    .legal-note {
+      font-family: var(--body-font);
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--brand-navy);
+      background: var(--bg-cream-soft);
+      border-radius: 10px;
+      padding: 13px 18px;
+      margin: -6px 0 24px;
+    }
+
+    /* Legal FAQ Section (Homepage Typography & Colors) */
+    .legal-faq-section {
+      margin-top: 44px;
+      background: #ffffff;
+      border: 1px solid rgba(179, 182, 183, 0.35);
+      border-radius: 20px;
+      padding: clamp(30px, 4.5vw, 48px);
+      box-shadow: 0 10px 32px rgba(31, 52, 63, 0.05);
+    }
+
+    .legal-faq-header {
+      margin-bottom: 24px;
+    }
+
+    .legal-faq-eyebrow {
+      font-family: var(--body-font);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--brand-gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .legal-faq-heading {
+      font-family: var(--head-font);
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      font-weight: 500;
+      color: var(--brand-navy-deep);
+      margin: 0;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .legal-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .legal-faq-item {
+      background: #FAF8EE;
+      border: 1px solid rgba(70, 86, 101, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .legal-faq-item:hover,
+    .legal-faq-item.active {
+      border-color: rgba(94, 87, 27, 0.32);
+      box-shadow: 0 6px 20px rgba(31, 52, 63, 0.06);
+    }
+
+    .legal-faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .legal-faq-q-text {
+      font-family: var(--head-font);
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem);
+      font-weight: 400 !important;
+      color: var(--brand-navy-deep);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      transition: font-weight 0.2s ease, text-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .legal-faq-item:hover .legal-faq-q-text,
+    .legal-faq-item.active .legal-faq-q-text {
+      font-weight: 700 !important;
+      text-shadow: 0 0 0.35px currentColor;
+    }
+
+    .legal-faq-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: rgba(70, 86, 101, 0.1);
+      color: var(--brand-navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .legal-faq-item.active .legal-faq-icon {
+      background: var(--brand-navy-deep);
+      color: #ffffff;
+      transform: rotate(180deg);
+    }
+
+    .legal-faq-a-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .legal-faq-item.active .legal-faq-a-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .legal-faq-a-inner {
+      overflow: hidden;
+    }
+
+    .legal-faq-a {
+      border-top: 1px solid rgba(70, 86, 101, 0.12);
+      padding: 15px 22px 18px;
+      font-family: var(--body-font);
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--brand-navy);
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    @media (max-width: 768px) {
+      .legal-intro-title,
+      .legal-faq-heading {
+        font-size: clamp(1.85rem, 5.5vw, 2.3rem);
+        line-height: 1.2;
+      }
+      .legal-section-title {
+        font-size: clamp(1.38rem, 4.5vw, 1.7rem);
+      }
     }
 
     /* Assistance Strip */
     .assistance-strip {
       background: linear-gradient(135deg, #1f343f 0%, #111e26 100%);
       border-radius: 20px;
-      padding: clamp(28px, 4vw, 38px);
+      padding: clamp(32px, 4.5vw, 44px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -637,22 +820,34 @@
       gap: 24px;
       color: #ffffff;
       box-shadow: 0 16px 40px rgba(17, 30, 38, 0.18);
-      margin-top: 48px;
+      margin-top: 44px;
+    }
+
+    .assistance-text {
+      max-width: 600px;
     }
 
     .assistance-text h4 {
       font-family: var(--head-font);
-      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
       color: #ffffff;
-      margin: 0 0 6px;
+      margin: 0 0 10px;
       font-weight: 600;
     }
 
     .assistance-text p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #cbd5e1;
-      line-height: 1.55;
-      margin: 0;
+      line-height: 1.65;
+      margin: 0 0 10px;
+    }
+
+    .assistance-tagline {
+      font-family: var(--head-font);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: #c5a059 !important;
+      margin: 8px 0 0 !important;
     }
 
     .btn-gold {
@@ -1222,7 +1417,7 @@
         <!-- Center Official One Roof Properties Logo -->
         <div class="header-logo">
           <a href="index.html">
-            <img src="assets/one_roof_page-0001.png?v=original" id="navbarLogoImg" alt="One Roof Properties Luxury Real Estate">
+            <img src="assets/Logo%20File_Black%20%26%20White-02.png" id="navbarLogoImg" alt="One Roof Properties Luxury Real Estate">
           </a>
         </div>
 
@@ -1256,7 +1451,6 @@
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Legal Information</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">FEMA, RBI, Title &amp; RERA Guidance</div>
                   </div>
                 </a>
 
@@ -1272,7 +1466,6 @@
                   </div>
                   <div>
                     <div style="font-weight: 700; font-size: 0.88rem; color: #ffffff; letter-spacing: 0.5px;">Loan Help</div>
-                    <div style="font-size: 0.74rem; color: #b3b6b7; font-weight: 400; margin-top: 2px;">NRI Home Loans, Eligibility &amp; Banking</div>
                   </div>
                 </a>
               </div>
@@ -1374,9 +1567,9 @@
 
       <!-- Drawer Footer Actions -->
       <div class="mobile-drawer-actions">
-        <a href="tel:9494168733" class="mobile-drawer-call">
+        <a href="tel:8551977575" class="mobile-drawer-call">
           <i class="fa-solid fa-phone"></i>
-          <span>+91 949-416-8733</span>
+          <span>+91 855-197-7575</span>
         </a>
         <a href="contact.html" class="mobile-drawer-cta">
           <span>Inquire Online</span>
@@ -1404,274 +1597,364 @@
       <div class="hero-breadcrumb">
         <a href="index.html">Home</a>
         <span>/</span>
-        <span style="color: #1f343f; font-weight: 600;">Legal &amp; Regulatory Framework</span>
+        <span style="color: #1f343f; font-weight: 600;">Legal Information</span>
       </div>
-      <h2 style="font-family: var(--head-font); font-size: clamp(1.8rem, 2.6vw, 2.4rem); font-weight: 600; color: #1f343f; margin: 0 0 12px; line-height: 1.25;">
-        Legal Information &amp; Regulatory Framework
-      </h2>
-      <p style="font-size: 1.05rem; line-height: 1.7; color: #4b5e6d; margin: 0 0 24px;">
-        Authoritative statutory guidelines, PMRDA layout clearances, MahaRERA compliance protocols, 30-year forensic title audits, and FEMA/RBI governance for clear-title property ownership in Pune.
-      </p>
-      <div class="last-updated-tag">
-        <i class="fa-solid fa-calendar-check"></i>
-        <span>MahaRERA Reg: A52100039485 &bull; PMRDA Compliant</span>
-      </div>
-
-      <!-- 1. Institutional Governance -->
-      <h2 class="legal-section-title">
-        <i class="fa-solid fa-scale-balanced"></i>
-        <span>1. Institutional Governance &amp; Fiduciary Standards</span>
+      <h2 class="legal-intro-title">
+        Make Informed Property Decisions with Confidence.
       </h2>
       <p class="legal-p">
-        One Roof Properties operates as a registered real estate consultancy and institutional channel partner across the Pune Metropolitan Region. Our practice advises domestic homebuyers, institutional investors, and Non-Resident Indians (NRIs/OCIs) who require verified, zero-litigation real estate assets. Every project represented undergoes strict legal screening before client introduction.
+        Purchasing a residential property or plot in India involves understanding important legal requirements, property documents and regulatory guidelines.
+      </p>
+      <p class="legal-p">
+        At One Roof Properties, we help buyers explore residential properties and plotted developments through our channel partner network. We believe every property decision should begin with proper information, transparency and an understanding of the relevant legal procedures.
       </p>
       <div class="legal-quote-inline">
-        “Every property recommended by One Roof Properties carries verified clear title, approved town planning layout sanctions, and full statutory compliance under Maharashtra state law.”
+        Explore essential legal information to help you make informed property decisions.
       </div>
 
-      <!-- 2. MahaRERA Compliance -->
-      <h2 class="legal-section-title">
-        <i class="fa-solid fa-building-shield"></i>
-        <span>2. MahaRERA Statutory Compliance (Act of 2016)</span>
-      </h2>
-      <p class="legal-p">
-        Registered with the Maharashtra Real Estate Regulatory Authority under Certificate Number <strong>A52100039485</strong>, our advisory practice enforces the statutory transparency mandates of the Real Estate (Regulation and Development) Act:
-      </p>
-      <ul class="legal-list">
-        <li>
-          <strong>Active Registration Verification:</strong> Confirmation of valid MahaRERA project registration certificates, promoter credentials, and sanctioned building/layout blueprints.
-        </li>
-        <li>
-          <strong>70% Escrow Account Safeguard:</strong> Verification that client funds are deposited into dedicated bank escrow accounts, regulated by Architect, Engineer, and CA certificates.
-        </li>
-        <li>
-          <strong>Model Agreement Adherence:</strong> Strict execution of standard MahaRERA Model Agreement to Sale formats without arbitrary or unilateral developer indemnity clauses.
-        </li>
-      </ul>
-
-      <!-- 3. PMRDA & Plotted Clearances -->
-      <h2 class="legal-section-title">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <span>3. PMRDA Layout Sanctions &amp; Plotted Clearances</span>
-      </h2>
-      <p class="legal-p">
-        Every plotted development curated by One Roof Properties complies with statutory non-agricultural (NA) conversion and layout sanctions under the Pune Metropolitan Region Development Authority (PMRDA):
-      </p>
-      <ul class="legal-list">
-        <li>
-          <strong>Collector NA Sanction:</strong> Valid Non-Agricultural order issued under Section 42 of the Maharashtra Land Revenue Code (MLRC), 1966.
-        </li>
-        <li>
-          <strong>Final Layout Release:</strong> Approved road widths, infrastructure provisions, open space (10%), and civic amenity space (15%) officially handed over.
-        </li>
-        <li>
-          <strong>Independent 7/12 Extract:</strong> Separate sub-divided 7/12 extract (Saat Baara Utara) and pot-hissa number generated for each individual plot.
-        </li>
-        <li>
-          <strong>Official Mojani Demarcation:</strong> Cadastral boundary survey and stone demarcation executed by the Department of Land Records (DLR).
-        </li>
-      </ul>
-
-      <!-- 4. 30-Year Forensic Title Audit -->
-      <h2 class="legal-section-title">
-        <i class="fa-solid fa-magnifying-glass-chart"></i>
-        <span>4. 30-Year Forensic Title Search Protocol</span>
-      </h2>
-      <p class="legal-p">
-        To ensure absolute title security, our legal panel conducts a comprehensive 30-year forensic trace before any property is cleared:
-      </p>
-      <ul class="legal-list">
-        <li>
-          <strong>Revenue &amp; Mutation Audit:</strong> Exhaustive review of 30-year historical 7/12 extracts and Ferfar (Form 6) mutation entries.
-        </li>
-        <li>
-          <strong>Encumbrance &amp; Litigation Checks:</strong> Sub-Registrar Book 1 search for prior mortgages or liens, combined with civil court litigation audits across Pune and Bombay High Court.
-        </li>
-        <li>
-          <strong>Public Notice &amp; Title Certificate:</strong> Mandatory 14-day public notices in leading English and Marathi daily newspapers, culminating in a formal Title Certificate issued by high-court empanelled advocates.
-        </li>
-      </ul>
-
-      <!-- 5. Stamp Duty, Registration & NRI/FEMA Guidelines -->
+      <!-- 01. FEMA Guidelines for NRI Property Buyers -->
       <h2 class="legal-section-title">
         <i class="fa-solid fa-passport"></i>
-        <span>5. Conveyancing, Stamp Duty &amp; NRI / FEMA Governance</span>
+        <span>01. FEMA Guidelines for NRI Property Buyers</span>
       </h2>
       <p class="legal-p">
-        All transactions adhere strictly to the Maharashtra Stamp Act, 1958 and the Foreign Exchange Management Act (FEMA), 1999:
+        The Foreign Exchange Management Act (FEMA) governs certain property transactions involving Non-Resident Indians (NRIs) and Overseas Citizens of India (OCIs).
       </p>
+      <p class="legal-sublabel">Important points to understand:</p>
       <ul class="legal-list">
-        <li>
-          <strong>Government e-Challan &amp; Biometrics:</strong> Stamp duty calculated on Ready Reckoner rates, paid via GRAS e-Challan, followed by biometric registration at Sub-Registrar offices.
-        </li>
-        <li>
-          <strong>NRI / OCI General Permission:</strong> Non-Resident Indians can freely acquire residential and commercial properties under general RBI permission via NRE/NRO banking channels.
-        </li>
-        <li>
-          <strong>Repatriation &amp; Power of Attorney:</strong> Repatriation of sales proceeds up to USD 1 Million per FY under LRS post Form 15CA/15CB tax certification, with seamless consular Power of Attorney (POA) adjudication.
-        </li>
+        <li>NRIs and OCIs are generally permitted to purchase residential properties in India.</li>
+        <li>Residential plots may be purchased subject to applicable regulations.</li>
+        <li>Agricultural land, plantation property and farmhouses are generally restricted.</li>
+        <li>Property payments must follow permitted banking channels.</li>
+        <li>Applicable RBI and FEMA requirements should be followed during property transactions.</li>
       </ul>
 
-      <!-- 6. Grievance Redressal -->
+      <!-- 02. RBI Guidelines for Property Transactions -->
       <h2 class="legal-section-title">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>6. Legal Advisory Boundaries &amp; Grievance Redressal</span>
+        <i class="fa-solid fa-landmark"></i>
+        <span>02. RBI Guidelines for Property Transactions</span>
       </h2>
       <p class="legal-p">
-        Information provided on this platform is for guidance and fiduciary transparency. For statutory inquiries, title dossier reviews, or MahaRERA conciliation support, reach our Compliance Desk directly:
+        The Reserve Bank of India (RBI) provides regulations concerning property purchases, transfers and financial transactions involving NRIs and OCIs.
       </p>
-      <p class="legal-p" style="font-weight: 500; color: var(--brand-navy-deep); margin-bottom: 0;">
-        <strong>Compliance Desk:</strong> Office No. 1601, Baner - Balewadi, Pune 411045 &bull; <a href="mailto:contact@oneroofproperties.com" style="color: var(--brand-gold);">contact@oneroofproperties.com</a> &bull; +91 9494168733
+      <p class="legal-sublabel">Key areas to consider:</p>
+      <ul class="legal-list">
+        <li>Permitted property purchases in India.</li>
+        <li>Payment through eligible banking channels.</li>
+        <li>NRE, NRO and FCNR(B) account-related requirements.</li>
+        <li>Regulations concerning the sale and transfer of property.</li>
+        <li>Repatriation of eligible property sale proceeds.</li>
+      </ul>
+
+      <!-- 03. RERA Guidelines for Residential Projects -->
+      <h2 class="legal-section-title">
+        <i class="fa-solid fa-building-shield"></i>
+        <span>03. RERA Guidelines for Residential Projects</span>
+      </h2>
+      <p class="legal-p">
+        The Real Estate (Regulation and Development) Act, 2016 (RERA) promotes transparency and accountability in applicable real-estate projects.
+      </p>
+      <p class="legal-sublabel">Before purchasing a residential property, consider checking:</p>
+      <ul class="legal-list">
+        <li>Applicable RERA project registration.</li>
+        <li>Developer and project details.</li>
+        <li>Approved building plans.</li>
+        <li>Construction and possession timelines.</li>
+        <li>Agreement for Sale.</li>
+        <li>Project-related disclosures and applicable approvals.</li>
+      </ul>
+      <p class="legal-note">
+        For properties in Maharashtra, buyers can refer to MahaRERA for applicable project information.
+      </p>
+
+      <!-- 04. Legal Verification of Residential Plots -->
+      <h2 class="legal-section-title">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>04. Legal Verification of Residential Plots</span>
+      </h2>
+      <p class="legal-p">
+        Purchasing a residential plot requires careful examination of land ownership, permitted land use and applicable development approvals.
+      </p>
+      <p class="legal-sublabel">Important documents to check:</p>
+      <ul class="legal-list">
+        <li>Title Deed and ownership history.</li>
+        <li>7/12 Extract and Property Card, where applicable.</li>
+        <li>Encumbrance and land records.</li>
+        <li>NA (Non-Agricultural) permission, where applicable.</li>
+        <li>Approved layout plan.</li>
+        <li>Zoning and land-use permissions.</li>
+        <li>Access road and development approvals.</li>
+        <li>Applicable RERA registration details.</li>
+      </ul>
+      <p class="legal-note">
+        Buyers should obtain independent legal verification before proceeding with a plot purchase.
+      </p>
+
+      <!-- 05. Property Documents & Ownership Verification -->
+      <h2 class="legal-section-title">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>05. Property Documents &amp; Ownership Verification</span>
+      </h2>
+      <p class="legal-p">
+        Whether purchasing an apartment, villa or residential plot, understanding the relevant property documents is essential.
+      </p>
+      <p class="legal-sublabel">Documents to review may include:</p>
+      <ul class="legal-list">
+        <li>Sale Deed.</li>
+        <li>Previous ownership documents.</li>
+        <li>Title Search Report.</li>
+        <li>Encumbrance Certificate.</li>
+        <li>Approved building or layout plans.</li>
+        <li>Property tax receipts, where applicable.</li>
+        <li>Completion or Occupancy Certificate, where applicable.</li>
+        <li>Relevant project approvals.</li>
+      </ul>
+      <p class="legal-note">
+        Document requirements may differ depending on the property type and project.
+      </p>
+
+      <!-- 06. Power of Attorney for NRI Buyers -->
+      <h2 class="legal-section-title">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>06. Power of Attorney for NRI Buyers</span>
+      </h2>
+      <p class="legal-p">
+        NRIs who cannot personally visit India may appoint an authorised representative through a valid Power of Attorney (POA), subject to applicable legal requirements.
+      </p>
+      <p class="legal-sublabel">Important considerations:</p>
+      <ul class="legal-list">
+        <li>Clearly define the representative&rsquo;s authority.</li>
+        <li>Follow applicable attestation and authentication requirements.</li>
+        <li>Complete necessary stamping and registration formalities.</li>
+        <li>Obtain professional guidance before executing property-related documents.</li>
+      </ul>
+
+      <!-- 07. Property Taxation & TDS Information -->
+      <h2 class="legal-section-title">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+        <span>07. Property Taxation &amp; TDS Information</span>
+      </h2>
+      <p class="legal-p">
+        Property transactions in India may involve taxation and compliance requirements.
+      </p>
+      <p class="legal-sublabel">Buyers and sellers should understand:</p>
+      <ul class="legal-list">
+        <li>Tax implications of property purchases.</li>
+        <li>TDS requirements applicable to property transactions.</li>
+        <li>Capital gains tax on property sales.</li>
+        <li>Tax implications of rental income.</li>
+        <li>Applicable income tax filing requirements.</li>
+      </ul>
+      <p class="legal-note" style="margin-bottom: 0;">
+        Tax obligations depend on the transaction and the individual&rsquo;s circumstances. Professional tax advice is recommended.
       </p>
     </div>
 
-    <!-- Quick Assistance Action Strip -->
-    <div class="assistance-strip">
-      <div class="assistance-text">
-        <h4>Require Title Verification or Legal Advisory?</h4>
-        <p>
-          Consult with our senior property legal team in Baner, Pune for 30-year forensic title reports, PMRDA sanction reviews, or NRI FEMA compliance.
-        </p>
+    <!-- Frequently Asked Questions -->
+    <section class="legal-faq-section" aria-label="Frequently Asked Questions">
+      <div class="legal-faq-header">
+        <span class="legal-faq-eyebrow">Legal Clarity</span>
+        <h2 class="legal-faq-heading">Frequently Asked Questions</h2>
       </div>
-      <div>
-        <a href="contact.html" class="btn-gold">
-          <span>Schedule Legal Consultation</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+
+      <div class="legal-faq-list">
+        <!-- FAQ 1 -->
+        <div class="legal-faq-item active">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="true">
+            <span class="legal-faq-q-text">1. Can NRIs purchase residential properties in India?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                Yes. NRIs are generally permitted to purchase residential properties in India, subject to applicable FEMA and RBI regulations.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="legal-faq-item">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="false">
+            <span class="legal-faq-q-text">2. Can NRIs purchase residential plots?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                Yes. NRIs and OCIs are generally permitted to purchase residential plots, subject to applicable regulations. Agricultural land, plantation property and farmhouses are generally restricted.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="legal-faq-item">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="false">
+            <span class="legal-faq-q-text">3. Why is RERA verification important?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                RERA provides transparency and accountability for applicable real-estate projects. Buyers should check project registration and relevant disclosures.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="legal-faq-item">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="false">
+            <span class="legal-faq-q-text">4. What documents should I check before purchasing a plot?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                Important documents include ownership records, title documents, applicable NA permissions, approved layout plans, land-use permissions and other relevant approvals.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="legal-faq-item">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="false">
+            <span class="legal-faq-q-text">5. Can I purchase property through a channel partner?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                Yes. A channel partner can help buyers explore available properties, understand project information and coordinate with the concerned developer or seller. The final transaction is subject to the relevant agreements and legal requirements.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="legal-faq-item">
+          <button type="button" class="legal-faq-q" onclick="toggleLegalFaq(this)" aria-expanded="false">
+            <span class="legal-faq-q-text">6. Should I get property documents legally verified?</span>
+            <span class="legal-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="legal-faq-a-wrap">
+            <div class="legal-faq-a-inner">
+              <div class="legal-faq-a">
+                Yes. Independent verification by a qualified property lawyer is recommended before making payments or signing property agreements.
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
   </main>
 
-  <!-- ======================== ONE ROOF SOWITECH-STYLE LUXURY FOOTER ======================== -->
-  <footer class="orf-footer" aria-label="One Roof Properties Footer">
-    <!-- Scroll To Top Button -->
-    <button class="orf-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <!-- 1. Main Footer Navigation Grid (Sowitech Style) -->
-    <div class="orf-footer-main">
-      <!-- Column 1: Brand, Logo Badge & Vision -->
-      <div class="orf-brand-col">
-        <a href="index.html" class="orf-logo-badge" aria-label="One Roof Properties Home">
-          <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties Logo" class="orf-badge-logo">
+  <link rel="stylesheet" href="assets/cta-footer.css">
+  <div id="homeCtaFooterWrap" style="background-image: url('assets/plotting/plotting-1.png');">
+    <section class="home-cta-hero" aria-label="Call to Action">
+      <div class="home-cta-badge" aria-hidden="true">
+        <i class="fa-solid fa-scale-balanced"></i>
+      </div>
+      <h2 class="home-cta-title">
+        Need Help Understanding Property Requirements?
+      </h2>
+      <p class="home-cta-desc">
+        Whether you are exploring a residential property or planning to purchase a residential plot, One Roof Properties can help you explore available opportunities through its channel partner network. Our goal is to make your property search more informed, transparent and convenient.
+      </p>
+      <p class="home-cta-tagline">Explore properties. Understand your options. Make informed decisions.</p>
+      <div class="home-cta-actions">
+        <a href="contact.html" class="home-cta-btn-primary">
+          <span>Connect With One Roof Properties</span>
         </a>
-        <h3 class="orf-brand-quote">
-          “Curating Pune's Prime Sanctioned Plots &amp; Luxury Estates”
-        </h3>
-        <p class="orf-brand-desc">
-          Pune's premier real estate consultancy &amp; channel partner. Delivering PMRDA sanctioned plots, bespoke luxury villas, and verified end-to-end property advisory under one trusted roof.
-        </p>
-        <div class="orf-trust-row">
-          <span class="orf-trust-pill"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485</span>
-          <span class="orf-trust-pill"><i class="fa-solid fa-check-circle"></i> PMRDA Specialist</span>
+        <a href="properties.html" class="home-cta-btn-secondary">
+          <span>Explore Properties</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-float-footer" aria-label="One Roof Properties Footer">
+      <button class="home-ff-scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top of page">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <div class="home-ff-grid">
+        <div class="home-ff-brand">
+          <a href="index.html" class="home-ff-logo-link" aria-label="One Roof Properties Home">
+            <img src="assets/one_roof_page-0001.png?v=original" alt="One Roof Properties Logo" class="home-ff-logo">
+          </a>
+          <p class="home-ff-brand-desc">
+            Pune&rsquo;s trusted real estate channel partner for luxury residences, PMRDA-sanctioned plots, and end-to-end advisory.
+          </p>
+          <div class="home-ff-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://wa.me/918551977575" target="_blank" rel="noopener noreferrer" class="home-ff-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Quick Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Useful Links</h4>
+          <ul class="home-ff-list">
+            <li><a href="properties.html?type=residential">Residential Projects</a></li>
+            <li><a href="properties.html?type=plotting">Plotting Developments</a></li>
+            <li><a href="legal-information.html">Legal Information</a></li>
+            <li><a href="loan-help.html">Loan Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="home-ff-col-title">Contact</h4>
+          <div class="home-ff-contact-list">
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Email</span>
+              <a href="mailto:contact@oneroofproperties.com" class="home-ff-contact-val">contact@oneroofproperties.com</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Phone</span>
+              <a href="tel:+918551977575" class="home-ff-contact-val">+91 8551977575</a>
+            </div>
+            <div class="home-ff-contact-item">
+              <span class="home-ff-contact-label">Pune Office</span>
+              <span class="home-ff-contact-addr">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Column 2: Quick Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">QUICK LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Useful Links -->
-      <div class="orf-links-col">
-        <h4 class="orf-col-title">USEFUL LINKS</h4>
-        <ul class="orf-col-list">
-          <li><a href="plotting.html">Sanctioned Plots</a></li>
-          <li><a href="properties.html">Luxury Residences</a></li>
-          <li><a href="loan-help.html">Loan Assistance</a></li>
-          <li><a href="legal-information.html">Legal Information</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Contact & Socials -->
-      <div class="orf-contact-col">
-        <div class="orf-social-row">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/919494168733" target="_blank" rel="noopener noreferrer" class="orf-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">EMAIL ADDRESS</span>
-          <a href="mailto:contact@oneroofproperties.com" class="orf-contact-value">contact@oneroofproperties.com</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PHONE NO.</span>
-          <a href="tel:+919494168733" class="orf-contact-value">+91 9494168733</a>
-        </div>
-
-        <div class="orf-contact-block">
-          <span class="orf-contact-label">PUNE HEADQUARTERS</span>
-          <span class="orf-contact-text">Office No. 1601, Baner - Balewadi, Pune, Maharashtra 411045</span>
+      <div class="home-ff-bottom">
+        <div>&copy; 2026 One Roof Properties Pvt. Ltd. All rights reserved.</div>
+        <div class="home-ff-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
+        <div class="home-ff-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
       </div>
-    </div>
-
-    <!-- 2. Giant Horizontal Scrolling "ONE ROOF PROPERTIES" Banner (Sowitech Style) -->
-    <div class="orf-marquee-banner" aria-hidden="true">
-      <div class="orf-marquee-track">
-        <div class="orf-marquee-group">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-        <div class="orf-marquee-group" aria-hidden="true">
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-          <span class="orf-marquee-text">
-            <span class="orf-marquee-chunk">ONE ROOF</span>
-            <span class="orf-marquee-chunk">PROPERTIES</span>
-          </span>
-          <span class="orf-marquee-bullet">&bull;</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Bottom Copyright Bar -->
-    <div class="orf-bottom-bar">
-      <div class="orf-bottom-copy">&copy; 2026 One Roof Properties Pvt. Ltd. All Rights Reserved.</div>
-      <div class="orf-bottom-rera"><i class="fa-solid fa-shield-halved"></i> MahaRERA: A52100039485 &bull; Pune</div>
-      <div class="orf-bottom-credits">Carefully crafted by <a href="https://digitalizetheglobe.com" target="_blank" rel="noopener noreferrer">Digitalize The Globe</a></div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- Floating Contact Buttons (Left: Call, Right: WhatsApp) -->
-  <a href="tel:+919494168733" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
+  <a href="tel:+918551977575" class="fixed-floating-btn fixed-floating-call" aria-label="Call One Roof Properties">
     <i class="fa-solid fa-phone" style="font-size: 20px;"></i>
   </a>
-  <a href="https://wa.me/919494168733?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
+  <a href="https://wa.me/918551977575?text=Hello%20One%20Roof%20Properties,%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener noreferrer" class="fixed-floating-btn fixed-floating-whatsapp" aria-label="Chat with One Roof Properties on WhatsApp">
     <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
   </a>
 
@@ -1789,7 +2072,40 @@
         });
       }
     }
+
+    // Legal FAQ Accordion Toggle & Hover Auto-Open
+    function openLegalFaq(item) {
+      if (!item) return;
+      document.querySelectorAll('.legal-faq-item').forEach(el => {
+        if (el !== item) {
+          el.classList.remove('active');
+          const openBtn = el.querySelector('.legal-faq-q');
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.add('active');
+      const btn = item.querySelector('.legal-faq-q');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function toggleLegalFaq(btn) {
+      const item = btn.closest('.legal-faq-item');
+      if (!item) return;
+      if (item.classList.contains('active')) {
+        item.classList.remove('active');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        openLegalFaq(item);
+      }
+    }
+
+    document.querySelectorAll('.legal-faq-item').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        openLegalFaq(card);
+      });
+    });
   </script>
 
+  <script src="assets/hero-logo.js" defer></script>
 </body>
 </html>

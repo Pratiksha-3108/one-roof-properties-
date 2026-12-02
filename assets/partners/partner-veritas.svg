@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" fill="none" role="img" aria-label="Veritas Landmarks">
+  <g transform="translate(10, 14)">
+    <polygon points="24,2 46,26 24,50 2,26" stroke="#1f343f" stroke-width="2.6" fill="none"/>
+    <path d="M14 19L24 38L34 19" stroke="#c5a059" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <circle cx="24" cy="14" r="2.6" fill="#1f343f"/>
+  </g>
+  <text x="68" y="42" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3.5" fill="#1f343f">VERITAS</text>
+  <text x="69" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="4.2" fill="#5e571b">LANDMARKS</text>
+</svg>

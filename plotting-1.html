@@ -5812,29 +5812,41 @@
       });
     }
 
-    // FAQ Accordion Toggle
-    function togglePlotFaq(btn) {
-      const item = btn.closest('.faq-acc-item');
-      const body = item.querySelector('.faq-acc-body');
-      const isOpen = item.classList.contains('open');
-
-      // Optional accordion behavior: close other open items
-      document.querySelectorAll('.faq-acc-item').forEach(other => {
+    // FAQ Accordion Toggle & Hover Auto-Open
+    function openPlotFaqItem(item) {
+      if (!item) return;
+      document.querySelectorAll('#faqSection .faq-acc-item').forEach(other => {
         if (other !== item && other.classList.contains('open')) {
           other.classList.remove('open');
           const otherBody = other.querySelector('.faq-acc-body');
           if (otherBody) otherBody.style.maxHeight = null;
         }
       });
-
-      if (isOpen) {
-        item.classList.remove('open');
-        body.style.maxHeight = null;
-      } else {
+      if (!item.classList.contains('open')) {
         item.classList.add('open');
-        body.style.maxHeight = (body.scrollHeight + 30) + 'px';
+        const body = item.querySelector('.faq-acc-body');
+        if (body) body.style.maxHeight = (body.scrollHeight + 30) + 'px';
       }
     }
+
+    function togglePlotFaq(btn) {
+      const item = btn.closest('.faq-acc-item');
+      if (!item) return;
+      const body = item.querySelector('.faq-acc-body');
+      if (item.classList.contains('open')) {
+        item.classList.remove('open');
+        if (body) body.style.maxHeight = null;
+      } else {
+        openPlotFaqItem(item);
+      }
+    }
+
+    // Auto-open FAQ items on mouse hover
+    document.querySelectorAll('#faqSection .faq-acc-item').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        openPlotFaqItem(card);
+      });
+    });
 
     // Enquiry Form Submission Handler
     function handlePlotEnquiry(e) {

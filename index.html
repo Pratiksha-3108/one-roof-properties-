@@ -413,9 +413,9 @@
     /* ======================================================== */
     .banner {
       position: relative;
-      width: 100vw;
+      width: 100%;
       height: 100vh;
-      min-height: 680px;
+      min-height: 0;
       overflow: hidden;
       background: #070e0a;
     }
@@ -713,6 +713,10 @@
     /* ======================================================== */
     /* KEYHOLE OPENING LOADER (AUTHENTIC REFERENCE REPLICA)     */
     /* ======================================================== */
+    html {
+      scrollbar-gutter: stable;
+    }
+
     body.is-loader {
       overflow: hidden !important;
     }
@@ -720,22 +724,18 @@
     .loader {
       position: fixed;
       inset: 0;
-      width: 100vw;
+      width: 100%;
       height: 100vh;
       z-index: 999999;
       cursor: pointer;
       overflow: hidden;
+      background: transparent;
       transition: opacity 0.25s ease;
     }
 
-    /* Keyhole Preloader Background peek through the keyhole cutout */
+    /* Transparent keyhole peek directly onto the live hero banner (zero image jump) */
     .loader::before {
-      position: absolute;
-      inset: 0;
-      content: '';
-      background: url('assets/recidential/res5.jpeg') 50% 50% no-repeat;
-      background-size: cover;
-      z-index: 1;
+      display: none;
     }
 
     /* Keyhole Mask Overlay - Scales strictly from 50% 50% Center */
@@ -4096,7 +4096,7 @@
 
           <!-- Residential Card 1: The Grand Emerald (Expanded initially) -->
           <a href="residential-1.html" class="sp-acc-card is-expanded" data-index="0">
-            <img src="assets/springs-hero-building.webp" alt="The Grand Emerald - Luxury Apartments" class="sp-acc-bg"
+            <img src="assets/recidential/2.png" alt="The Grand Emerald - Luxury Apartments" class="sp-acc-bg"
               loading="lazy">
             <div class="sp-acc-overlay"></div>
 
@@ -4123,7 +4123,7 @@
 
           <!-- Residential Card 2: Palm Crest Villas -->
           <a href="residential-2.html" class="sp-acc-card" data-index="1">
-            <img src="assets/counter-day.jpg" alt="Palm Crest Villas - Gated Estate" class="sp-acc-bg" loading="lazy">
+            <img src="assets/recidential/3.png" alt="Palm Crest Villas - Gated Estate" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <div class="sp-acc-collapsed-content">
@@ -4147,7 +4147,7 @@
 
           <!-- Residential Card 3: Skyline Imperial -->
           <a href="residential-3.html" class="sp-acc-card" data-index="2">
-            <img src="assets/cta-interior-2.jpg" alt="Skyline Imperial Penthouses" class="sp-acc-bg" loading="lazy">
+            <img src="assets/recidential/4.png" alt="Skyline Imperial Penthouses" class="sp-acc-bg" loading="lazy">
             <div class="sp-acc-overlay"></div>
 
             <div class="sp-acc-collapsed-content">

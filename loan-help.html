@@ -1678,7 +1678,7 @@
     function updateNavbarBackground() {
       if (!mainHeader) return;
       const threshold = 180;
-      const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list > li > a');
       const mobileBtnEl = document.getElementById('mobileBtn');
       const drawer = document.getElementById('mobileDrawer');
       const isMobile = window.innerWidth <= 900;
@@ -1787,5 +1787,6 @@
   </script>
 
   <script src="assets/hero-logo.js" defer></script>
+  <script src="assets/heading-blur.js" defer></script>
 </body>
 </html>

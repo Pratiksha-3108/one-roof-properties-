@@ -1400,8 +1400,8 @@
       padding: clamp(64px, 8vh, 104px) 0;
       overflow: hidden;
       color: var(--text-dark, #334155);
-      border-top: 1px solid rgba(70, 86, 101, 0.08);
-      border-bottom: 1px solid rgba(70, 86, 101, 0.08);
+      border-top: none;
+      border-bottom: none;
     }
 
     .coverflow-section::before {
@@ -5535,7 +5535,7 @@
       if (!mainHeader) return;
       const heroProject = document.getElementById('heroProject') || document.getElementById('heroTrack');
       const threshold = heroProject ? Math.max(80, heroProject.offsetHeight - 90) : 180;
-      const navLinks = mainHeader.querySelectorAll('.header-nav-list a');
+      const navLinks = mainHeader.querySelectorAll('.header-nav-list > li > a');
       const mobileBtnEl = document.getElementById('mobileBtn');
       const drawer = document.getElementById('mobileDrawer');
       const isMobile = window.innerWidth <= 900;
@@ -6672,6 +6672,7 @@
   </a>
 
   <script src="assets/hero-logo.js" defer></script>
+  <script src="assets/heading-blur.js" defer></script>
 </body>
 
 </html>

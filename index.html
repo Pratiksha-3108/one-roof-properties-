@@ -1557,7 +1557,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: 96px 0 24px 0;
+      padding: 84px 0 16px 0;
       box-sizing: border-box;
     }
 
@@ -1588,7 +1588,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -1623,7 +1623,7 @@
       font-weight: 400;
       color: var(--brand-navy);
       line-height: 1.7;
-      margin: 0;
+      margin: 0 0 8px 0 !important;
     }
 
     .blog-header-actions {
@@ -1696,7 +1696,7 @@
       max-width: 1232px;
       width: calc(100% - 48px);
       margin: 0 auto;
-      padding: 8px 6px 12px;
+      padding: 4px 6px 6px;
       box-sizing: border-box;
       flex: 1 1 0;
       min-height: 0;
@@ -1737,7 +1737,7 @@
       position: relative;
       width: 100%;
       flex: 1 1 0;
-      min-height: 180px;
+      min-height: 220px;
       border-radius: 26px;
       overflow: hidden;
       background: #e2e8f0;
@@ -1753,7 +1753,7 @@
       }
       .blog-card-media {
         flex: none;
-        height: 240px;
+        height: 280px;
       }
     }
 
@@ -1807,7 +1807,7 @@
       font-weight: 600;
       color: var(--brand-navy-deep);
       line-height: 1.25;
-      margin: 14px 0 6px;
+      margin: 10px 0 4px;
       flex: 0 0 auto;
       transition: color 0.25s ease;
       display: -webkit-box;
@@ -1841,7 +1841,7 @@
       gap: 7px;
       align-self: flex-start;
       flex: 0 0 auto;
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 0;
       border-radius: 0;
       background: transparent;
@@ -1865,6 +1865,35 @@
 
     .blog-card-item:hover .blog-read-more i {
       transform: translateX(4px);
+    }
+
+    .blog-more-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 24px 2px;
+    }
+
+    .blog-more-wrap .about-story-btn {
+      border: none !important;
+      outline: none !important;
+    }
+
+    .blog-more-wrap .about-story-btn::before {
+      inset: -2px !important;
+    }
+
+    .blog-more-wrap .about-story-btn:hover {
+      background: #c5a059 !important;
+      border: none !important;
+      outline: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .blog-more-wrap {
+        padding: 22px 20px 8px;
+      }
     }
 
     /* ======================================================== */
@@ -3378,6 +3407,43 @@
       }
     }
 
+    /* ======================================================== */
+    /* FRAMER-STYLE WORD-BY-WORD BLUR-IN HEADING REVEAL         */
+    /* ======================================================== */
+    .blur-reveal-heading.about-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .blur-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translate3d(0, 14px, 0) scale(0.98);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--bw-delay, 0s);
+      will-change: opacity, filter, transform;
+    }
+
+    .blur-reveal-heading.is-blur-in .blur-word {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blur-word {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body class="is-loader" style="background-color: #FAF8EE; color: #334155; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif;">
@@ -4090,7 +4156,7 @@
 
     <!-- Carousel Container (Full width, left aligned with content container) -->
     <div class="blog-carousel-container" id="blogCarouselTrack">
-      <!-- Plotting Blog 1: Residential Plots -->
+      <!-- Blog 1: Residential Plots -->
       <a href="blog.html" class="blog-card-item type-blog">
         <div class="blog-card-media">
           <img src="assets/plotting/plotting-1.png" alt="Buying a Sanctioned Residential Plot in Pune: Essential NA Checklist">
@@ -4100,7 +4166,7 @@
         <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <!-- Blog 1 -->
+      <!-- Blog 2: Luxury Homes in Pune -->
       <a href="blog.html" class="blog-card-item type-blog">
         <div class="blog-card-media">
           <img src="assets/project-1.jpg" alt="The Growing Appeal of Luxury Homes in Pune">
@@ -4110,7 +4176,7 @@
         <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <!-- Plotting Blog 2: Land vs Apartment Appreciation -->
+      <!-- Blog 3: Land vs Apartment Appreciation -->
       <a href="blog.html" class="blog-card-item type-blog">
         <div class="blog-card-media">
           <img src="assets/plotting/plot-9.png" alt="Why Freehold Land & Plots Outpace Apartments in Capital Appreciation">
@@ -4120,17 +4186,7 @@
         <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <!-- Blog 2 -->
-      <a href="blog.html" class="blog-card-item type-blog">
-        <div class="blog-card-media">
-          <img src="assets/project-2.jpg" alt="Why Pune is Emerging as the Next Luxury Real Estate Destination in Maharashtra">
-        </div>
-        <h3 class="blog-card-heading">Why Pune is Emerging as Maharashtra's Next Luxury Frontier</h3>
-        <p class="blog-card-desc">Pune is emerging as Maharashtra's next luxury destination because of three verifiable shifts: expansive planned corridors, and institutional grade developers.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Plotting Blog 3: Commercial & SCO Plots -->
+      <!-- Blog 4: Commercial & SCO Plots -->
       <a href="blog.html" class="blog-card-item type-blog">
         <div class="blog-card-media">
           <img src="assets/plotting/plot-12.png" alt="Commercial SCO & Highway Frontage Plots: High-Yield Investments">
@@ -4140,7 +4196,7 @@
         <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <!-- Blog 3 -->
+      <!-- Blog 5: Buying a Luxury Home Guide -->
       <a href="blog.html" class="blog-card-item type-blog">
         <div class="blog-card-media">
           <img src="assets/project-3.jpg" alt="Buying a Luxury Home in Pune Guide">
@@ -4149,75 +4205,12 @@
         <p class="blog-card-desc">To buy a luxury home in Pune with confidence, check five things before you pay a token amount: MahaRERA registration, clear land titles, delivery milestones, and master plan zoning.</p>
         <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
       </a>
+    </div>
 
-      <!-- Plotting Blog 4: Farmhouses & Country Estates -->
-      <a href="blog.html" class="blog-card-item type-blog">
-        <div class="blog-card-media">
-          <img src="assets/plotting/farmhouse-2400.jpg" alt="The Rise of Gated Farmhouse Communities & Bespoke Country Estates">
-        </div>
-        <h3 class="blog-card-heading">The Rise of Gated Farmhouse Communities &amp; Bespoke Country Estates</h3>
-        <p class="blog-card-desc">Explore why families and investors are choosing serene Sahyadri foothill plots with organic orchards, paved avenues, underground electricity, and 24/7 security.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Plotting Blog 5: PMRDA Sanctioned Plots -->
-      <a href="blog.html" class="blog-card-item type-blog">
-        <div class="blog-card-media">
-          <img src="assets/plotting/green-field-2400.jpg" alt="PMRDA Sanctioned Plots: Master Plan Zoning & Building Bye-Laws">
-        </div>
-        <h3 class="blog-card-heading">PMRDA Sanctioned Plots: Master Plan Zoning &amp; Building Bye-Laws</h3>
-        <p class="blog-card-desc">A deep dive into PMRDA regional master plans, open-space reservations, civic road widening norms, and building permissions for plotted villa developments.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Blog 4 -->
-      <a href="blog.html" class="blog-card-item type-blog">
-        <div class="blog-card-media">
-          <img src="assets/project-4.jpg" alt="Sustainable Luxury Living: How Green Architecture Shapes Modern Homes">
-        </div>
-        <h3 class="blog-card-heading">Sustainable Luxury Living: How Green Architecture Shapes Modern Homes</h3>
-        <p class="blog-card-desc">A sustainable luxury residence is designed, built and operated to cut energy and water use, improve indoor air quality, and bring nature into everyday living through biophilic harmony.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Blog 5 -->
-      <a href="blog.html" class="blog-card-item type-blog">
-        <div class="blog-card-media">
-          <img src="assets/project-5.jpg" alt="Pune Property Investment Guide: Capital Growth Dynamics">
-        </div>
-        <h3 class="blog-card-heading">Pune Property Investment: Capital Growth Dynamics</h3>
-        <p class="blog-card-desc">Pune is a long-horizon, infrastructure-led property market in 2026. Explore key growth corridors, multi-modal links, and premier investment pockets driving appreciation.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Media Item 1 -->
-      <a href="blog.html" class="blog-card-item type-media" style="display: none;">
-        <div class="blog-card-media">
-          <img src="assets/project-2.jpg" alt="Media Coverage: The Economic Times">
-        </div>
-        <h3 class="blog-card-heading">The Economic Times: One Roof Sets New Benchmark in Real Estate</h3>
-        <p class="blog-card-desc">Leading national business daily covers how One Roof Properties delivers verified developments and institutional quality across premier corridors.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Media Item 2 -->
-      <a href="blog.html" class="blog-card-item type-media" style="display: none;">
-        <div class="blog-card-media">
-          <img src="assets/project-4.jpg" alt="Media Coverage: Financial Express">
-        </div>
-        <h3 class="blog-card-heading">Financial Express: Maharashtra Infrastructure Surge Drives Luxury Living</h3>
-        <p class="blog-card-desc">Insightful analysis on how expressway corridors and international airport connectivity are driving sustained demand for gated estates.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <!-- Media Item 3 -->
-      <a href="blog.html" class="blog-card-item type-media" style="display: none;">
-        <div class="blog-card-media">
-          <img src="assets/project-1.jpg" alt="Media Coverage: Architectural Digest">
-        </div>
-        <h3 class="blog-card-heading">Architectural Digest: Biophilic Architecture and Enduring Luxury</h3>
-        <p class="blog-card-desc">A deep dive into how sustainable craftsmanship, double-height volumes, and nature-integrated spaces define contemporary luxury living.</p>
-        <span class="blog-read-more">Read More <i class="fa-solid fa-arrow-right"></i></span>
+    <div class="blog-more-wrap">
+      <a href="blog.html" class="about-story-btn">
+        <span>Read More Blogs</span>
+        <span class="cta-btn-arrow">&rarr;</span>
       </a>
     </div>
    </div>
@@ -5697,6 +5690,96 @@
           e.preventDefault();
           switchCategory('plotting');
         });
+      }
+    })();
+
+    /* ======================================================== */
+    /* FRAMER-STYLE WORD-BY-WORD BLUR-IN REVEAL (ALL SECTIONS)  */
+    /* ======================================================== */
+    (function initSectionHeadingBlurReveal() {
+      const selectors = [
+        '.about-h2',
+        '.sp-acc-title',
+        '.radial-title',
+        '.partners-title',
+        '.blog-section-title',
+        '.testi-title',
+        '.faq-title',
+        '.home-cta-title'
+      ];
+      const headings = Array.from(document.querySelectorAll(selectors.join(', ')));
+      if (!headings.length) return;
+
+      const STAGGER_SEC = 0.085;
+
+      function splitHeadingIntoBlurWords(el) {
+        if (el.dataset.blurSplit === '1') return;
+        const cleanLabel = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (cleanLabel) el.setAttribute('aria-label', cleanLabel);
+
+        let wordIndex = 0;
+
+        function buildFragment(node) {
+          const frag = document.createDocumentFragment();
+          node.childNodes.forEach((child) => {
+            if (child.nodeType === 3) {
+              const raw = child.nodeValue || '';
+              const parts = raw.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  if (frag.childNodes.length > 0) {
+                    frag.appendChild(document.createTextNode(' '));
+                  }
+                } else {
+                  const span = document.createElement('span');
+                  span.className = 'blur-word';
+                  span.setAttribute('aria-hidden', 'true');
+                  span.style.setProperty('--bw-delay', (wordIndex * STAGGER_SEC).toFixed(3) + 's');
+                  span.textContent = part;
+                  frag.appendChild(span);
+                  wordIndex++;
+                }
+              });
+            } else if (child.nodeType === 1) {
+              if (child.tagName === 'BR') {
+                frag.appendChild(document.createElement('br'));
+              } else {
+                const clone = child.cloneNode(false);
+                clone.appendChild(buildFragment(child));
+                frag.appendChild(clone);
+              }
+            }
+          });
+          return frag;
+        }
+
+        const fragment = buildFragment(el);
+        el.innerHTML = '';
+        el.appendChild(fragment);
+        el.classList.add('blur-reveal-heading');
+        el.dataset.blurSplit = '1';
+      }
+
+      headings.forEach(splitHeadingIntoBlurWords);
+
+      if ('IntersectionObserver' in window) {
+        const blurObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-blur-in');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+              entry.target.classList.remove('is-blur-in');
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        headings.forEach((h) => blurObserver.observe(h));
+      } else {
+        headings.forEach((h) => h.classList.add('is-blur-in'));
       }
     })();
   </script>

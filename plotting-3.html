@@ -3379,26 +3379,112 @@
     }
 
     /* ======================================================== */
-    /* UNIFIED EYEBROWS & TYPOGRAPHY ACROSS ALL PLOTTING PAGES  */
+    /* HOMEPAGE DESIGN PARITY: COLORS, TYPOGRAPHY, SPACING      */
+    /* (Preserves dark background of Project Gallery .gx)       */
     /* ======================================================== */
+
+    /* 1. Uniform Cream Background (excluding dark Gallery .gx) */
+    body,
+    .about,
+    .highlights-sec,
+    .sizes-sec,
+    .location-sec,
+    .legal-sec,
+    .sf-sticky-pin,
+    .faq-sec {
+      background: #FAF8EE !important;
+      background-color: #FAF8EE !important;
+      background-image: none !important;
+    }
+
+    /* 2. Remove Section Divider Borders & Unify Section Padding/Margins to Homepage Rhythm */
     .about,
     .highlights-sec,
     .sizes-sec,
     .gx,
     .location-sec,
     .legal-sec,
-    .faq-sec,
-    .enquiry-sec {
+    .faq-sec {
       border-top: none !important;
       border-bottom: none !important;
+      margin: 0 !important;
     }
 
+    .highlights-sec,
+    .sizes-sec,
+    .faq-sec {
+      padding: 76px 0 40px 0 !important;
+    }
+
+    .location-sec {
+      padding: 76px 0 0 0 !important;
+    }
+
+    .sec-container,
+    .about__inner {
+      max-width: 1280px !important;
+      margin: 0 auto !important;
+      padding: 0 clamp(20px, 4vw, 48px) !important;
+      box-sizing: border-box !important;
+    }
+
+    .sec-header {
+      margin: 0 0 clamp(28px, 3.6vw, 44px) 0 !important;
+      max-width: 780px !important;
+    }
+
+    .sec-header-center {
+      margin: 0 0 clamp(28px, 3.6vw, 40px) 0 !important;
+      max-width: 780px !important;
+    }
+
+    .sf-sticky-pin .sec-header {
+      margin: 0 0 clamp(18px, 2.5vh, 28px) 0 !important;
+      max-width: 780px !important;
+    }
+
+    .size-filter-tabs {
+      margin-bottom: 30px !important;
+    }
+
+    .sizes-cards-grid {
+      margin-bottom: 0 !important;
+    }
+
+    .connect-map-stage {
+      border-top: none !important;
+      margin-top: 12px !important;
+    }
+
+    @media (max-width: 991px) {
+      .about__sticky {
+        padding: 50px 0 24px 0 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .highlights-sec,
+      .sizes-sec,
+      .faq-sec {
+        padding: 50px 0 24px 0 !important;
+      }
+
+      .location-sec {
+        padding: 50px 0 0 0 !important;
+      }
+
+      .sec-header,
+      .sec-header-center {
+        margin-bottom: 24px !important;
+      }
+    }
+
+    /* 3. Section Eyebrows (Homepage: 0.8125rem, 600, 0.28em, #5e571b) */
     .sec-num-eyebrow,
     .about__eyebrow,
     .gx-eyebrow,
     .sec-eyebrow-center,
     .spec-exact-eyebrow,
-    .enquiry-eyebrow,
     .connect-modal-eyebrow {
       font-family: var(--body-font) !important;
       font-size: 0.8125rem !important;
@@ -3424,8 +3510,6 @@
     .sec-eyebrow-center::after,
     .spec-exact-eyebrow::before,
     .spec-exact-eyebrow::after,
-    .enquiry-eyebrow::before,
-    .enquiry-eyebrow::after,
     .connect-modal-eyebrow::before,
     .connect-modal-eyebrow::after,
     .sec-num-eyebrow .dash,
@@ -3436,11 +3520,12 @@
       content: none !important;
     }
 
+    /* 4. Section Headings H2 (Homepage: Cormorant Garamond, clamp(2.2rem, 3.6vw, 3.2rem), 500, #1f343f) */
     .sec-headline,
     .about__headline,
     .gx-intro h2,
     .sec-headline-center,
-    .enquiry-title {
+    .connect-modal-title {
       font-family: var(--head-font) !important;
       font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
       font-weight: 500 !important;
@@ -3450,35 +3535,264 @@
       margin: 0 0 14px 0 !important;
     }
 
+    /* 5. Section Subtitles & Descriptions (Homepage: Plus Jakarta Sans, clamp(0.96rem, 1.05vw, 1.05rem), 400, #465665) */
     .sec-lead,
     .about__text p,
     .gx-intro p,
     .sec-lead-center,
-    .enquiry-sub,
-    .spec-exact-desc,
-    .faq-acc-body p {
+    .spec-exact-desc {
       font-family: var(--body-font) !important;
-      font-size: clamp(0.95rem, 1.05vw, 1.05rem) !important;
+      font-size: clamp(0.96rem, 1.05vw, 1.05rem) !important;
       font-weight: 400 !important;
       line-height: 1.7 !important;
       color: #465665 !important;
+      margin: 0 !important;
     }
 
-    .highlight-card:not(:hover) .highlight-title,
-    .spec-exact-hl h3,
-    .faq-acc-trigger {
+    /* 6. Card Titles & Card Descriptions (Homepage Unified Card Typography) */
+    .highlight-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(70, 86, 101, 0.14) !important;
+      box-shadow: 0 8px 24px rgba(31, 52, 63, 0.06) !important;
+    }
+
+    .highlight-icon-wrap {
+      background: #F4EFE3 !important;
+      color: #5e571b !important;
+      border: 1px solid rgba(94, 87, 27, 0.2) !important;
+    }
+
+    .highlight-card:hover .highlight-icon-wrap {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+
+    .highlight-card:not(:hover) .highlight-title {
       font-family: var(--head-font) !important;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.28 !important;
+      letter-spacing: -0.01em !important;
       color: #1f343f !important;
     }
 
-    .highlight-card:hover .highlight-title,
-    .highlight-card:hover .highlight-desc {
+    .highlight-card:not(:hover) .highlight-desc {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.62 !important;
+      color: #465665 !important;
+      text-align: left !important;
+    }
+
+    .highlight-card:hover .highlight-title {
+      font-family: var(--head-font) !important;
+      font-size: clamp(1.22rem, 1.38vw, 1.42rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.28 !important;
       color: #ffffff !important;
     }
 
-    /* High-contrast light typography inside dark Project Gallery (.gx) section */
+    .highlight-card:hover .highlight-desc {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.62 !important;
+      color: rgba(250, 248, 238, 0.94) !important;
+      text-align: left !important;
+    }
+
+    /* Overview Stats Strip */
+    .stat__num {
+      font-family: var(--head-font) !important;
+      font-weight: 500 !important;
+      color: #1f343f !important;
+    }
+
+    .stat__label {
+      font-family: var(--body-font) !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.16em !important;
+      color: #5e571b !important;
+    }
+
+    /* Plot Size Filter Tabs & Card CTA (Homepage Pill Palette) */
+    .size-filter-btn {
+      font-family: var(--body-font) !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.4px !important;
+      text-transform: uppercase !important;
+      color: #465665 !important;
+      border: 1px solid rgba(70, 86, 101, 0.18) !important;
+      background: #ffffff !important;
+    }
+
+    .size-filter-btn.active,
+    .size-filter-btn:hover {
+      background: #1f343f !important;
+      border-color: #1f343f !important;
+      color: #FAF8EE !important;
+    }
+
+    .size-details-inner .size-cta {
+      background: #1f343f !important;
+      color: #FAF8EE !important;
+      font-family: var(--body-font) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.6px !important;
+      text-transform: uppercase !important;
+    }
+
+    .size-details-inner .size-cta:hover {
+      background: #c5a059 !important;
+      color: #ffffff !important;
+    }
+
+    /* Specifications Spotlight Heading */
+    .spec-exact-hl h3 {
+      font-family: var(--head-font) !important;
+      font-size: clamp(1.5rem, 2.1vw, 2.05rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.015em !important;
+      color: #1f343f !important;
+    }
+
+    /* Connectivity Pins & Labels (Homepage Navy + Gold) */
+    .connect-marker-icon {
+      background: linear-gradient(135deg, #c5a059 0%, #5e571b 100%) !important;
+      box-shadow: 0 4px 12px rgba(94, 87, 27, 0.35) !important;
+    }
+
+    .connect-card-name {
+      font-family: var(--body-font) !important;
+      color: #1f343f !important;
+    }
+
+    .connect-card-time {
+      font-family: var(--body-font) !important;
+      color: #465665 !important;
+    }
+
+    /* FAQ Accordion (Split Sticky Left Header + Scrolling Right Questions) */
+    .faq-sec {
+      overflow: visible !important;
+    }
+
+    .faq-sec > .sec-container {
+      display: grid !important;
+      grid-template-columns: 0.85fr 1.35fr !important;
+      gap: clamp(32px, 5vw, 64px) !important;
+      align-items: flex-start !important;
+    }
+
+    .faq-sec .sec-header {
+      position: sticky !important;
+      top: 112px !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      opacity: 1 !important;
+      transform: none !important;
+      will-change: auto !important;
+    }
+
+    .faq-sec .sec-lead {
+      max-width: 390px !important;
+    }
+
+    .faq-accordion-wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      gap: 16px !important;
+    }
+
+    .faq-acc-item {
+      background: #F3EFE2 !important;
+      border: 1px solid rgba(70, 86, 101, 0.14) !important;
+      border-radius: 14px !important;
+      box-shadow: none !important;
+    }
+
+    .faq-acc-item:hover {
+      border-color: rgba(70, 86, 101, 0.35) !important;
+      box-shadow: 0 6px 20px rgba(70, 86, 101, 0.06) !important;
+    }
+
+    .faq-acc-item.open {
+      background: #F1EDE0 !important;
+      border-color: rgba(70, 86, 101, 0.32) !important;
+      box-shadow: 0 10px 28px rgba(70, 86, 101, 0.08) !important;
+    }
+
+    .faq-acc-trigger {
+      font-family: var(--head-font) !important;
+      font-size: clamp(1.15rem, 1.35vw, 1.28rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.35 !important;
+      letter-spacing: -0.01em !important;
+      color: #1f343f !important;
+      padding: 22px 28px !important;
+      transition: font-weight 0.2s ease, text-shadow 0.2s ease, color 0.2s ease !important;
+    }
+
+    .faq-acc-item.open .faq-acc-trigger,
+    .faq-acc-item.open .faq-acc-trigger > span:first-child {
+      font-weight: 700 !important;
+      text-shadow: 0 0 0.4px currentColor !important;
+      color: #1f343f !important;
+    }
+
+    .faq-acc-icon {
+      background: rgba(70, 86, 101, 0.12) !important;
+      border: none !important;
+      color: #465665 !important;
+    }
+
+    .faq-acc-item.open .faq-acc-icon {
+      background: #465665 !important;
+      color: #ffffff !important;
+    }
+
+    .faq-acc-body {
+      padding: 0 28px !important;
+    }
+
+    .faq-acc-item.open .faq-acc-body {
+      max-height: 460px !important;
+      padding: 0 28px 24px 28px !important;
+    }
+
+    .faq-acc-body p {
+      font-family: var(--body-font) !important;
+      font-size: clamp(0.9rem, 0.96vw, 0.96rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.68 !important;
+      color: #465665 !important;
+      border-top: 1px solid rgba(70, 86, 101, 0.12);
+      padding-top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .faq-sec > .sec-container {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+      }
+
+      .faq-sec .sec-header {
+        position: static !important;
+        top: auto !important;
+      }
+    }
+
+    /* High-contrast light typography inside dark Project Gallery (.gx) section
+       (Gallery dark background #0b141a is preserved unchanged) */
     .gx .gx-eyebrow {
-      color: #d4b26f !important;
+      color: #c5a059 !important;
     }
 
     .gx .gx-intro h2 {
@@ -3486,13 +3800,23 @@
     }
 
     .gx .gx-intro p {
-      color: rgba(250, 248, 238, 0.8) !important;
+      color: rgba(250, 248, 238, 0.85) !important;
+    }
+
+    .gx-cap b {
+      font-family: var(--body-font) !important;
+      color: #c5a059 !important;
+    }
+
+    .gx-cap span {
+      font-family: var(--head-font) !important;
+      font-size: 1.25rem !important;
+      color: #FAF8EE !important;
     }
 
     /* Left-align all section headers, eyebrows, titles & subtitles consistently */
     .sec-header,
     .sec-header-center,
-    .enquiry-head,
     .about__title,
     .gx-intro {
       text-align: left !important;
@@ -3506,17 +3830,14 @@
     .gx-eyebrow,
     .sec-eyebrow-center,
     .spec-exact-eyebrow,
-    .enquiry-eyebrow,
     .sec-headline,
     .about__headline,
     .gx-intro h2,
     .sec-headline-center,
-    .enquiry-title,
     .sec-lead,
     .about__text p,
     .gx-intro p,
-    .sec-lead-center,
-    .enquiry-sub {
+    .sec-lead-center {
       text-align: left !important;
       text-justify: auto !important;
       margin-left: 0 !important;
@@ -3528,9 +3849,22 @@
       .about__headline,
       .gx-intro h2,
       .sec-headline-center,
-      .enquiry-title {
+      .connect-modal-title {
         font-size: clamp(1.85rem, 5.5vw, 2.3rem) !important;
         line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+      }
+
+      .faq-acc-trigger {
+        padding: 18px 20px !important;
+      }
+
+      .faq-acc-body {
+        padding: 0 20px !important;
+      }
+
+      .faq-acc-item.open .faq-acc-body {
+        padding: 0 20px 18px 20px !important;
       }
     }
   </style>
@@ -3657,14 +3991,14 @@
             <!-- Column 2: tall centre card -->
             <div class="about__col">
               <figure class="card card--center">
-                <img src="assets/pune-luxury-villas.jpg" alt="Residential architecture">
+                <img src="assets/plotting/commercial-2400.jpg" alt="Metro Boulevard Commercial SCO Plots">
               </figure>
             </div>
 
             <!-- Column 3: small card (top, grows down) + paragraph (bottom) -->
             <div class="about__col">
               <figure class="card card--right">
-                <img src="assets/amenity-garden.jpg" alt="Leisure waters and gardens">
+                <img src="assets/plotting/plotting-commercial-hd.jpg" alt="Expressway Frontage Hub">
               </figure>
               <div class="about__text">
                 <p>Green Valley Township is an 80-acre master-planned residential enclave along Pune's Mumbai-Pune Expressway (Direct Frontage)
@@ -3718,7 +4052,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/pune-luxury-villas.jpg" alt="Prime Highway Frontage" class="highlight-bg-img"
+              <img src="assets/plotting/commercial-2400.jpg" alt="Prime Highway Frontage" class="highlight-bg-img"
                 loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
@@ -3730,7 +4064,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/project-3.jpg" alt="Approved Commercial FSI" class="highlight-bg-img" loading="lazy">
+              <img src="assets/plotting/plotting-commercial-hd.jpg" alt="Approved Commercial FSI" class="highlight-bg-img" loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
             <div class="highlight-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
@@ -3740,7 +4074,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/realestate23.webp" alt="High-Footfall SCO Hub" class="highlight-bg-img"
+              <img src="assets/plotting/test-highway.jpg" alt="High-Footfall SCO Hub" class="highlight-bg-img"
                 loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
@@ -3751,7 +4085,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/counter-day.jpg" alt="Underground Infrastructure" class="highlight-bg-img"
+              <img src="assets/plotting/plot-12.png" alt="Underground Infrastructure" class="highlight-bg-img"
                 loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
@@ -3762,7 +4096,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/loan-hero-bread.jpg" alt="Bank Loan Assistance" class="highlight-bg-img" loading="lazy">
+              <img src="assets/plotting/plotting-18.jpeg" alt="Bank Loan Assistance" class="highlight-bg-img" loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
             <div class="highlight-icon-wrap"><i class="fa-solid fa-building-columns"></i></div>
@@ -3772,7 +4106,7 @@
 
           <div class="highlight-card plot-reveal">
             <div class="highlight-bg-cover">
-              <img src="assets/project-5.webp" alt="Villa Construction Potential" class="highlight-bg-img"
+              <img src="assets/plotting/plotting-19.jpeg" alt="Villa Construction Potential" class="highlight-bg-img"
                 loading="lazy">
               <div class="highlight-bg-overlay"></div>
             </div>
@@ -3817,8 +4151,8 @@
           <!-- Card 1 -->
           <div class="size-card plot-reveal" tabindex="0" data-size="300">
             <div class="size-card-media">
-              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
-                alt="Executive Villa 150 Sq. Yds" class="size-card-photo">
+              <img src="assets/plotting/commercial-2400.jpg"
+                alt="Metro Boulevard 300 Sq. Yds Commercial Plot" class="size-card-photo">
             </div>
             <div class="size-card-body">
               <div class="size-card-title"><b>300</b><span>Sq. Yards</span></div>
@@ -3847,7 +4181,7 @@
                     <div><small>Starting Price</small><strong>&#8377;1.80 Cr*</strong></div>
                     <em>All-inclusive</em>
                   </div>
-                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="contact.html" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </div>
@@ -3856,7 +4190,7 @@
           <!-- Card 2 -->
           <div class="size-card is-featured plot-reveal" tabindex="0" data-size="600">
             <div class="size-card-media">
-              <img src="assets/pune-luxury-villas.jpg" alt="Park Facing Villa 250 Sq. Yds" class="size-card-photo">
+              <img src="assets/plotting/plotting-commercial-hd.jpg" alt="Metro Boulevard 600 Sq. Yds Commercial Plot" class="size-card-photo">
             </div>
             <div class="size-card-body">
               <div class="size-card-title"><b>600</b><span>Sq. Yards</span></div>
@@ -3885,7 +4219,7 @@
                     <div><small>Starting Price</small><strong>&#8377;2.95 Cr*</strong></div>
                     <em>All-inclusive</em>
                   </div>
-                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="contact.html" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </div>
@@ -3894,8 +4228,8 @@
           <!-- Card 3 -->
           <div class="size-card plot-reveal" tabindex="0" data-size="1200">
             <div class="size-card-media">
-              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
-                alt="Corner Boulevard 350 Sq. Yds" class="size-card-photo">
+              <img src="assets/plotting/plot-12.png"
+                alt="Metro Boulevard 1,200 Sq. Yds Corner SCO Plot" class="size-card-photo">
             </div>
             <div class="size-card-body">
               <div class="size-card-title"><b>1,200</b><span>Sq. Yards</span></div>
@@ -3924,7 +4258,7 @@
                     <div><small>Starting Price</small><strong>&#8377;1.05 Crores*</strong></div>
                     <em>All-inclusive</em>
                   </div>
-                  <a href="#enquirySection" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="contact.html" class="size-cta">Inquire Plot <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </div>
@@ -3955,7 +4289,7 @@
           <!-- Card 1 (Vertical) -->
           <figure class="gx-card gx-v" data-t="Township Entrance Avenue">
             <div class="gx-frame">
-              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+              <img src="assets/plotting/plot-12.png"
                 alt="Township Entrance Avenue">
             </div>
             <figcaption class="gx-cap"><b>01</b><span>Township Entrance Avenue</span></figcaption>
@@ -3964,7 +4298,7 @@
           <!-- Card 2 (Horizontal) -->
           <figure class="gx-card gx-h" data-t="Executive Villa Enclave">
             <div class="gx-frame">
-              <img src="assets/pune-luxury-villas.jpg" alt="Executive Villa Enclave">
+              <img src="assets/plotting/commercial-2400.jpg" alt="Executive Villa Enclave">
             </div>
             <figcaption class="gx-cap"><b>02</b><span>Executive Villa Enclave</span></figcaption>
           </figure>
@@ -3972,7 +4306,7 @@
           <!-- Card 3 (Vertical) -->
           <figure class="gx-card gx-v" data-t="Clubhouse &amp; Leisure Pool">
             <div class="gx-frame">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+              <img src="assets/plotting/plotting-commercial-hd.jpg"
                 alt="Clubhouse &amp; Leisure Pool">
             </div>
             <figcaption class="gx-cap"><b>03</b><span>Clubhouse &amp; Leisure Pool</span></figcaption>
@@ -3981,7 +4315,7 @@
           <!-- Card 4 (Horizontal) -->
           <figure class="gx-card gx-h" data-t="Central Botanical Gardens">
             <div class="gx-frame">
-              <img src="assets/amenity-garden.jpg" alt="Central Botanical Gardens">
+              <img src="assets/plotting/test-highway.jpg" alt="Central Botanical Gardens">
             </div>
             <figcaption class="gx-cap"><b>04</b><span>Central Botanical Gardens</span></figcaption>
           </figure>
@@ -3989,7 +4323,7 @@
           <!-- Card 5 (Vertical) -->
           <figure class="gx-card gx-v" data-t="Demarcated Villa Footprints">
             <div class="gx-frame">
-              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80"
+              <img src="assets/plotting/plotting-15.jpeg"
                 alt="Demarcated Villa Footprints">
             </div>
             <figcaption class="gx-cap"><b>05</b><span>Demarcated Villa Footprints</span></figcaption>
@@ -3998,7 +4332,7 @@
           <!-- Card 6 (Horizontal) -->
           <figure class="gx-card gx-h" data-t="Grand Boulevard Avenue">
             <div class="gx-frame">
-              <img src="assets/realestate25.webp" alt="Grand Boulevard Avenue">
+              <img src="assets/plotting/plotting-16.jpeg" alt="Grand Boulevard Avenue">
             </div>
             <figcaption class="gx-cap"><b>06</b><span>Grand Boulevard Avenue</span></figcaption>
           </figure>
@@ -4006,7 +4340,7 @@
           <!-- Card 7 (Vertical) -->
           <figure class="gx-card gx-v" data-t="Sky Club Pavilion">
             <div class="gx-frame">
-              <img src="assets/counter-day.webp" alt="Sky Club Pavilion">
+              <img src="assets/plotting/plotting-18.jpeg" alt="Sky Club Pavilion">
             </div>
             <figcaption class="gx-cap"><b>07</b><span>Sky Club Pavilion</span></figcaption>
           </figure>
@@ -4014,7 +4348,7 @@
           <!-- Card 8 (Horizontal) -->
           <figure class="gx-card gx-h" data-t="Illuminated Night Skyline">
             <div class="gx-frame">
-              <img src="assets/counter-night.webp" alt="Illuminated Night Skyline">
+              <img src="assets/plotting/plotting-19.jpeg" alt="Illuminated Night Skyline">
             </div>
             <figcaption class="gx-cap"><b>08</b><span>Illuminated Night Skyline</span></figcaption>
           </figure>
@@ -4183,12 +4517,12 @@
               <div class="spec-col-left">
                 <div class="spec-small-thumb spec-thumb-tl">
                   <div class="spec-thumb-deck">
-                    <div class="spec-small-item active" data-index="0"><img src="assets/project-1.jpg" alt="Avenues Detail"></div>
-                    <div class="spec-small-item" data-index="1"><img src="assets/project-4.jpg" alt="Underground Conduit"></div>
-                    <div class="spec-small-item" data-index="2"><img src="assets/project-2.jpg" alt="Water Management"></div>
-                    <div class="spec-small-item" data-index="3"><img src="assets/realestate25.webp" alt="Villa Demarcation"></div>
-                    <div class="spec-small-item" data-index="4"><img src="assets/cta-building-luxury.jpg" alt="Perimeter Security"></div>
-                    <div class="spec-small-item" data-index="5"><img src="assets/about-building.jpg" alt="Statutory Sanctions"></div>
+                    <div class="spec-small-item active" data-index="0"><img src="assets/plotting/plotting-13.jpeg" alt="Avenues Detail"></div>
+                    <div class="spec-small-item" data-index="1"><img src="assets/plotting/plotting-14.jpeg" alt="Underground Conduit"></div>
+                    <div class="spec-small-item" data-index="2"><img src="assets/plotting/plotting-17.jpeg" alt="Water Management"></div>
+                    <div class="spec-small-item" data-index="3"><img src="assets/plotting/plotting-3.png" alt="Villa Demarcation"></div>
+                    <div class="spec-small-item" data-index="4"><img src="assets/plotting/plotting-5.webp" alt="Perimeter Security"></div>
+                    <div class="spec-small-item" data-index="5"><img src="assets/plotting/plotting-6.webp" alt="Statutory Sanctions"></div>
                   </div>
                 </div>
               </div>
@@ -4197,12 +4531,12 @@
               <div class="spec-col-center">
                 <div class="spec-big-center-card">
                   <div class="spec-big-deck">
-                    <div class="spec-big-item active" data-index="0"><img src="assets/pune-luxury-villas.jpg" alt="Civic Infrastructure Boulevards"></div>
-                    <div class="spec-big-item" data-index="1"><img src="assets/project-5.jpg" alt="Concealed Underground Utilities"></div>
-                    <div class="spec-big-item" data-index="2"><img src="assets/project-3.jpg" alt="Water Supply and Drainage Network"></div>
-                    <div class="spec-big-item" data-index="3"><img src="assets/realestate23.webp" alt="Plot Demarcation and Frontage"></div>
-                    <div class="spec-big-item" data-index="4"><img src="assets/amenity-security.jpg" alt="Gated Security and Perimeter"></div>
-                    <div class="spec-big-item" data-index="5"><img src="assets/pune-luxury-tower.jpg" alt="Town Planning Sanctions"></div>
+                    <div class="spec-big-item active" data-index="0"><img src="assets/plotting/plot-12.png" alt="Civic Infrastructure Boulevards"></div>
+                    <div class="spec-big-item" data-index="1"><img src="assets/plotting/commercial-2400.jpg" alt="Concealed Underground Utilities"></div>
+                    <div class="spec-big-item" data-index="2"><img src="assets/plotting/plotting-commercial-hd.jpg" alt="Water Supply and Drainage Network"></div>
+                    <div class="spec-big-item" data-index="3"><img src="assets/plotting/test-highway.jpg" alt="Plot Demarcation and Frontage"></div>
+                    <div class="spec-big-item" data-index="4"><img src="assets/plotting/plotting-1.png" alt="Gated Security and Perimeter"></div>
+                    <div class="spec-big-item" data-index="5"><img src="assets/plotting/plotting-2.png" alt="Town Planning Sanctions"></div>
                   </div>
                 </div>
               </div>
@@ -4262,12 +4596,12 @@
                 <!-- Bottom-Right Small Image (aligned with bottom of big center image) -->
                 <div class="spec-small-thumb spec-thumb-br">
                   <div class="spec-thumb-deck">
-                    <div class="spec-small-item active" data-index="0"><img src="assets/amenity-garden.jpg" alt="Boulevard Curbs"></div>
-                    <div class="spec-small-item" data-index="1"><img src="assets/realestate24.webp" alt="Feeder Pillar"></div>
-                    <div class="spec-small-item" data-index="2"><img src="assets/amenity-clubhouse.jpg" alt="Rainwater Recharge"></div>
-                    <div class="spec-small-item" data-index="3"><img src="assets/realestate8.webp" alt="Corner Stones"></div>
-                    <div class="spec-small-item" data-index="4"><img src="assets/amenity-parking.jpg" alt="Boom Barrier"></div>
-                    <div class="spec-small-item" data-index="5"><img src="assets/one-roof-office-about.jpg" alt="Title Deeds"></div>
+                    <div class="spec-small-item active" data-index="0"><img src="assets/plotting/plotting-4.png" alt="Boulevard Curbs"></div>
+                    <div class="spec-small-item" data-index="1"><img src="assets/plotting/plotting-15.jpeg" alt="Feeder Pillar"></div>
+                    <div class="spec-small-item" data-index="2"><img src="assets/plotting/plotting-16.jpeg" alt="Rainwater Recharge"></div>
+                    <div class="spec-small-item" data-index="3"><img src="assets/plotting/plotting-18.jpeg" alt="Corner Stones"></div>
+                    <div class="spec-small-item" data-index="4"><img src="assets/plotting/plotting-19.jpeg" alt="Boom Barrier"></div>
+                    <div class="spec-small-item" data-index="5"><img src="assets/plotting/plotting-7.jfif" alt="Title Deeds"></div>
                   </div>
                 </div>
 
@@ -4373,55 +4707,6 @@
               <p>Absolutely. Under RBI general permissions, NRIs and OCIs can freely invest in residential plots in
                 India using standard NRE/NRO banking channels. Our specialized One Roof NRI Advisory team provides
                 seamless remote video verification, Power of Attorney (POA) documentation, and repatriation assistance.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- 08 — ENQUIRY & SITE VISIT                                -->
-    <!-- ======================================================== -->
-    <section class="enquiry-sec" id="enquirySection">
-      <div class="sec-container">
-
-        <div class="enquiry-head plot-reveal">
-          <div class="enquiry-eyebrow">Contact Us</div>
-          <h2 class="enquiry-title">Begin Your Journey Towards A Timeless Legacy</h2>
-          <p class="enquiry-sub">Connect with One Roof Properties and take the first step towards owning a thoughtfully
-            planned plot crafted for your dreams and aspirations.</p>
-        </div>
-
-        <div class="enquiry-split plot-reveal">
-
-          <!-- Left: Map -->
-          <div class="enquiry-map">
-            <iframe src="https://www.google.com/maps?q=Wagholi,+Pune,+Maharashtra&output=embed" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Project location map"></iframe>
-          </div>
-
-          <!-- Right: Minimal Form -->
-          <div class="enquiry-form-col">
-            <div id="enquiryFormWrap">
-              <form id="projectEnquiryForm" onsubmit="handlePlotEnquiry(event)">
-                <input type="text" id="fName" class="enq-line" placeholder="Name*" required>
-                <input type="email" id="fEmail" class="enq-line" placeholder="Email*" required>
-                <input type="tel" id="fPhone" class="enq-line" placeholder="Phone*" required>
-                <input type="text" id="fLocation" class="enq-line" placeholder="Location*" required>
-                <input type="text" id="fMessage" class="enq-line" placeholder="Message">
-                <button type="submit" class="enq-submit">Submit Enquiry</button>
-              </form>
-            </div>
-
-            <!-- Success State -->
-            <div id="enquirySuccessState" class="form-success-alert">
-              <i class="fa-solid fa-circle-check"></i>
-              <h4 class="sec-headline" style="font-size: 1.5rem; margin-bottom: 8px;">Enquiry Received!</h4>
-              <p style="color: var(--muted); font-size: 0.95rem; max-width: 420px; margin: 0 auto;">
-                Thank you! Our team will contact you shortly with the master layout and your private visit schedule.
               </p>
             </div>
           </div>
@@ -5518,6 +5803,7 @@
   </a>
 
   <script src="assets/hero-logo.js" defer></script>
+  <script src="assets/heading-blur.js" defer></script>
 </body>
 
 </html>

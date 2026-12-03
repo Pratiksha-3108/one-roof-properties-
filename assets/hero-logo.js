@@ -40,10 +40,14 @@
     logoImg.style.setProperty('filter', 'none', 'important');
 
     function syncLogo() {
+      const isMobileViewport = window.innerWidth <= 900;
       const isDrawerOpen = Boolean(drawer && drawer.classList.contains('is-open'));
       let useHeroLogo = true;
 
-      if (!isDrawerOpen) {
+      if (isMobileViewport) {
+        // Mobile navbar uses a white background across all scroll/drawer states -> always show dark brand logo
+        useHeroLogo = false;
+      } else if (!isDrawerOpen) {
         // Check inline background first for instant zero-lag switch (bypasses CSS background-color transition delay)
         const inlineBg = header.style.backgroundColor || header.style.background || '';
         if (inlineBg) {

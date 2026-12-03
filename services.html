@@ -665,6 +665,7 @@
     @media (max-width: 680px) {
       .services-staggered-section {
         padding: 50px 0 24px;
+        overflow-x: hidden;
       }
 
       .section-headline {
@@ -682,14 +683,51 @@
         min-height: 300px;
       }
 
+      /* Mobile-only uniform sequence: Info Card first, Image second for all rows */
+      .stagger-row .stagger-content-card,
+      .stagger-row.type-left .stagger-content-card,
+      .stagger-row.type-right .stagger-content-card {
+        order: 1;
+      }
+
+      .stagger-row .stagger-photo-card,
+      .stagger-row.type-left .stagger-photo-card,
+      .stagger-row.type-right .stagger-photo-card {
+        order: 2;
+      }
+
+      /* Mobile-only directional fade-up: info card from right, image from left */
+      .stagger-content-card {
+        opacity: 0;
+        transform: translate3d(44px, 28px, 0);
+        transition:
+          opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
       .stagger-photo-card {
-        transform: none !important;
+        opacity: 0;
+        transform: translate3d(-44px, 28px, 0);
+        transition:
+          opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+          transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+        will-change: opacity, transform;
+      }
+
+      .stagger-photo-card.mob-in,
+      .stagger-content-card.mob-in {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .stagger-photo-card {
+      .stagger-photo-card,
+      .stagger-content-card {
+        opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
       }
     }
 
@@ -1850,6 +1888,54 @@
     // First paint: place photos instantly (no animation on page load)
     window.addEventListener('DOMContentLoaded', () => { updateNavbarBackground(); updateCards(true); });
     window.addEventListener('load', () => updateCards(true));
+
+    // Mobile-Only Service Reveal: Photo fades up from left, Info Card fades up from right (Desktop > 680px untouched)
+    (function initMobileServiceReveal() {
+      const cards = Array.from(document.querySelectorAll('#servicesGrid .stagger-photo-card, #servicesGrid .stagger-content-card'));
+      if (!cards.length) return;
+
+      let observer = null;
+
+      function setupMobileReveal() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+
+        if (!mobileQuery.matches) {
+          cards.forEach(el => el.classList.remove('mob-in'));
+          return;
+        }
+
+        if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+          cards.forEach(el => el.classList.add('mob-in'));
+          return;
+        }
+
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('mob-in');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+              entry.target.classList.remove('mob-in');
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -24px 0px'
+        });
+
+        cards.forEach(el => observer.observe(el));
+      }
+
+      mobileQuery.addEventListener('change', setupMobileReveal);
+      reducedMotion.addEventListener('change', setupMobileReveal);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupMobileReveal);
+      } else {
+        setupMobileReveal();
+      }
+    })();
   </script>
 
   <!-- Floating Contact Buttons (Left: Call, Right: WhatsApp) -->

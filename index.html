@@ -1930,18 +1930,62 @@
       box-shadow: 0 12px 30px rgba(70, 86, 101, 0.08);
     }
 
+    .blog-mobile-nav {
+      display: none;
+    }
+
     @media (max-width: 900px) {
       .blog-carousel-container {
         flex: none;
+        width: 100%;
+        padding: 4px 20px 6px;
+        gap: 16px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
       }
 
       .blog-card-item {
+        flex: 0 0 88%;
         height: auto;
+        scroll-snap-align: center;
       }
 
       .blog-card-media {
         flex: none;
-        height: 280px;
+        height: 260px;
+      }
+
+      .blog-mobile-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px 20px 4px;
+      }
+
+      .blog-mobile-arrow {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(31, 52, 63, 0.24);
+        background: #ffffff;
+        color: #1f343f;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(31, 52, 63, 0.08);
+        transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        outline: none;
+      }
+
+      .blog-mobile-arrow:hover,
+      .blog-mobile-arrow:active {
+        background: #1f343f;
+        color: #ffffff;
+        border-color: #1f343f;
+        transform: scale(0.96);
       }
     }
 
@@ -4536,6 +4580,16 @@
         </a>
       </div>
 
+      <!-- Mobile-Only Blog Slider Arrows (Hidden on Desktop) -->
+      <div class="blog-mobile-nav" aria-label="Blog slider controls">
+        <button type="button" class="blog-mobile-arrow" id="blogMobPrev" aria-label="Previous blog">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="blog-mobile-arrow" id="blogMobNext" aria-label="Next blog">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
       <div class="blog-more-wrap">
         <a href="blog.html" class="about-story-btn">
           <span>Read More Blogs</span>
@@ -5920,9 +5974,14 @@
       if (btn) btn.setAttribute('aria-expanded', 'true');
     }
 
+    let mobileFaqTapPauseUntil = 0;
+    let mobileFaqTapScrollY = 0;
+
     function toggleFaqItem(btn) {
       const item = btn.closest('.faq-item');
       if (!item) return;
+      mobileFaqTapPauseUntil = Date.now() + 1400;
+      mobileFaqTapScrollY = window.scrollY;
       if (item.classList.contains('active')) {
         item.classList.remove('active');
         btn.setAttribute('aria-expanded', 'false');
@@ -5937,6 +5996,174 @@
         openFaqItem(card);
       });
     });
+
+    // Mobile-Only Blog Auto-Slider + Slider Arrows (Does NOT touch Desktop > 900px)
+    (function initMobileBlogAutoSlider() {
+      const sec = document.getElementById('blogEditorialSection');
+      const track = document.getElementById('blogCarouselTrack');
+      const prevBtn = document.getElementById('blogMobPrev');
+      const nextBtn = document.getElementById('blogMobNext');
+      if (!sec || !track) return;
+
+      const cards = Array.from(track.querySelectorAll('.blog-card-item.type-blog'));
+      if (cards.length < 2) return;
+
+      let currentIdx = 0;
+      let autoTimer = null;
+      let isInView = false;
+      const AUTO_MS = 3500;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function isMobileView() {
+        return window.innerWidth <= 900;
+      }
+
+      function syncCurrentFromScroll() {
+        if (!isMobileView()) return;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closestIdx = 0;
+        let minDiff = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const diff = Math.abs(cardCenter - center);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestIdx = i;
+          }
+        });
+        currentIdx = closestIdx;
+      }
+
+      function slideTo(idx) {
+        if (!isMobileView()) return;
+        currentIdx = (idx + cards.length) % cards.length;
+        const card = cards[currentIdx];
+        if (!card) return;
+        const targetLeft = Math.max(0, card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2);
+        track.style.scrollBehavior = 'smooth';
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (!isMobileView() || !isInView || document.hidden || reduceMotion) return;
+        autoTimer = setInterval(() => {
+          slideTo(currentIdx + 1);
+        }, AUTO_MS);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          syncCurrentFromScroll();
+          slideTo(currentIdx - 1);
+          startAuto();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          syncCurrentFromScroll();
+          slideTo(currentIdx + 1);
+          startAuto();
+        });
+      }
+
+      track.addEventListener('touchstart', stopAuto, { passive: true });
+      track.addEventListener('touchend', () => {
+        setTimeout(() => {
+          syncCurrentFromScroll();
+          startAuto();
+        }, 350);
+      }, { passive: true });
+
+      let scrollSyncTimer = null;
+      track.addEventListener('scroll', () => {
+        if (!isMobileView()) return;
+        clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(syncCurrentFromScroll, 140);
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (isInView && isMobileView()) startAuto();
+            else stopAuto();
+          });
+        }, { threshold: 0.15 });
+        io.observe(sec);
+      } else {
+        isInView = true;
+        startAuto();
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAuto();
+        else startAuto();
+      });
+
+      window.addEventListener('resize', () => {
+        if (isMobileView()) startAuto();
+        else stopAuto();
+      }, { passive: true });
+    })();
+
+    // Mobile-Only FAQ Auto-Open on Scroll (Does NOT touch Desktop > 900px)
+    (function initMobileFaqScrollOpen() {
+      const faqSec = document.getElementById('faqSection');
+      if (!faqSec) return;
+      const items = Array.from(faqSec.querySelectorAll('.faq-item'));
+      if (!items.length) return;
+
+      let ticking = false;
+
+      function syncMobileFaqOnScroll() {
+        ticking = false;
+        if (window.innerWidth > 900) return;
+
+        // Respect manual tap briefly until user scrolls past 45px
+        if (Date.now() < mobileFaqTapPauseUntil && Math.abs(window.scrollY - mobileFaqTapScrollY) < 45) {
+          return;
+        }
+
+        const secRect = faqSec.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (secRect.bottom < 0 || secRect.top > vh) return;
+
+        const focusY = vh * 0.44;
+        let bestItem = null;
+        let bestDist = Infinity;
+
+        items.forEach((item) => {
+          const r = item.getBoundingClientRect();
+          if (r.top < vh * 0.8 && r.bottom > vh * 0.15) {
+            const mid = r.top + r.height * 0.35;
+            const dist = Math.abs(mid - focusY);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestItem = item;
+            }
+          }
+        });
+
+        if (bestItem && !bestItem.classList.contains('active')) {
+          openFaqItem(bestItem);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (window.innerWidth > 900 || ticking) return;
+        ticking = true;
+        requestAnimationFrame(syncMobileFaqOnScroll);
+      }, { passive: true });
+    })();
 
     /* ======================================================== */
     /* ACCORDION SHOWCASE (SPACIAZ INSPIRED) CONTROLLER        */

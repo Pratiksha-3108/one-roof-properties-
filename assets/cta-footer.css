@@ -434,3 +434,48 @@ a.home-ff-contact-val:hover {
     right: 16px;
   }
 }
+
+/* ===================================================================== */
+/* UNIFIED HERO BREADCRUMB (MATCHING PRIVACY POLICY HERO STYLE)          */
+/* ===================================================================== */
+.hero-breadcrumb {
+  font-family: 'Plus Jakarta Sans', 'Jost', sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #cbd5e1 !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 8px !important;
+  line-height: 1.4 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hero-breadcrumb a {
+  color: #e5c378 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.hero-breadcrumb a:hover {
+  color: #ffffff !important;
+}
+
+.hero-breadcrumb span {
+  opacity: 0.6;
+  color: #cbd5e1;
+}
+
+.hero-breadcrumb .crumb-current {
+  color: #ffffff !important;
+  opacity: 0.7 !important;
+}
+
+.hero-center-box .hero-breadcrumb,
+.hero-breadcrumb.is-centered {
+  justify-content: center !important;
+}
